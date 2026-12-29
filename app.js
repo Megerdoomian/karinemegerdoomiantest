@@ -334,7 +334,7 @@
     return items;
   }
 
-  const unifiedCatalog = buildUnifiedCatalog();
+  let unifiedCatalog = buildUnifiedCatalog();
   let ufActiveCat = "ALL";
   let ufActiveTopic = "ALL";
 
@@ -446,12 +446,12 @@
   const pubFilterPills = Array.from(document.querySelectorAll("[data-pub-type]"));
   const pubCountPill = document.getElementById("pubCountPill");
   const pubToggleAllBtn = document.getElementById("pubToggleAllBtn");
-  const totalPubs = (DATA.publications || []).length;
   let activePubType = "ALL";
   let pubShowAll = false; // Default to hidden per user request
 
   function renderPublications() {
     if (!pubListEl) return;
+    const totalPubs = (DATA.publications || []).length;
     const q = (pubSearchInput ? pubSearchInput.value : "").trim().toLowerCase();
     const isFiltering = q !== "" || activePubType !== "ALL";
     const shouldDisplay = pubShowAll || isFiltering;
@@ -711,7 +711,7 @@
     "July", "August", "September", "October", "November", "December"
   ];
 
-  const eventDatesSet = new Set((DATA.events || []).map((ev) => ev.date));
+  let eventDatesSet = new Set((DATA.events || []).map((ev) => ev.date));
 
   function prefillBookingDate(isoDate) {
     switchInquiryTab("booking");
@@ -723,6 +723,7 @@
 
   function renderCalendar() {
     if (!calGrid || !calMonthLabel) return;
+    eventDatesSet = new Set((DATA.events || []).map((ev) => ev.date));
     calMonthLabel.textContent = monthNames[calMonth] + " " + calYear;
 
     const firstDow = new Date(calYear, calMonth, 1).getDay();
@@ -822,7 +823,8 @@
     );
   }
 
-  if (eventsListEl) {
+  function renderEventsList() {
+    if (!eventsListEl) return;
     const allEvents = (DATA.events || []).slice();
     const upcomingEvents = allEvents
       .filter((ev) => (ev.date && ev.date >= todayIso) || ev.status === "upcoming")
@@ -888,10 +890,12 @@
       });
     });
   }
+  renderEventsList();
 
   // ==================== 8. ESSAYS (SHORT INTRO -> EXPANDABLE SUMMARY) ====================
   const essaysListEl = document.getElementById("essaysList");
-  if (essaysListEl) {
+  function renderEssaysList() {
+    if (!essaysListEl) return;
     essaysListEl.innerHTML = (DATA.essays || [])
       .map((es) => {
         const imgHtml = es.image
@@ -931,6 +935,7 @@
       })
       .join("");
   }
+  renderEssaysList();
 
   // ==================== 9. SITE-WIDE EXPANDING SEARCH (HEADER DRAWER) ====================
   const searchToggleBtn = document.getElementById("searchToggleBtn");
@@ -1136,4 +1141,258 @@
 
   const fy = document.getElementById("footerYear");
   if (fy) fy.textContent = String(new Date().getFullYear());
+
+  // ==================== 12. LIVE HYDRATION FROM /api/site-content ====================
+  function applySiteContent(content) {
+    if (!content || typeof content !== "object") return;
+
+    // 1. Events
+    if (Array.isArray(content.events)) {
+      DATA.events = content.events;
+      renderCalendar();
+      renderEventsList();
+      const evBadge = document.querySelector("#events .acc-count");
+      if (evBadge) evBadge.textContent = DATA.events.length + (DATA.events.length === 1 ? " Event" : " Events");
+    }
+
+    // 2. Works / Publications
+    if (Array.isArray(content.works)) {
+      DATA.publications = content.works;
+      renderPublications();
+    }
+
+    // 3. Essays
+    if (Array.isArray(content.essays)) {
+      DATA.essays = content.essays;
+      renderEssaysList();
+      const esBadge = document.querySelector("#essays .acc-count");
+      if (esBadge) esBadge.textContent = DATA.essays.length + (DATA.essays.length === 1 ? " Essay" : " Essays");
+    }
+
+    // Rebuild unified catalog whenever any collection changes
+    if (Array.isArray(content.events) || Array.isArray(content.works) || Array.isArray(content.essays)) {
+      unifiedCatalog = buildUnifiedCatalog();
+      renderUnifiedResults();
+    }
+
+    // 4. Settings (Hero, Sliding Phrases, Announcement Banner, Video, Contact & Social Links)
+    const s = content.settings;
+    if (s && typeof s === "object") {
+      if (s.displayName) {
+        const pmStrong = document.querySelector(".portrait-meta strong");
+        if (pmStrong) pmStrong.textContent = s.displayName;
+      }
+      if (s.portraitCaptionSub) {
+        const pmSpan = document.querySelector(".portrait-meta span");
+        if (pmSpan) pmSpan.textContent = s.portraitCaptionSub;
+      }
+      if (Array.isArray(s.eyebrow) && s.eyebrow.length) {
+        const eb = document.querySelector(".hero .hero-eyebrow");
+        if (eb) {
+          eb.innerHTML = s.eyebrow
+            .map((t) => "<span>" + escapeHtml(t) + "</span>")
+            .join('<span class="dot" aria-hidden="true"></span>');
+        }
+      }
+      if (s.heroTitle) {
+        const h1 = document.querySelector(".hero h1");
+        if (h1) {
+          const accent = s.heroTitleAccent || "";
+          if (accent && s.heroTitle.includes(accent)) {
+            const idx = s.heroTitle.indexOf(accent);
+            h1.innerHTML =
+              escapeHtml(s.heroTitle.slice(0, idx)) +
+              '<span class="accent-word">' + escapeHtml(accent) + "</span>" +
+              escapeHtml(s.heroTitle.slice(idx + accent.length));
+          } else {
+            h1.textContent = s.heroTitle;
+          }
+        }
+      }
+      if (s.heroOpening) {
+        const op = document.querySelector(".hero-opening-words");
+        if (op) op.textContent = s.heroOpening;
+      }
+      if (s.heroSubLead || s.heroSubBody) {
+        const sub = document.querySelector(".hero-sub-words");
+        if (sub) {
+          sub.innerHTML =
+            (s.heroSubLead ? "<strong>" + escapeHtml(s.heroSubLead) + "</strong> " : "") +
+            escapeHtml(s.heroSubBody || "");
+        }
+      }
+      if (Array.isArray(s.phrases) && s.phrases.length) {
+        const wrap = document.querySelector(".verbatim-phrases");
+        if (wrap) {
+          wrap.innerHTML = s.phrases
+            .map((p, i) => '<span class="phrase-pill' + (i === 1 ? " is-warm" : "") + '">' + escapeHtml(p) + "</span>")
+            .join("");
+        }
+      }
+      if (s.announcement) {
+        const banner = document.getElementById("announcementBanner");
+        const flagOn = content.flags && content.flags.announcementBanner !== undefined
+          ? Boolean(content.flags.announcementBanner)
+          : Boolean(s.announcement.enabled);
+        if (banner) {
+          if (flagOn && s.announcement.text) {
+            banner.innerHTML =
+              '<div class="announcement-banner-inner"><span>' +
+              escapeHtml(s.announcement.text) +
+              "</span>" +
+              (s.announcement.linkLabel && s.announcement.linkUrl
+                ? '<a href="' + escapeHtml(s.announcement.linkUrl) + '" target="_blank" rel="noopener">' + escapeHtml(s.announcement.linkLabel) + "</a>"
+                : "") +
+              "</div>";
+            banner.hidden = false;
+          } else {
+            banner.hidden = true;
+          }
+        }
+      }
+      if (s.video) {
+        const vidCard = document.getElementById("overview-video");
+        const vidEl = document.getElementById("splashVideo");
+        const playLbl = document.querySelector("#videoPlayOverlay .play-label");
+        if (playLbl && s.video.title) playLbl.textContent = "▶ " + s.video.title;
+        if (vidEl && s.video.poster) vidEl.setAttribute("poster", s.video.poster);
+        if (vidEl && s.video.url) {
+          const srcEl = vidEl.querySelector("source");
+          if (srcEl && srcEl.getAttribute("src") !== s.video.url) {
+            srcEl.setAttribute("src", s.video.url);
+            vidEl.load();
+          }
+        }
+        if (vidCard && s.video.visible === false) vidCard.hidden = true;
+      }
+      if (s.contact) {
+        const ctSec = document.getElementById("contact-section");
+        if (ctSec) {
+          const eb = ctSec.querySelector(".hero-eyebrow");
+          if (eb && s.contact.availabilityStatus) eb.textContent = s.contact.availabilityStatus;
+          const introP = ctSec.querySelector(".booking-grid > div > p");
+          if (introP && s.contact.availabilityNote) {
+            introP.innerHTML =
+              escapeHtml(s.contact.availabilityNote) +
+              (s.contact.email
+                ? ' <br /><a href="mailto:' + escapeHtml(s.contact.email) + '" style="font-weight:600;color:var(--accent);">' + escapeHtml(s.contact.email) + "</a>"
+                : "");
+          }
+          if (Array.isArray(s.contact.keynoteTopics) && s.contact.keynoteTopics.length) {
+            const ul = ctSec.querySelector(".expand-card ul");
+            if (ul) ul.innerHTML = s.contact.keynoteTopics.map((t) => "<li>" + escapeHtml(t) + "</li>").join("");
+          }
+          if (Array.isArray(s.contact.links) && s.contact.links.length) {
+            const strip = ctSec.querySelector(".direct-links-strip");
+            if (strip) {
+              strip.innerHTML = s.contact.links
+                .map((l) => '<a class="btn btn-ghost btn-sm" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener">' + escapeHtml(l.label) + "</a>")
+                .join("");
+            }
+          }
+        }
+      }
+    }
+
+    // 5. All 7 Collapsible Sections
+    if (Array.isArray(content.sections)) {
+      for (const sec of content.sections) {
+        const secEl = document.getElementById(sec.id);
+        if (!secEl) continue;
+        const t = secEl.querySelector(".acc-title");
+        const sub = secEl.querySelector(".acc-subtitle");
+        const badge = secEl.querySelector(".acc-count");
+        if (t && sec.title) t.textContent = sec.title;
+        if (sub && sec.subtitle) sub.textContent = sec.subtitle;
+        if (badge && sec.badge && sec.id !== "research") badge.textContent = sec.badge;
+
+        const panel = document.getElementById("panel-" + sec.id);
+        if (panel) {
+          const oldNote = panel.querySelector(".custom-section-note");
+          if (oldNote) oldNote.remove();
+          const hasNote = sec.expandedNote && String(sec.expandedNote).trim() !== "";
+          const hasLinks = Array.isArray(sec.links) && sec.links.length > 0;
+          if (hasNote || hasLinks) {
+            const noteDiv = document.createElement("div");
+            noteDiv.className = "custom-section-note";
+            noteDiv.innerHTML =
+              (hasNote ? "<p>" + escapeHtml(sec.expandedNote) + "</p>" : "") +
+              (hasLinks
+                ? '<div class="item-links">' +
+                    sec.links.map((l) => '<a class="btn btn-secondary btn-sm" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener">' + escapeHtml(l.label) + " &rarr;</a>").join("") +
+                  "</div>"
+                : "");
+            panel.insertBefore(noteDiv, panel.firstChild);
+          }
+        }
+      }
+    }
+
+    // 6. Media Overrides (Hero Portrait)
+    if (content.mediaOverrides && content.mediaOverrides.heroPortrait) {
+      const portraitImg = document.querySelector(".portrait-frame img");
+      if (portraitImg) portraitImg.setAttribute("src", content.mediaOverrides.heroPortrait);
+    }
+
+    // 7. Feature Flags
+    const f = content.flags;
+    if (f && typeof f === "object") {
+      const ov = document.getElementById("overview-video");
+      if (ov && f.overviewVideo !== undefined) ov.hidden = !f.overviewVideo;
+
+      const uf = document.getElementById("unified-finder");
+      if (uf && f.unifiedSearch !== undefined) uf.hidden = !f.unifiedSearch;
+
+      const calCard = document.querySelector("#events .calendar-card");
+      if (calCard && f.eventsCalendar !== undefined) calCard.hidden = !f.eventsCalendar;
+
+      const pubEl = document.getElementById("publicationsList");
+      if (pubEl && f.researchArchive !== undefined) pubEl.hidden = !f.researchArchive;
+
+      if (f.researchExpandedByDefault === true && !pubShowAll) {
+        pubShowAll = true;
+        renderPublications();
+      }
+
+      const tc = document.getElementById("tabContact");
+      const pc = document.getElementById("paneContact");
+      const tb = document.getElementById("tabBooking");
+      const pb = document.getElementById("paneBooking");
+      const ctSection = document.getElementById("contact-section");
+      if (f.contactForm === false && tc && pc) {
+        tc.hidden = true;
+        pc.hidden = true;
+        if (f.bookingForm !== false && tb && pb) switchInquiryTab("booking");
+      }
+      if (f.bookingForm === false && tb && pb) {
+        tb.hidden = true;
+        pb.hidden = true;
+        if (f.contactForm !== false && tc && pc) switchInquiryTab("contact");
+      }
+      if (f.contactForm === false && f.bookingForm === false && ctSection) {
+        ctSection.hidden = true;
+      }
+
+      if (f.sections && typeof f.sections === "object") {
+        for (const [secId, visible] of Object.entries(f.sections)) {
+          const secEl = document.getElementById(secId);
+          if (secEl) secEl.hidden = visible === false;
+          document.querySelectorAll('[data-open-acc="' + secId + '"]').forEach((navLink) => {
+            navLink.hidden = visible === false;
+          });
+        }
+      }
+    }
+  }
+
+  fetch("/api/site-content", { cache: "no-cache" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (data && data.ok && data.hasOverrides && data.content) {
+        applySiteContent(data.content);
+      }
+    })
+    .catch(() => {
+      // Static baseline stays active seamlessly on offline/static preview
+    });
 })();

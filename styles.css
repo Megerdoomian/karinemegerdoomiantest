@@ -1862,3 +1862,44 @@ html body footer.km-footer .km-footer__meta p {
   .legal-main { padding-top: 22px; }
   .legal-doc { border-radius: var(--radius-md); }
 }
+
+/* ==================== LIVE ADMIN HYDRATION EXTRAS ==================== */
+.announcement-banner {
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  padding: 10px 16px;
+  text-align: center;
+}
+.announcement-banner[hidden] { display: none; }
+.announcement-banner-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.announcement-banner a {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.custom-section-note {
+  background: var(--surface-tint);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+.custom-section-note p {
+  margin: 0;
+  color: var(--ink-body);
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+}
+.custom-section-note .item-links {
+  margin-top: 10px;
+}

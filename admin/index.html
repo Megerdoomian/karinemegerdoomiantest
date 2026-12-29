@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Site Manager — Dr. Karine Megerdoomian</title>
+  <link rel="icon" type="image/png" href="/assets/images/site-emblem.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/admin.css?v=1" />
+</head>
+<body>
+  <!-- ==================== LOADING VIEW ==================== -->
+  <div class="auth-shell" id="authLoading">
+    <div class="auth-card auth-loading-card">
+      <img class="auth-emblem" src="/assets/images/site-emblem.png" alt="" width="40" height="40" />
+      <p class="muted">Checking admin session…</p>
+    </div>
+  </div>
+
+  <!-- ==================== FIRST-TIME SETUP VIEW ==================== -->
+  <div class="auth-shell" id="setupView" hidden>
+    <div class="auth-card">
+      <div class="auth-head">
+        <img class="auth-emblem" src="/assets/images/site-emblem.png" alt="" width="40" height="40" />
+        <span class="kicker">First-Time Owner Setup</span>
+        <h1>Create Your Admin Account</h1>
+        <p class="muted">Set up your private login for Dr. Karine Megerdoomian’s website manager. Once created, this setup screen is permanently disabled.</p>
+      </div>
+      <form id="setupForm" class="stack-md" novalidate>
+        <div class="field">
+          <label for="setupName">Full Name</label>
+          <input id="setupName" type="text" required autocomplete="name" placeholder="Dr. Karine Megerdoomian" />
+        </div>
+        <div class="field">
+          <label for="setupEmail">Admin Email</label>
+          <input id="setupEmail" type="email" required autocomplete="email" placeholder="you@domain.com" />
+        </div>
+        <div class="field">
+          <label for="setupPassword">Password <span class="hint">(minimum 10 characters)</span></label>
+          <input id="setupPassword" type="password" required minlength="10" autocomplete="new-password" placeholder="Create a strong passphrase" />
+          <div class="pw-meter" id="setupPwMeter"><span id="setupPwBar"></span></div>
+        </div>
+        <div class="field">
+          <label for="setupConfirm">Confirm Password</label>
+          <input id="setupConfirm" type="password" required minlength="10" autocomplete="new-password" placeholder="Re-enter password" />
+        </div>
+        <div class="form-error" id="setupError" role="alert" hidden></div>
+        <button class="btn btn-primary btn-full" id="setupSubmitBtn" type="submit">Create Admin Account &amp; Sign In</button>
+      </form>
+      <div class="auth-foot">
+        <a class="text-link" href="/">&larr; Return to public website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SIGN IN VIEW ==================== -->
+  <div class="auth-shell" id="loginView" hidden>
+    <div class="auth-card">
+      <div class="auth-head">
+        <img class="auth-emblem" src="/assets/images/site-emblem.png" alt="" width="40" height="40" />
+        <span class="kicker">Private Site Manager</span>
+        <h1>Sign In</h1>
+        <p class="muted">Sign in to manage events, works, site copy, photos, sections, and incoming inquiries.</p>
+      </div>
+      <form id="loginForm" class="stack-md" novalidate>
+        <div class="field">
+          <label for="loginEmail">Admin Email</label>
+          <input id="loginEmail" type="email" required autocomplete="email" placeholder="you@domain.com" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password" />
+        </div>
+        <div class="form-error" id="loginError" role="alert" hidden></div>
+        <button class="btn btn-primary btn-full" id="loginSubmitBtn" type="submit">Sign In</button>
+      </form>
+      <div class="auth-foot">
+        <a class="text-link" href="/">&larr; Return to public website</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD SHELL ==================== -->
+  <div class="app-shell" id="dashboardView" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <img class="brand-mark" src="/assets/images/site-emblem.png" alt="" width="30" height="30" />
+        <div class="brand-text">
+          <strong>Karine Megerdoomian</strong>
+          <span class="brand-sub">Self-Service Site Manager</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-secondary btn-sm" href="/" target="_blank" rel="noopener">View Live Site &#8599;</a>
+        <a class="btn btn-ghost btn-sm" href="/?preview=visitor" target="_blank" rel="noopener">Preview as Visitor</a>
+        <button class="icon-btn" id="adminThemeBtn" type="button" aria-label="Toggle theme" title="Toggle light/dark theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <div class="account-menu-wrap">
+          <button class="btn btn-ghost btn-sm" id="accountMenuBtn" type="button" aria-expanded="false" aria-controls="accountMenu">
+            <span id="accountNameLabel">Account</span> &#9662;
+          </button>
+          <div class="account-menu" id="accountMenu" hidden>
+            <div class="account-menu-meta">
+              <strong id="accountMenuName"></strong>
+              <span id="accountMenuEmail" class="muted"></span>
+              <span id="accountMenuVia" class="pill-mini mono"></span>
+            </div>
+            <button class="menu-item" id="openChangePwBtn" type="button">Change Password</button>
+            <button class="menu-item" id="logoutBtn" type="button">Sign Out</button>
+            <button class="menu-item is-danger" id="logoutAllBtn" type="button">Sign Out All Devices</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <nav class="sidebar" id="sidebarNav" aria-label="Admin sections">
+        <button class="nav-item is-active" type="button" data-tab="overview">
+          <span class="nav-label">Overview</span>
+        </button>
+        <button class="nav-item" type="button" data-tab="events">
+          <span class="nav-label">Speaking &amp; Events</span>
+          <span class="nav-count mono" id="navEventsCount">0</span>
+        </button>
+        <button class="nav-item" type="button" data-tab="works">
+          <span class="nav-label">Works &amp; Publications</span>
+          <span class="nav-count mono" id="navWorksCount">0</span>
+        </button>
+        <button class="nav-item" type="button" data-tab="copy">
+          <span class="nav-label">Site Details &amp; Copy</span>
+        </button>
+        <button class="nav-item" type="button" data-tab="media">
+          <span class="nav-label">Photos &amp; Media</span>
+          <span class="nav-count mono" id="navMediaCount">0</span>
+        </button>
+        <button class="nav-item" type="button" data-tab="flags">
+          <span class="nav-label">Sections &amp; Flags</span>
+        </button>
+        <button class="nav-item" type="button" data-tab="inbox">
+          <span class="nav-label">Contact &amp; Booking Inbox</span>
+          <span class="nav-count mono is-warm" id="navInboxBadge" hidden>0</span>
+        </button>
+        <button class="nav-item" type="button" data-tab="safety">
+          <span class="nav-label">Audit, Backup &amp; Safety</span>
+        </button>
+      </nav>
+
+      <main class="main-content" id="mainContent">
+        <!-- TAB 1: OVERVIEW -->
+        <section class="tab-panel" id="tab-overview" data-panel="overview"></section>
+
+        <!-- TAB 2: EVENTS -->
+        <section class="tab-panel" id="tab-events" data-panel="events" hidden></section>
+
+        <!-- TAB 3: WORKS & PUBLICATIONS -->
+        <section class="tab-panel" id="tab-works" data-panel="works" hidden></section>
+
+        <!-- TAB 4: SITE DETAILS & COPY -->
+        <section class="tab-panel" id="tab-copy" data-panel="copy" hidden></section>
+
+        <!-- TAB 5: PHOTOS & MEDIA -->
+        <section class="tab-panel" id="tab-media" data-panel="media" hidden></section>
+
+        <!-- TAB 6: SECTIONS & FEATURE FLAGS -->
+        <section class="tab-panel" id="tab-flags" data-panel="flags" hidden></section>
+
+        <!-- TAB 7: INBOX -->
+        <section class="tab-panel" id="tab-inbox" data-panel="inbox" hidden></section>
+
+        <!-- TAB 8: AUDIT, BACKUP & SAFETY -->
+        <section class="tab-panel" id="tab-safety" data-panel="safety" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ==================== -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modalTitle">Edit</h2>
+        <button class="icon-btn" id="modalCloseBtn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOASTS ==================== -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="/admin/admin.js?v=1"></script>
+</body>
+</html>
