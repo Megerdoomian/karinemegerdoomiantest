@@ -30,6 +30,7 @@
         <a class="nav-link" href="#research" data-open-acc="research">Research</a>
         <a class="nav-link" href="#business" data-open-acc="business">Ventures</a>
         <a class="nav-link" href="#events" data-open-acc="events">Events</a>
+        <a class="nav-link" href="#contact-section" data-inquiry-tab="contact">Contact</a>
       </nav>
 
       <div class="header-actions">
@@ -39,7 +40,7 @@
         <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <a class="btn btn-primary btn-sm header-cta" href="#booking">Book to Speak</a>
+        <a class="btn btn-primary btn-sm header-cta" href="#booking" data-inquiry-tab="booking">Book to Speak</a>
         <button class="icon-btn mobile-toggle" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -69,7 +70,8 @@
       <a href="#nonprofit" data-open-acc="nonprofit">Non-Profit &amp; Impact</a>
       <a href="#events" data-open-acc="events">Speaking &amp; Events Calendar</a>
       <a href="#essays" data-open-acc="essays">Beyond Research &amp; Essays</a>
-      <a href="#booking" class="btn btn-primary" style="margin-top:8px;">Book Karine to Speak &rarr;</a>
+      <a href="#contact-section" data-inquiry-tab="contact">Contact Dr. Megerdoomian</a>
+      <a href="#booking" data-inquiry-tab="booking" class="btn btn-primary" style="margin-top:8px;">Book Karine to Speak &rarr;</a>
     </div>
   </div>
 
@@ -108,34 +110,36 @@
               <span class="phrase-pill">Syntax matters. So does society.</span>
             </div>
 
-            <!-- 30-Second Overview Video directly underneath her opening words — UNMUTED by default -->
+            <!-- Natural-Pace Overview Video (1:02) directly underneath her opening words — UNMUTED by default -->
             <div class="hero-video-card" id="overview-video">
               <div class="hero-video-stage">
                 <video id="splashVideo" controls playsinline preload="metadata" poster="assets/video/karine-splash-poster.webp" width="1280" height="720">
                   <source src="assets/video/karine-splash.mp4" type="video/mp4" />
                   Your browser does not support HTML5 video.
                 </video>
-                <button class="video-play-overlay" id="videoPlayOverlay" type="button" aria-label="Play 30-second overview video with audio">
+                <button class="video-play-overlay" id="videoPlayOverlay" type="button" aria-label="Play 1-minute overview video with audio">
                   <span class="play-circle" aria-hidden="true">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff"><polygon points="6,4 20,12 6,20"/></svg>
                   </span>
-                  <span class="play-label">&#9654; Watch 30-Second Overview (with audio)</span>
+                  <span class="play-label">&#9654; Watch Overview (1:02 &middot; with audio)</span>
                 </button>
               </div>
               <div class="hero-video-bar">
                 <div class="video-chapters-inline" aria-label="Video chapters">
                   <button class="chap-pill is-active" type="button" data-seek="0">1. Overview</button>
-                  <button class="chap-pill" type="button" data-seek="10">2. Research &amp; Books</button>
-                  <button class="chap-pill" type="button" data-seek="15">3. Zoorna AI Value</button>
-                  <button class="chap-pill" type="button" data-seek="20">4. Speaking &amp; Press</button>
+                  <button class="chap-pill" type="button" data-seek="13">2. Research &amp; Books</button>
+                  <button class="chap-pill" type="button" data-seek="28">3. Zoorna AI Value</button>
+                  <button class="chap-pill" type="button" data-seek="39">4. Speaking &amp; Impact</button>
+                  <button class="chap-pill" type="button" data-seek="52">5. Connect &amp; Book</button>
                 </div>
-                <span class="mono" id="vidTimecode">00:00 / 00:30</span>
+                <span class="mono" id="vidTimecode">00:00 / 01:02</span>
               </div>
             </div>
 
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#booking">Book Karine to Speak &rarr;</a>
-              <a class="btn btn-secondary" href="#sections-directory" id="exploreWorkBtn">Explore Her Work</a>
+              <a class="btn btn-primary" href="#booking" data-inquiry-tab="booking">Book Karine to Speak &rarr;</a>
+              <a class="btn btn-secondary" href="#contact-section" data-inquiry-tab="contact">Contact Dr. Megerdoomian</a>
+              <a class="btn btn-ghost" href="#sections-directory" id="exploreWorkBtn">Explore Her Work</a>
             </div>
           </div>
 
@@ -167,6 +171,56 @@
               </div>
             </div>
           </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== UNIFIED SEARCH & FILTER BAR (ABOVE EXPLORE BY TOPIC) ==================== -->
+    <section class="unified-filter-section" id="unified-finder" aria-label="Search and filter all events, media, talks, and work">
+      <div class="container">
+        <div class="unified-filter-card">
+          <div class="uf-head">
+            <h2 class="uf-head-title">Search &amp; Filter Events, Media, Talks &amp; Work</h2>
+            <p class="uf-head-sub">Search across all talks, conferences, press, books, essays, and research in one place.</p>
+          </div>
+          <div class="uf-search-row">
+            <div class="uf-input-wrap">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="unifiedSearchInput" type="search" placeholder="Search talks, media, SilkRoadNLP, TaarofBench, books, essays…" aria-label="Search all events, media, talks, and work" />
+            </div>
+            <select id="unifiedSortSelect" class="uf-sort-select" aria-label="Sort results">
+              <option value="newest">Sort: Newest First</option>
+              <option value="upcoming">Sort: Upcoming First</option>
+              <option value="az">Sort: A–Z</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" id="unifiedClearBtn" type="button" hidden>Clear filters</button>
+          </div>
+          <div class="uf-pill-group" role="group" aria-label="Filter by format">
+            <span class="uf-pill-label">Format:</span>
+            <button class="uf-pill is-active" type="button" data-uf-cat="ALL">All</button>
+            <button class="uf-pill" type="button" data-uf-cat="Talks & Keynotes">Talks &amp; Keynotes</button>
+            <button class="uf-pill" type="button" data-uf-cat="Events">Events</button>
+            <button class="uf-pill" type="button" data-uf-cat="Media & Press">Media &amp; Press</button>
+            <button class="uf-pill" type="button" data-uf-cat="Research">Research</button>
+            <button class="uf-pill" type="button" data-uf-cat="Books">Books</button>
+            <button class="uf-pill" type="button" data-uf-cat="Essays">Essays</button>
+          </div>
+          <div class="uf-pill-group" role="group" aria-label="Filter by theme">
+            <span class="uf-pill-label">Theme:</span>
+            <button class="uf-pill is-theme is-active" type="button" data-uf-topic="ALL">All Themes</button>
+            <button class="uf-pill is-theme" type="button" data-uf-topic="AI & LLMs">AI &amp; LLMs</button>
+            <button class="uf-pill is-theme" type="button" data-uf-topic="Linguistics & Syntax">Linguistics &amp; Syntax</button>
+            <button class="uf-pill is-theme" type="button" data-uf-topic="Culture & Taarof">Culture &amp; Taarof</button>
+            <button class="uf-pill is-theme" type="button" data-uf-topic="Multilingual & Low-Resource">Multilingual &amp; Low-Resource</button>
+            <button class="uf-pill is-theme" type="button" data-uf-topic="Non-Profit & Sovereignty">Non-Profit &amp; Sovereignty</button>
+          </div>
+          <div class="uf-results-wrap" id="unifiedResultsWrap" hidden>
+            <div class="uf-results-bar">
+              <span id="unifiedResultsCount"></span>
+              <button class="btn btn-ghost btn-sm" id="unifiedClearInlineBtn" type="button">Clear filters</button>
+            </div>
+            <div class="uf-results-grid" id="unifiedResultsGrid"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -349,7 +403,10 @@
           </button>
           <div class="acc-panel" id="panel-research">
             <div class="filter-toolbar">
-              <input class="filter-search" id="pubSearchInput" type="search" placeholder="Filter publications by title, topic, year, or venue…" aria-label="Filter publications" />
+              <div class="pub-toolbar-top">
+                <input class="filter-search" id="pubSearchInput" type="search" placeholder="Search 14 works by title, topic, year, or venue…" aria-label="Filter publications" />
+                <button class="btn btn-secondary btn-sm" id="pubToggleAllBtn" type="button">Show All (14)</button>
+              </div>
               <div class="filter-pills" id="pubFilterPills" role="group" aria-label="Filter publications by type">
                 <button class="filter-pill is-active" type="button" data-pub-type="ALL">All</button>
                 <button class="filter-pill" type="button" data-pub-type="Book">Books</button>
@@ -484,7 +541,7 @@
 
               <article class="expand-card">
                 <div class="expand-card-row">
-                  <img class="card-thumb-wide" src="assets/images/karine-kitten.webp" alt="Dr. Karine Megerdoomian with rescue kitten" loading="lazy" />
+                  <img class="card-thumb-wide img-pos-face" src="assets/images/karine-kitten.webp" alt="Dr. Karine Megerdoomian with rescue kitten" loading="lazy" />
                   <div>
                     <div class="card-kicker">Community &amp; Animal Welfare</div>
                     <h3 class="card-title">Artemis House Sanctuary</h3>
@@ -568,15 +625,16 @@
       </div>
     </div>
 
-    <!-- ==================== EXECUTIVE BOOKING REQUEST FORM ==================== -->
-    <section class="booking-section" id="booking">
+    <!-- ==================== CONTACT & BOOKING SECTION ==================== -->
+    <section class="booking-section" id="contact-section">
+      <div id="booking" style="position:relative;top:-84px;height:0;" aria-hidden="true"></div>
       <div class="container">
         <div class="booking-grid">
           <div>
-            <div class="hero-eyebrow" style="margin-bottom:10px;">Speaking &amp; Advisory Inquiries</div>
-            <h2 style="font-size:clamp(1.65rem,3vw,2.25rem);margin-bottom:14px;">Book Dr. Karine Megerdoomian</h2>
+            <div class="hero-eyebrow" style="margin-bottom:10px;">Direct Inquiries &amp; Scheduling</div>
+            <h2 style="font-size:clamp(1.65rem,3vw,2.25rem);margin-bottom:14px;">Contact &amp; Book Dr. Karine Megerdoomian</h2>
             <p style="margin:0 0 18px;color:var(--ink-body);">
-              Available for international keynotes, university lectures, executive AI strategy briefings, and multilingual LLM evaluation advisory.
+              Reach out directly for academic collaborations, media interviews, Zoorna AI or Zoorna Institute inquiries—or submit a structured speaking and advisory booking request.
             </p>
             <div class="expand-card" style="background:var(--surface);">
               <div class="card-kicker">Signature Keynote Topics</div>
@@ -587,73 +645,134 @@
                 <li>AI Is Deciding Our Lives. Are Women Deciding AI?</li>
               </ul>
             </div>
+            <div class="direct-links-strip" aria-label="Verified public profiles">
+              <a class="btn btn-ghost btn-sm" href="https://www.karinemegerdoomian.org/contact" target="_blank" rel="noopener">Original Contact Page</a>
+              <a class="btn btn-ghost btn-sm" href="https://scholar.google.com/citations?user=GqR4T1oAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+              <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/karine-megerdoomian-5801267/" target="_blank" rel="noopener">LinkedIn</a>
+              <a class="btn btn-ghost btn-sm" href="https://www.zoorna.ai/" target="_blank" rel="noopener">Zoorna AI</a>
+              <a class="btn btn-ghost btn-sm" href="https://www.zoornainstitute.org/" target="_blank" rel="noopener">Zoorna Institute</a>
+            </div>
           </div>
 
           <div class="booking-card">
-            <form id="bookingForm" novalidate>
-              <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-              <div class="form-grid">
-                <div class="form-field">
-                  <label for="bkName">Full Name *</label>
-                  <input id="bkName" name="name" type="text" required autocomplete="name" placeholder="Your full name" />
+            <div class="inquiry-tabs" role="tablist" aria-label="Contact or Book Dr. Megerdoomian">
+              <button class="inquiry-tab is-active" id="tabContact" type="button" role="tab" aria-selected="true" aria-controls="paneContact" data-switch-tab="contact">Contact Dr. Megerdoomian</button>
+              <button class="inquiry-tab" id="tabBooking" type="button" role="tab" aria-selected="false" aria-controls="paneBooking" data-switch-tab="booking">Book Speaking &amp; Advisory</button>
+            </div>
+
+            <!-- PANE 1: CONTACT DR. MEGERDOOMIAN -->
+            <div class="inquiry-pane" id="paneContact" role="tabpanel" aria-labelledby="tabContact">
+              <form id="contactForm" novalidate>
+                <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="ctName">Full Name *</label>
+                    <input id="ctName" name="name" type="text" required autocomplete="name" placeholder="Your full name" />
+                  </div>
+                  <div class="form-field">
+                    <label for="ctEmail">Email Address *</label>
+                    <input id="ctEmail" name="email" type="email" required autocomplete="email" placeholder="you@organization.org" />
+                  </div>
+                  <div class="form-field">
+                    <label for="ctAffil">Affiliation / Organization</label>
+                    <input id="ctAffil" name="affiliation" type="text" autocomplete="organization" placeholder="University, company, or outlet" />
+                  </div>
+                  <div class="form-field">
+                    <label for="ctType">Inquiry Type *</label>
+                    <select id="ctType" name="inquiryType" required>
+                      <option value="">Select inquiry type…</option>
+                      <option value="General Inquiry">General Inquiry</option>
+                      <option value="Academic / Research Collaboration">Academic / Research Collaboration</option>
+                      <option value="Media & Press">Media &amp; Press</option>
+                      <option value="Zoorna AI / Advisory">Zoorna AI / Advisory</option>
+                      <option value="Zoorna Institute Non-Profit">Zoorna Institute Non-Profit</option>
+                    </select>
+                  </div>
+                  <div class="form-field full">
+                    <label for="ctMessage">Message *</label>
+                    <textarea id="ctMessage" name="message" required placeholder="Write your message for Dr. Karine Megerdoomian…"></textarea>
+                  </div>
+                  <div class="form-field full">
+                    <label class="consent-row">
+                      <input id="ctConsent" name="consent" type="checkbox" required />
+                      <span>I understand this message is logged securely for follow-up with Dr. Karine Megerdoomian.</span>
+                    </label>
+                  </div>
+                  <div class="form-field full">
+                    <button class="btn btn-primary" id="ctSubmitBtn" type="submit">Send Message to Dr. Megerdoomian &rarr;</button>
+                    <div class="form-status" id="ctStatus" role="status" aria-live="polite"></div>
+                  </div>
                 </div>
-                <div class="form-field">
-                  <label for="bkEmail">Work Email *</label>
-                  <input id="bkEmail" name="email" type="email" required autocomplete="email" placeholder="you@organization.org" />
+              </form>
+            </div>
+
+            <!-- PANE 2: BOOK SPEAKING & ADVISORY -->
+            <div class="inquiry-pane" id="paneBooking" role="tabpanel" aria-labelledby="tabBooking" hidden>
+              <form id="bookingForm" novalidate>
+                <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="bkName">Full Name *</label>
+                    <input id="bkName" name="name" type="text" required autocomplete="name" placeholder="Your full name" />
+                  </div>
+                  <div class="form-field">
+                    <label for="bkEmail">Work Email *</label>
+                    <input id="bkEmail" name="email" type="email" required autocomplete="email" placeholder="you@organization.org" />
+                  </div>
+                  <div class="form-field">
+                    <label for="bkOrg">Organization / University</label>
+                    <input id="bkOrg" name="organization" type="text" autocomplete="organization" placeholder="Conference, university, or company" />
+                  </div>
+                  <div class="form-field">
+                    <label for="bkType">Engagement Type *</label>
+                    <select id="bkType" name="engagementType" required>
+                      <option value="">Select engagement…</option>
+                      <option value="Keynote Speaking">Keynote Speaking</option>
+                      <option value="University Lecture / Seminar">University Lecture / Seminar</option>
+                      <option value="Executive AI Advisory (Zoorna AI)">Executive AI Advisory (Zoorna AI)</option>
+                      <option value="Panel / Media Interview">Panel / Media Interview</option>
+                      <option value="Research Collaboration">Research Collaboration</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="bkDate">Target Date</label>
+                    <input id="bkDate" name="targetDate" type="date" />
+                  </div>
+                  <div class="form-field">
+                    <label for="bkFormat">Format</label>
+                    <select id="bkFormat" name="format">
+                      <option value="In-Person">In-Person</option>
+                      <option value="Virtual">Virtual</option>
+                      <option value="Hybrid">Hybrid</option>
+                      <option value="Flexible">Flexible</option>
+                    </select>
+                  </div>
+                  <div class="form-field full">
+                    <label for="bkBudget">Estimated Honorarium / Advisory Scope</label>
+                    <select id="bkBudget" name="budget">
+                      <option value="To be discussed">To be discussed</option>
+                      <option value="Academic / Non-Profit">Academic / Non-Profit</option>
+                      <option value="Corporate Keynote / Workshop">Corporate Keynote / Workshop</option>
+                      <option value="Multi-Week Advisory">Multi-Week Advisory</option>
+                    </select>
+                  </div>
+                  <div class="form-field full">
+                    <label for="bkNotes">Event or Project Details</label>
+                    <textarea id="bkNotes" name="notes" placeholder="Share audience profile, location, topic focus, or timeline…"></textarea>
+                  </div>
+                  <div class="form-field full">
+                    <label class="consent-row">
+                      <input id="bkConsent" name="consent" type="checkbox" required />
+                      <span>I understand this inquiry is logged securely for scheduling follow-up with Dr. Karine Megerdoomian.</span>
+                    </label>
+                  </div>
+                  <div class="form-field full">
+                    <button class="btn btn-primary" id="bkSubmitBtn" type="submit">Submit Booking Request &rarr;</button>
+                    <div class="form-status" id="bkStatus" role="status" aria-live="polite"></div>
+                  </div>
                 </div>
-                <div class="form-field">
-                  <label for="bkOrg">Organization / University</label>
-                  <input id="bkOrg" name="organization" type="text" autocomplete="organization" placeholder="Conference, university, or company" />
-                </div>
-                <div class="form-field">
-                  <label for="bkType">Engagement Type *</label>
-                  <select id="bkType" name="engagementType" required>
-                    <option value="">Select engagement…</option>
-                    <option value="Keynote Speaking">Keynote Speaking</option>
-                    <option value="University Lecture / Seminar">University Lecture / Seminar</option>
-                    <option value="Executive AI Advisory (Zoorna AI)">Executive AI Advisory (Zoorna AI)</option>
-                    <option value="Panel / Media Interview">Panel / Media Interview</option>
-                    <option value="Research Collaboration">Research Collaboration</option>
-                  </select>
-                </div>
-                <div class="form-field">
-                  <label for="bkDate">Target Date</label>
-                  <input id="bkDate" name="targetDate" type="date" />
-                </div>
-                <div class="form-field">
-                  <label for="bkFormat">Format</label>
-                  <select id="bkFormat" name="format">
-                    <option value="In-Person">In-Person</option>
-                    <option value="Virtual">Virtual</option>
-                    <option value="Hybrid">Hybrid</option>
-                    <option value="Flexible">Flexible</option>
-                  </select>
-                </div>
-                <div class="form-field full">
-                  <label for="bkBudget">Estimated Honorarium / Advisory Scope</label>
-                  <select id="bkBudget" name="budget">
-                    <option value="To be discussed">To be discussed</option>
-                    <option value="Academic / Non-Profit">Academic / Non-Profit</option>
-                    <option value="Corporate Keynote / Workshop">Corporate Keynote / Workshop</option>
-                    <option value="Multi-Week Advisory">Multi-Week Advisory</option>
-                  </select>
-                </div>
-                <div class="form-field full">
-                  <label for="bkNotes">Event or Project Details</label>
-                  <textarea id="bkNotes" name="notes" placeholder="Share audience profile, location, topic focus, or timeline…"></textarea>
-                </div>
-                <div class="form-field full">
-                  <label class="consent-row">
-                    <input id="bkConsent" name="consent" type="checkbox" required />
-                    <span>I understand this inquiry is logged securely for scheduling follow-up with Dr. Karine Megerdoomian.</span>
-                  </label>
-                </div>
-                <div class="form-field full">
-                  <button class="btn btn-primary" id="bkSubmitBtn" type="submit">Submit Booking Request &rarr;</button>
-                  <div class="form-status" id="bkStatus" role="status" aria-live="polite"></div>
-                </div>
-              </div>
-            </form>
+              </form>
+            </div>
           </div>
         </div>
       </div>
@@ -667,6 +786,7 @@
         <a href="https://www.karinemegerdoomian.org/" target="_blank" rel="noopener">Original Site</a>
         <a href="https://www.zoorna.ai/" target="_blank" rel="noopener">Zoorna AI</a>
         <a href="https://www.zoornainstitute.org/" target="_blank" rel="noopener">Zoorna Institute</a>
+        <a href="#contact-section" data-inquiry-tab="contact">Contact Dr. Megerdoomian</a>
         <a href="https://www.karinemegerdoomian.org/contact" target="_blank" rel="noopener">Original Contact</a>
         <a href="#top">Back to Top &uarr;</a>
       </div>

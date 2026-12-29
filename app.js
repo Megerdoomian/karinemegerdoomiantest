@@ -1,4 +1,4 @@
-// Dr. Karine Megerdoomian Showcase — Clean Collapsible Navigation, Unmuted Video, Calendar & Live Booking
+// Dr. Karine Megerdoomian Showcase — Unified Finder, Collapsible Directory, Unmuted Video, Calendar, Contact & Booking
 (function () {
   "use strict";
 
@@ -10,6 +10,14 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+
+  function shortSentence(text, maxLen) {
+    const clean = String(text || "").trim();
+    if (clean.length <= maxLen) return clean;
+    const cut = clean.slice(0, maxLen);
+    const lastSpace = cut.lastIndexOf(" ");
+    return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut) + "…";
+  }
 
   // ==================== 1. THEME TOGGLE (Original Light Palette ALWAYS Default) ====================
   const themeBtn = document.getElementById("themeToggleBtn");
@@ -32,6 +40,15 @@
 
   // ==================== 2. COLLAPSIBLE ACCORDION SECTIONS ====================
   const sections = Array.from(document.querySelectorAll(".acc-section"));
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mobileDrawer = document.getElementById("mobileDrawer");
+
+  function closeMobileDrawer() {
+    if (mobileDrawer) {
+      mobileDrawer.classList.remove("is-open");
+      if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
+    }
+  }
 
   function setSectionOpen(sectionEl, open) {
     if (!sectionEl) return;
@@ -67,17 +84,13 @@
     collapseAllBtn.addEventListener("click", () => sections.forEach((s) => setSectionOpen(s, false)));
   }
 
-  // Auto-open section when clicking nav links or Explore Her Work
   document.querySelectorAll("[data-open-acc]").forEach((link) => {
     link.addEventListener("click", (e) => {
       const targetId = link.getAttribute("data-open-acc");
       if (targetId) {
         e.preventDefault();
         openSectionById(targetId, true);
-        if (mobileDrawer) {
-          mobileDrawer.classList.remove("is-open");
-          if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
-        }
+        closeMobileDrawer();
       }
     });
   });
@@ -90,9 +103,6 @@
     });
   }
 
-  // Mobile Menu Drawer
-  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
-  const mobileDrawer = document.getElementById("mobileDrawer");
   if (mobileMenuBtn && mobileDrawer) {
     mobileMenuBtn.addEventListener("click", () => {
       const open = mobileDrawer.classList.toggle("is-open");
@@ -100,19 +110,20 @@
     });
   }
 
-  // ==================== 3. SPLASH VIDEO (UNMUTED BY DEFAULT) ====================
+  // ==================== 3. SPLASH VIDEO (UNMUTED BY DEFAULT, NATURAL PACE) ====================
   const video = document.getElementById("splashVideo");
   const overlay = document.getElementById("videoPlayOverlay");
   const timecode = document.getElementById("vidTimecode");
   const chapPills = Array.from(document.querySelectorAll(".chap-pill"));
 
   const fmtTime = (sec) => {
-    const s = Math.max(0, Math.floor(sec || 0));
-    return "00:" + String(s).padStart(2, "0");
+    const total = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
   };
 
   if (video) {
-    // Explicitly ensure unmuted by default
     video.muted = false;
     video.volume = 1.0;
 
@@ -140,10 +151,16 @@
       if (overlay) overlay.classList.remove("is-hidden");
     });
 
+    video.addEventListener("loadedmetadata", () => {
+      if (timecode && isFinite(video.duration) && video.duration > 0) {
+        timecode.textContent = "00:00 / " + fmtTime(video.duration);
+      }
+    });
+
     video.addEventListener("timeupdate", () => {
       const t = video.currentTime || 0;
       if (timecode) {
-        const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 30;
+        const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 62;
         timecode.textContent = fmtTime(t) + " / " + fmtTime(dur);
       }
       let activeIdx = 0;
@@ -162,24 +179,304 @@
     });
   }
 
-  // ==================== 4. PUBLICATIONS ARCHIVE (SHORT INTRO -> EXPANDABLE ABSTRACT) ====================
+  // ==================== 4. UNIFIED SEARCH & FILTER BAR (ABOVE EXPLORE BY TOPIC) ====================
+  const ufInput = document.getElementById("unifiedSearchInput");
+  const ufSort = document.getElementById("unifiedSortSelect");
+  const ufClearBtn = document.getElementById("unifiedClearBtn");
+  const ufClearInlineBtn = document.getElementById("unifiedClearInlineBtn");
+  const ufCatPills = Array.from(document.querySelectorAll("[data-uf-cat]"));
+  const ufTopicPills = Array.from(document.querySelectorAll("[data-uf-topic]"));
+  const ufResultsWrap = document.getElementById("unifiedResultsWrap");
+  const ufResultsCount = document.getElementById("unifiedResultsCount");
+  const ufResultsGrid = document.getElementById("unifiedResultsGrid");
+
+  const todayIso = new Date().toISOString().slice(0, 10);
+
+  function inferThemes(text) {
+    const s = String(text || "").toLowerCase();
+    const themes = [];
+    if (/\bai\b|llm|language model|machine learning|neural|mitre|zoorna ai|responsible ai|benchmark/.test(s)) {
+      themes.push("AI & LLMs");
+    }
+    if (/syntax|predicate|verb|morphology|fractal|linguistic|grammar|pedagogy|locatum/.test(s)) {
+      themes.push("Linguistics & Syntax");
+    }
+    if (/taarof|cultur|pragmatic|hesitate|politeness|society|women|feminno/.test(s)) {
+      themes.push("Culture & Taarof");
+    }
+    if (/persian|kurdish|armenian|tajik|iranian|multilingual|low-resource|underrepresented|silkroad/.test(s)) {
+      themes.push("Multilingual & Low-Resource");
+    }
+    if (/non-profit|501\(c\)|sovereignty|institute|mitra|sanctuary|silkroadnlp|community/.test(s)) {
+      themes.push("Non-Profit & Sovereignty");
+    }
+    return themes.length ? themes : ["AI & LLMs"];
+  }
+
+  function parseApproxDate(dateStr, yearFallback) {
+    if (!dateStr) return (yearFallback || "2020") + "-01-01";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
+    const d = Date.parse(dateStr);
+    if (!isNaN(d)) return new Date(d).toISOString().slice(0, 10);
+    const m = String(dateStr).match(/\d{4}/);
+    return (m ? m[0] : (yearFallback || "2020")) + "-01-01";
+  }
+
+  function buildUnifiedCatalog() {
+    const items = [];
+
+    // Events, Talks, Press from DATA.events
+    (DATA.events || []).forEach((ev) => {
+      const catRaw = String(ev.category || "");
+      let format = "Events";
+      if (/keynote|talk|lecture/i.test(catRaw)) format = "Talks & Keynotes";
+      else if (/media|press/i.test(catRaw)) format = "Media & Press";
+      else if (/book/i.test(catRaw)) format = "Books";
+
+      const iso = parseApproxDate(ev.date);
+      const isUpcoming = iso >= todayIso || ev.status === "upcoming";
+      const hay = [ev.title, ev.venue, ev.role, ev.description, ev.category].join(" ");
+      items.push({
+        id: ev.id,
+        title: ev.title,
+        format,
+        formats: format === "Talks & Keynotes" ? ["Talks & Keynotes", "Events"] : [format, "Events"],
+        dateIso: iso,
+        dateLabel: ev.dateDisplay || ev.date,
+        isUpcoming,
+        meta: ev.venue || ev.role || "",
+        summary: ev.description || "",
+        link: ev.link || "",
+        linkLabel: ev.linkLabel || "View Details",
+        themes: inferThemes(hay),
+        searchHay: hay.toLowerCase(),
+      });
+    });
+
+    // Verified Recorded Talks on YouTube
+    const recordedTalks = [
+      {
+        id: "talk-yt-locatum",
+        title: "Recorded Lecture: Locatum Constructions & Persian Complex Predicates",
+        format: "Talks & Keynotes",
+        formats: ["Talks & Keynotes", "Media & Press"],
+        dateIso: "2019-04-18",
+        dateLabel: "April 18, 2019",
+        isUpcoming: false,
+        meta: "Recorded Academic Podium Lecture · YouTube",
+        summary: "Full podium lecture analyzing boundedness, denominal verbs, and complex predicate composition across English and Persian.",
+        link: "https://www.youtube.com/watch?v=zuj9JZI3fsE",
+        linkLabel: "Watch Lecture (YouTube)",
+      },
+      {
+        id: "talk-yt-toronto",
+        title: "University of Toronto Lecture: Linguistic Data-Driven Approach to Persian Language Pedagogy",
+        format: "Talks & Keynotes",
+        formats: ["Talks & Keynotes", "Events", "Media & Press"],
+        dateIso: "2023-01-14",
+        dateLabel: "January 14, 2023",
+        isUpcoming: false,
+        meta: "Virtual Lecture Series · University of Toronto & Roshan Cultural Heritage Institute",
+        summary: "Invited lecture presenting a practical, corpus-informed framework for teaching Persian compound verbs and linguistic structure.",
+        link: "https://www.youtube.com/watch?v=qN9VSV7y7ZY",
+        linkLabel: "Watch Lecture (YouTube)",
+      },
+    ];
+    recordedTalks.forEach((t) => {
+      const hay = [t.title, t.meta, t.summary].join(" ");
+      items.push({ ...t, themes: inferThemes(hay), searchHay: hay.toLowerCase() });
+    });
+
+    // Research & Publications from DATA.publications
+    (DATA.publications || []).forEach((p) => {
+      const isBook = /book/i.test(p.type || "");
+      const format = isBook ? "Books" : "Research";
+      const iso = parseApproxDate(p.dateLabel || String(p.year || "2020"), p.year);
+      const hay = [p.title, p.authors, p.venue, p.abstract, p.type, p.year, ...(p.topics || [])].join(" ");
+      items.push({
+        id: "pub-" + (p.id || p.title),
+        title: p.title,
+        format,
+        formats: isBook ? ["Books", "Research"] : ["Research"],
+        dateIso: iso,
+        dateLabel: String(p.dateLabel || p.year || ""),
+        isUpcoming: false,
+        meta: p.venue || p.type || "",
+        summary: p.abstract || "",
+        link: p.weblink || p.secondaryLink || "",
+        linkLabel: p.weblinkLabel || "View Paper",
+        themes: inferThemes(hay),
+        searchHay: hay.toLowerCase(),
+      });
+    });
+
+    // Essays from DATA.essays
+    (DATA.essays || []).forEach((es) => {
+      const iso = parseApproxDate(es.date);
+      const hay = [es.title, es.category, es.excerpt, es.date].join(" ");
+      items.push({
+        id: es.id,
+        title: es.title,
+        format: "Essays",
+        formats: ["Essays", "Media & Press"],
+        dateIso: iso,
+        dateLabel: es.date || "",
+        isUpcoming: false,
+        meta: (es.category || "Essay") + (es.readTime ? " · " + es.readTime : ""),
+        summary: es.excerpt || "",
+        link: es.url || "",
+        linkLabel: "Read Essay",
+        themes: inferThemes(hay),
+        searchHay: hay.toLowerCase(),
+      });
+    });
+
+    return items;
+  }
+
+  const unifiedCatalog = buildUnifiedCatalog();
+  let ufActiveCat = "ALL";
+  let ufActiveTopic = "ALL";
+
+  function renderUnifiedResults() {
+    if (!ufResultsWrap || !ufResultsGrid) return;
+    const q = (ufInput ? ufInput.value : "").trim().toLowerCase();
+    const sortMode = ufSort ? ufSort.value : "newest";
+    const isFiltering = q !== "" || ufActiveCat !== "ALL" || ufActiveTopic !== "ALL";
+
+    if (ufClearBtn) ufClearBtn.hidden = !isFiltering;
+    if (!isFiltering) {
+      ufResultsWrap.hidden = true;
+      ufResultsGrid.innerHTML = "";
+      return;
+    }
+
+    let matches = unifiedCatalog.filter((item) => {
+      if (ufActiveCat !== "ALL" && !item.formats.includes(ufActiveCat)) return false;
+      if (ufActiveTopic !== "ALL" && !item.themes.includes(ufActiveTopic)) return false;
+      if (q && !item.searchHay.includes(q)) return false;
+      return true;
+    });
+
+    matches = matches.slice().sort((a, b) => {
+      if (sortMode === "az") return a.title.localeCompare(b.title);
+      if (sortMode === "upcoming") {
+        if (a.isUpcoming !== b.isUpcoming) return a.isUpcoming ? -1 : 1;
+        if (a.isUpcoming && b.isUpcoming) return a.dateIso.localeCompare(b.dateIso);
+        return b.dateIso.localeCompare(a.dateIso);
+      }
+      return b.dateIso.localeCompare(a.dateIso);
+    });
+
+    ufResultsWrap.hidden = false;
+    if (ufResultsCount) {
+      ufResultsCount.textContent =
+        "Showing " + matches.length + (matches.length === 1 ? " matching item" : " matching items");
+    }
+
+    if (!matches.length) {
+      ufResultsGrid.innerHTML =
+        '<div class="expand-card" style="grid-column:1/-1;"><p class="card-intro">No events, media, talks, or works matched those filters. Try clearing one filter or broadening your search.</p></div>';
+      return;
+    }
+
+    ufResultsGrid.innerHTML = matches
+      .map((item) => {
+        return (
+          '<article class="expand-card">' +
+          '<div class="card-kicker">' +
+          '<span class="uf-badge">' + escapeHtml(item.format) + "</span>" +
+          (item.isUpcoming ? '<span class="uf-badge is-upcoming">Upcoming</span>' : "") +
+          '<span class="mono">' + escapeHtml(item.dateLabel) + "</span>" +
+          "</div>" +
+          '<h3 class="card-title">' + escapeHtml(item.title) + "</h3>" +
+          '<p class="card-intro">' + escapeHtml(shortSentence(item.summary || item.meta, 115)) + "</p>" +
+          '<details class="item-details">' +
+          "<summary>Read more &amp; open link</summary>" +
+          '<div class="item-details-body">' +
+          (item.meta ? "<p><strong>Venue / Source:</strong> " + escapeHtml(item.meta) + "</p>" : "") +
+          (item.summary ? "<p>" + escapeHtml(item.summary) + "</p>" : "") +
+          (item.link
+            ? '<div class="item-links"><a class="btn btn-secondary btn-sm" href="' +
+              escapeHtml(item.link) +
+              '" target="_blank" rel="noopener">' +
+              escapeHtml(item.linkLabel) +
+              " &rarr;</a></div>"
+            : "") +
+          "</div></details></article>"
+        );
+      })
+      .join("");
+  }
+
+  function clearUnifiedFilters() {
+    if (ufInput) ufInput.value = "";
+    ufActiveCat = "ALL";
+    ufActiveTopic = "ALL";
+    if (ufSort) ufSort.value = "newest";
+    ufCatPills.forEach((p) => p.classList.toggle("is-active", p.getAttribute("data-uf-cat") === "ALL"));
+    ufTopicPills.forEach((p) => p.classList.toggle("is-active", p.getAttribute("data-uf-topic") === "ALL"));
+    renderUnifiedResults();
+  }
+
+  if (ufInput) ufInput.addEventListener("input", renderUnifiedResults);
+  if (ufSort) ufSort.addEventListener("change", renderUnifiedResults);
+  if (ufClearBtn) ufClearBtn.addEventListener("click", clearUnifiedFilters);
+  if (ufClearInlineBtn) ufClearInlineBtn.addEventListener("click", clearUnifiedFilters);
+
+  ufCatPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      ufActiveCat = pill.getAttribute("data-uf-cat") || "ALL";
+      ufCatPills.forEach((b) => b.classList.toggle("is-active", b === pill));
+      renderUnifiedResults();
+    });
+  });
+
+  ufTopicPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      ufActiveTopic = pill.getAttribute("data-uf-topic") || "ALL";
+      ufTopicPills.forEach((b) => b.classList.toggle("is-active", b === pill));
+      renderUnifiedResults();
+    });
+  });
+
+  // ==================== 5. PUBLICATIONS ARCHIVE (HIDDEN BY DEFAULT + HIDE ALL / SHOW ALL) ====================
   const pubListEl = document.getElementById("publicationsList");
   const pubSearchInput = document.getElementById("pubSearchInput");
   const pubFilterPills = Array.from(document.querySelectorAll("[data-pub-type]"));
   const pubCountPill = document.getElementById("pubCountPill");
+  const pubToggleAllBtn = document.getElementById("pubToggleAllBtn");
+  const totalPubs = (DATA.publications || []).length;
   let activePubType = "ALL";
-
-  function shortSentence(text, maxLen) {
-    const clean = String(text || "").trim();
-    if (clean.length <= maxLen) return clean;
-    const cut = clean.slice(0, maxLen);
-    const lastSpace = cut.lastIndexOf(" ");
-    return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut) + "…";
-  }
+  let pubShowAll = false; // Default to hidden per user request
 
   function renderPublications() {
     if (!pubListEl) return;
     const q = (pubSearchInput ? pubSearchInput.value : "").trim().toLowerCase();
+    const isFiltering = q !== "" || activePubType !== "ALL";
+    const shouldDisplay = pubShowAll || isFiltering;
+
+    if (pubToggleAllBtn) {
+      pubToggleAllBtn.textContent = shouldDisplay ? "Hide All" : "Show All (" + totalPubs + ")";
+    }
+
+    if (!shouldDisplay) {
+      if (pubCountPill) pubCountPill.textContent = totalPubs + " Works";
+      pubListEl.innerHTML =
+        '<div class="pub-hidden-prompt">' +
+        "<span><strong>" + totalPubs + " works archived</strong> — search, pick a filter above, or tap <em>Show All</em> to browse.</span>" +
+        '<button class="btn btn-secondary btn-sm" type="button" id="pubPromptShowBtn">Show All (' + totalPubs + ")</button>" +
+        "</div>";
+      const promptBtn = document.getElementById("pubPromptShowBtn");
+      if (promptBtn) {
+        promptBtn.addEventListener("click", () => {
+          pubShowAll = true;
+          renderPublications();
+        });
+      }
+      return;
+    }
+
     const filtered = (DATA.publications || []).filter((p) => {
       if (activePubType !== "ALL") {
         if (activePubType === "Book" && !/book/i.test(p.type)) return false;
@@ -197,7 +494,8 @@
     }
 
     if (!filtered.length) {
-      pubListEl.innerHTML = '<div class="expand-card"><p class="card-intro">No publications match your current filter. Try clearing the search box.</p></div>';
+      pubListEl.innerHTML =
+        '<div class="expand-card"><p class="card-intro">No publications match your current filter. Try clearing the search box or tapping Hide All.</p></div>';
       return;
     }
 
@@ -253,18 +551,36 @@
           "</p>" +
           (topics ? '<div class="tag-row">' + topics + "</div>" : "") +
           (links.length ? '<div class="item-links">' + links.join("") + "</div>" : "") +
-          "</div>" +
-          "</details>" +
-          "</article>"
+          "</div></details></article>"
         );
       })
       .join("");
+  }
+
+  if (pubToggleAllBtn) {
+    pubToggleAllBtn.addEventListener("click", () => {
+      const q = (pubSearchInput ? pubSearchInput.value : "").trim();
+      const currentlyShowing = pubShowAll || q !== "" || activePubType !== "ALL";
+      if (currentlyShowing) {
+        pubShowAll = false;
+        activePubType = "ALL";
+        if (pubSearchInput) pubSearchInput.value = "";
+        pubFilterPills.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-pub-type") === "ALL"));
+      } else {
+        pubShowAll = true;
+      }
+      renderPublications();
+    });
   }
 
   pubFilterPills.forEach((pill) => {
     pill.addEventListener("click", () => {
       activePubType = pill.getAttribute("data-pub-type") || "ALL";
       pubFilterPills.forEach((b) => b.classList.toggle("is-active", b === pill));
+      if (activePubType === "ALL" && !(pubSearchInput && pubSearchInput.value.trim())) {
+        // Clicking "All" while hidden shows all so the pill feels responsive
+        pubShowAll = true;
+      }
       renderPublications();
     });
   });
@@ -274,7 +590,51 @@
   }
   renderPublications();
 
-  // ==================== 5. SPEAKING & EVENTS CALENDAR ====================
+  // ==================== 6. CONTACT & BOOKING TAB SWITCHER ====================
+  const tabContact = document.getElementById("tabContact");
+  const tabBooking = document.getElementById("tabBooking");
+  const paneContact = document.getElementById("paneContact");
+  const paneBooking = document.getElementById("paneBooking");
+
+  function switchInquiryTab(tabName) {
+    const isBooking = tabName === "booking";
+    if (tabContact) {
+      tabContact.classList.toggle("is-active", !isBooking);
+      tabContact.setAttribute("aria-selected", !isBooking ? "true" : "false");
+    }
+    if (tabBooking) {
+      tabBooking.classList.toggle("is-active", isBooking);
+      tabBooking.setAttribute("aria-selected", isBooking ? "true" : "false");
+    }
+    if (paneContact) paneContact.hidden = isBooking;
+    if (paneBooking) paneBooking.hidden = !isBooking;
+  }
+
+  document.querySelectorAll("[data-switch-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      switchInquiryTab(btn.getAttribute("data-switch-tab"));
+    });
+  });
+
+  document.querySelectorAll("[data-inquiry-tab]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const targetTab = link.getAttribute("data-inquiry-tab");
+      if (targetTab) {
+        e.preventDefault();
+        switchInquiryTab(targetTab);
+        closeMobileDrawer();
+        const sec = document.getElementById("contact-section");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+  // Respect URL hash on load
+  if (window.location.hash === "#booking") {
+    switchInquiryTab("booking");
+  }
+
+  // ==================== 7. SPEAKING & EVENTS CALENDAR (NEXT 3 UPCOMING + EXPANDABLE PAST EVENTS) ====================
   const calGrid = document.getElementById("calGrid");
   const calMonthLabel = document.getElementById("calMonthLabel");
   const calPrevBtn = document.getElementById("calPrevBtn");
@@ -282,9 +642,8 @@
   const eventsListEl = document.getElementById("eventsList");
   const bkDateInput = document.getElementById("bkDate");
 
-  // Anchor on March 2027 (SilkRoadNLP 2027 · EACL Athens, March 14, 2027)
   let calYear = 2027;
-  let calMonth = 2; // 0-indexed (2 = March)
+  let calMonth = 2; // March 2027 (SilkRoadNLP 2027 · Athens)
 
   const monthNames = [
     "January", "February", "March", "April", "May", "June",
@@ -294,9 +653,11 @@
   const eventDatesSet = new Set((DATA.events || []).map((ev) => ev.date));
 
   function prefillBookingDate(isoDate) {
-    if (bkDateInput) bkDateInput.value = isoDate;
-    const bookingEl = document.getElementById("booking");
-    if (bookingEl) bookingEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    switchInquiryTab("booking");
+    if (bkDateInput && isoDate) bkDateInput.value = isoDate;
+    const sec = document.getElementById("contact-section");
+    if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (bkDateInput && !isoDate) bkDateInput.focus();
   }
 
   function renderCalendar() {
@@ -355,50 +716,110 @@
   }
   renderCalendar();
 
+  function renderEventCard(ev, isUpcoming) {
+    const imgHtml = ev.image
+      ? '<img class="card-thumb-wide" src="' + escapeHtml(ev.image) + '" alt="' + escapeHtml(ev.title) + '" loading="lazy" />'
+      : "";
+    const dateText = ev.dateDisplay || ev.dateLabel || ev.date;
+    const venueText = ev.venue || ev.location || "";
+    const descText = ev.description || ev.summary || "";
+    const linkHref = ev.link || ev.url || "";
+    const linkTxt = ev.linkLabel || "Event Page";
+    return (
+      '<article class="expand-card">' +
+      '<div class="expand-card-row">' +
+      imgHtml +
+      "<div>" +
+      '<div class="card-kicker"><span class="mono">' +
+      escapeHtml(dateText) +
+      "</span><span>" +
+      escapeHtml(ev.category || "") +
+      "</span>" +
+      (isUpcoming ? '<span class="badge-sage">Upcoming</span>' : "") +
+      "</div>" +
+      '<h3 class="card-title">' +
+      escapeHtml(ev.title) +
+      "</h3>" +
+      '<p class="card-intro">' +
+      escapeHtml(shortSentence(descText || venueText, 120)) +
+      "</p>" +
+      "</div></div>" +
+      '<details class="item-details">' +
+      "<summary>Expand event details &amp; booking option</summary>" +
+      '<div class="item-details-body">' +
+      (venueText ? "<p><strong>Venue:</strong> " + escapeHtml(venueText) + "</p>" : "") +
+      (ev.role ? "<p><strong>Role:</strong> " + escapeHtml(ev.role) + "</p>" : "") +
+      (descText ? "<p>" + escapeHtml(descText) + "</p>" : "") +
+      '<div class="item-links">' +
+      (linkHref
+        ? '<a class="btn btn-secondary btn-sm" href="' + escapeHtml(linkHref) + '" target="_blank" rel="noopener">' + escapeHtml(linkTxt) + " &rarr;</a>"
+        : "") +
+      '<button class="btn btn-ghost btn-sm" type="button" data-book-date="' +
+      escapeHtml(ev.date) +
+      '">Inquire About Similar Talk</button>' +
+      "</div></div></details></article>"
+    );
+  }
+
   if (eventsListEl) {
-    eventsListEl.innerHTML = (DATA.events || [])
-      .map((ev) => {
-        const isUpcoming = ev.status === "Upcoming" || ev.date >= "2027-01-01";
-        const imgHtml = ev.image
-          ? '<img class="card-thumb-wide" src="' + escapeHtml(ev.image) + '" alt="' + escapeHtml(ev.title) + '" loading="lazy" />'
-          : "";
-        return (
-          '<article class="expand-card">' +
-          '<div class="expand-card-row">' +
-          imgHtml +
-          "<div>" +
-          '<div class="card-kicker"><span class="mono">' +
-          escapeHtml(ev.dateLabel || ev.date) +
-          "</span><span>" +
-          escapeHtml(ev.category || "") +
-          "</span>" +
-          (isUpcoming ? '<span class="badge-sage">Upcoming</span>' : "") +
-          "</div>" +
-          '<h3 class="card-title">' +
-          escapeHtml(ev.title) +
-          "</h3>" +
-          '<p class="card-intro">' +
-          escapeHtml(shortSentence(ev.summary || ev.description || ev.location, 120)) +
-          "</p>" +
-          "</div></div>" +
-          '<details class="item-details">' +
-          "<summary>Expand event details &amp; booking option</summary>" +
-          '<div class="item-details-body">' +
-          (ev.location ? "<p><strong>Location / Venue:</strong> " + escapeHtml(ev.location) + "</p>" : "") +
-          "<p>" +
-          escapeHtml(ev.summary || ev.description || "") +
-          "</p>" +
-          '<div class="item-links">' +
-          (ev.url
-            ? '<a class="btn btn-secondary btn-sm" href="' + escapeHtml(ev.url) + '" target="_blank" rel="noopener">Event Page &rarr;</a>'
-            : "") +
-          '<button class="btn btn-ghost btn-sm" type="button" data-book-date="' +
-          escapeHtml(ev.date) +
-          '">Inquire About Similar Talk</button>' +
-          "</div></div></details></article>"
-        );
-      })
-      .join("");
+    const allEvents = (DATA.events || []).slice();
+    const upcomingEvents = allEvents
+      .filter((ev) => (ev.date && ev.date >= todayIso) || ev.status === "upcoming")
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+      .slice(0, 3);
+    const upcomingIds = new Set(upcomingEvents.map((e) => e.id));
+    const pastEvents = allEvents
+      .filter((ev) => !upcomingIds.has(ev.id))
+      .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+    let html = '<div class="events-group-header"><span>Upcoming Events (Next 3)</span><span class="mono">' + upcomingEvents.length + " Announced</span></div>";
+
+    if (upcomingEvents.length) {
+      html += upcomingEvents.map((ev) => renderEventCard(ev, true)).join("");
+    }
+
+    if (upcomingEvents.length < 3) {
+      html +=
+        '<div class="events-upcoming-cta">' +
+        "<span>Looking to host Dr. Megerdoomian for an upcoming keynote, panel, or university lecture?</span>" +
+        '<button class="btn btn-secondary btn-sm" type="button" id="requestUpcomingDateBtn">Request an Upcoming Date &rarr;</button>' +
+        "</div>";
+    }
+
+    if (pastEvents.length) {
+      html +=
+        '<div class="past-events-toggle-row">' +
+        '<button class="btn btn-secondary btn-sm" type="button" id="togglePastEventsBtn" aria-expanded="false" aria-controls="pastEventsPanel">Show Past Events (' +
+        pastEvents.length +
+        ")</button>" +
+        "</div>" +
+        '<div class="past-events-panel" id="pastEventsPanel" hidden>' +
+        '<div class="events-group-header" style="margin-top:4px;"><span>Past Events &amp; Speaking Highlights</span><span class="mono">' +
+        pastEvents.length +
+        " Past</span></div>" +
+        pastEvents.map((ev) => renderEventCard(ev, false)).join("") +
+        "</div>";
+    }
+
+    eventsListEl.innerHTML = html;
+
+    const reqUpBtn = document.getElementById("requestUpcomingDateBtn");
+    if (reqUpBtn) {
+      reqUpBtn.addEventListener("click", () => prefillBookingDate(""));
+    }
+
+    const togglePastBtn = document.getElementById("togglePastEventsBtn");
+    const pastPanel = document.getElementById("pastEventsPanel");
+    if (togglePastBtn && pastPanel) {
+      togglePastBtn.addEventListener("click", () => {
+        const willShow = pastPanel.hidden;
+        pastPanel.hidden = !willShow;
+        togglePastBtn.setAttribute("aria-expanded", willShow ? "true" : "false");
+        togglePastBtn.textContent = willShow
+          ? "Hide Past Events"
+          : "Show Past Events (" + pastEvents.length + ")";
+      });
+    }
 
     eventsListEl.querySelectorAll("[data-book-date]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -407,7 +828,7 @@
     });
   }
 
-  // ==================== 6. ESSAYS (SHORT INTRO -> EXPANDABLE SUMMARY) ====================
+  // ==================== 8. ESSAYS (SHORT INTRO -> EXPANDABLE SUMMARY) ====================
   const essaysListEl = document.getElementById("essaysList");
   if (essaysListEl) {
     essaysListEl.innerHTML = (DATA.essays || [])
@@ -450,7 +871,7 @@
       .join("");
   }
 
-  // ==================== 7. SITE-WIDE EXPANDING SEARCH (AUTO-OPENS MATCHING SECTIONS) ====================
+  // ==================== 9. SITE-WIDE EXPANDING SEARCH (HEADER DRAWER) ====================
   const searchToggleBtn = document.getElementById("searchToggleBtn");
   const searchDrawer = document.getElementById("searchDrawer");
   const globalSearchInput = document.getElementById("globalSearchInput");
@@ -489,14 +910,10 @@
       return;
     }
     let matchedSections = 0;
-    let firstMatch = null;
     sections.forEach((sec) => {
       const hit = sec.textContent.toLowerCase().includes(q);
       setSectionOpen(sec, hit);
-      if (hit) {
-        matchedSections++;
-        if (!firstMatch) firstMatch = sec;
-      }
+      if (hit) matchedSections++;
     });
     if (globalSearchStatus) {
       globalSearchStatus.textContent = matchedSections
@@ -523,7 +940,72 @@
     });
   }
 
-  // ==================== 8. LIVE BOOKING REQUEST FORM (/api/booking-request) ====================
+  // ==================== 10. LIVE CONTACT FORM (/api/contact) ====================
+  const contactForm = document.getElementById("contactForm");
+  const ctSubmitBtn = document.getElementById("ctSubmitBtn");
+  const ctStatus = document.getElementById("ctStatus");
+
+  if (contactForm) {
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (ctStatus) {
+        ctStatus.className = "form-status";
+        ctStatus.textContent = "";
+      }
+      const fd = new FormData(contactForm);
+      const payload = {
+        website: String(fd.get("website") || ""),
+        name: String(fd.get("name") || "").trim(),
+        email: String(fd.get("email") || "").trim(),
+        affiliation: String(fd.get("affiliation") || "").trim(),
+        inquiryType: String(fd.get("inquiryType") || "").trim(),
+        message: String(fd.get("message") || "").trim(),
+        consent: Boolean(document.getElementById("ctConsent") && document.getElementById("ctConsent").checked)
+      };
+
+      if (payload.name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email) || !payload.inquiryType || payload.message.length < 5 || !payload.consent) {
+        if (ctStatus) {
+          ctStatus.className = "form-status is-err";
+          ctStatus.textContent = "Please complete your name, valid email, inquiry type, brief message, and confirmation checkbox.";
+        }
+        return;
+      }
+
+      if (ctSubmitBtn) {
+        ctSubmitBtn.disabled = true;
+        ctSubmitBtn.textContent = "Sending…";
+      }
+
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (!res.ok || !json.ok) {
+          throw new Error(json.error || "Unable to send message.");
+        }
+        if (ctStatus) {
+          ctStatus.className = "form-status is-ok";
+          ctStatus.textContent = "Message received (Ref: " + json.referenceId + "). Thank you—your message for Dr. Karine Megerdoomian has been logged.";
+        }
+        contactForm.reset();
+      } catch (err) {
+        if (ctStatus) {
+          ctStatus.className = "form-status is-err";
+          ctStatus.textContent = err.message || "Unable to send message right now. Please try again.";
+        }
+      } finally {
+        if (ctSubmitBtn) {
+          ctSubmitBtn.disabled = false;
+          ctSubmitBtn.innerHTML = "Send Message to Dr. Megerdoomian &rarr;";
+        }
+      }
+    });
+  }
+
+  // ==================== 11. LIVE BOOKING REQUEST FORM (/api/booking-request) ====================
   const bookingForm = document.getElementById("bookingForm");
   const bkSubmitBtn = document.getElementById("bkSubmitBtn");
   const bkStatus = document.getElementById("bkStatus");
