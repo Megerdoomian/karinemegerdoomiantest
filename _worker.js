@@ -1189,7 +1189,9 @@ export default {
     } else if (url.pathname.startsWith("/api/admin/")) {
       response = await handleAdminApi(request, env, url);
     } else if (url.pathname === "/admin" || url.pathname === "/admin/") {
-      const adminReq = new Request(new URL("/admin/index.html", url.origin), request);
+      const adminReq = url.pathname === "/admin"
+        ? new Request(new URL("/admin/", url.origin), request)
+        : request;
       response = await env.ASSETS.fetch(adminReq);
       extraHeaders = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
     } else {
