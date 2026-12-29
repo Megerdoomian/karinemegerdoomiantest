@@ -1973,3 +1973,61 @@ html body footer.km-footer .km-footer__meta p {
 .cal-selected-day .cal-selected-summary { white-space: pre-line; }
 .cal-selected-image { display: block; width: 100%; max-height: 260px; object-fit: contain; border-radius: 8px; background: var(--surface-tint); margin-bottom: 4px; }
 .cal-book-different { display: inline-block; margin-top: 10px; padding: 4px 0; border: 0; background: transparent; color: var(--accent); font: inherit; font-size: 0.84rem; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Homepage links to dedicated Bio and Research pages */
+.hero-page-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 26px;
+}
+.hero-page-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid #353c95;
+  border-radius: 999px;
+  background: #353c95;
+  color: #ffffff;
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 300ms var(--ease-spring), background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+.hero-page-links a + a {
+  background: var(--surface);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.hero-page-links a:hover {
+  background: #2b3178;
+  border-color: #2b3178;
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+.hero-page-links a:active { transform: scale(.98); transition-duration: 0ms; }
+.nav-link[aria-current="page"] { color: var(--accent); background: var(--bg-soft); font-weight: 600; }
+@media (max-width: 680px) {
+  .hero-page-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-bottom: 22px; }
+  .hero-page-links a { padding: 8px 6px; gap: 4px; font-size: .83rem; min-height: 44px; }
+  .hero-page-links a span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-page-links a { transition: none; }
+}
+
+/* Keep all homepage header controls within narrow mobile screens */
+@media (max-width: 420px) {
+  .header-inner { gap: 8px; }
+  .header-inner .brand { gap: 7px; }
+  .header-inner .brand-mark { width: 30px; height: 30px; }
+  .header-inner .brand-name { font-size: .9rem; }
+  .header-inner .header-actions { gap: 4px; }
+  .header-inner .header-actions .icon-btn { width: 34px; height: 38px; }
+}

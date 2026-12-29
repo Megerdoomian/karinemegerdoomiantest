@@ -1,0 +1,102 @@
+/* Dedicated Bio and Research pages */
+.content-page [id] { scroll-margin-top: calc(var(--header-h) + 18px); }
+.content-page .content-hero {
+  padding: 28px 0 56px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+.breadcrumbs { display: flex; align-items: center; gap: 10px; margin-bottom: 30px; font-size: .88rem; color: var(--ink-body); }
+.breadcrumbs a { color: var(--accent); }
+.page-kicker { margin: 0 0 12px; color: var(--accent); font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; line-height: 1.5; }
+.content-page h1 { font-size: clamp(2.35rem, 5vw, 3.65rem); line-height: 1.12; margin-bottom: 28px; }
+.content-page h2 { font-size: clamp(1.65rem, 3vw, 2.2rem); line-height: 1.25; margin: 0 0 26px; }
+.content-page h3 { font-size: 1.22rem; line-height: 1.4; margin: 0 0 16px; }
+.content-page p { margin: 0 0 18px; line-height: 1.8; color: var(--ink-body); overflow-wrap: break-word; }
+.content-page p:last-child { margin-bottom: 0; }
+.content-page strong { font-weight: 600; color: var(--ink); }
+.content-page a:not(.btn):not(.breadcrumbs a) { text-underline-offset: 3px; }
+
+.bio-intro { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(260px, .85fr); gap: 56px; align-items: start; }
+.bio-copy { font-size: 1.04rem; }
+.bio-aside { display: grid; gap: 18px; padding-top: 8px; }
+.bio-photo { margin: 0; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-soft); box-shadow: var(--shadow-sm); }
+.bio-photo img { width: 100%; height: auto; aspect-ratio: 4 / 4.3; object-fit: cover; object-position: center top; border-radius: 12px; }
+.bio-photo figcaption { padding: 14px 8px 8px; display: flex; flex-direction: column; gap: 3px; }
+.bio-photo figcaption strong { font-family: var(--font-serif); font-size: 1.05rem; }
+.bio-photo figcaption span { font-size: .85rem; line-height: 1.5; }
+.page-toc { display: flex; flex-direction: column; padding: 16px 20px 8px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); }
+.content-page .page-toc p { font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+.content-page .page-toc a { text-decoration: none; padding: 9px 0; border-top: 1px solid var(--border); color: var(--ink-body); font-size: .93rem; font-weight: 500; }
+.content-page .page-toc a:hover { color: var(--accent); }
+
+.content-section { padding: 56px 0; border-bottom: 1px solid var(--border); background: var(--bg); }
+.content-section.alt { background: var(--bg-soft); }
+.education-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; }
+.education-grid li { padding: 20px 22px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); line-height: 1.65; }
+.education-grid em { display: inline-block; margin-top: 5px; font-size: .92rem; }
+
+.content-grid, .projects-grid, .personal-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.content-card, .project-card { min-width: 0; padding: 28px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.content-section.alt .content-card { background: var(--surface); }
+.content-section:not(.alt) .content-card { background: var(--bg-soft); }
+.content-grid.odd-grid .content-card:last-child { grid-column: 1 / -1; }
+.card-number { display: block; font-family: var(--font-mono); font-variant-numeric: slashed-zero tabular-nums; font-size: .82rem; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+.content-card:nth-child(3n+2) .card-number { color: var(--sage); }
+.content-card:nth-child(3n) .card-number { color: var(--warm); }
+.content-card p, .project-card p { font-size: .98rem; line-height: 1.75; }
+.beyond-card { display: flex; flex-direction: column; justify-content: center; border-top: 4px solid var(--sage); }
+.personal-grid { align-items: stretch; }
+
+.research-intro { max-width: 900px; padding-top: 12px; }
+.content-page .research-intro .page-lead { font-family: var(--font-serif); font-size: clamp(1.2rem, 2.4vw, 1.65rem); line-height: 1.55; color: var(--ink); margin-bottom: 28px; }
+.section-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.content-page .section-pills a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 16px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--bg-soft); color: var(--ink); font-size: .9rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.content-page .section-pills a:hover { border-color: var(--accent); color: var(--accent); }
+.research-reading { max-width: 864px; margin-inline: 0; font-size: 1.04rem; }
+.research-question { margin: 30px 0; padding: 24px 28px; border-left: 4px solid var(--accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; background: var(--bg-soft); }
+.content-page .research-question p { font-family: var(--font-serif); font-size: clamp(1.08rem, 2vw, 1.32rem); line-height: 1.65; color: var(--ink); }
+.projects-grid .project-card:first-child { grid-column: 1 / -1; }
+.project-card { border-top: 4px solid var(--accent); }
+.project-card:nth-child(3) { border-top-color: var(--sage); }
+.project-card:nth-child(4) { border-top-color: var(--warm); }
+.content-page .project-meta { display: inline-block; margin: 0 0 14px; color: var(--accent); font-size: .85rem; font-weight: 600; line-height: 1.5; }
+.inline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 22px; margin-top: 26px; }
+.content-page .text-link { color: var(--accent); font-weight: 600; font-size: .94rem; }
+.content-page .btn-primary { background: #353c95; border-color: #353c95; color: #fff; }
+.content-page .btn-primary:hover { background: #2b3178; border-color: #2b3178; }
+
+.cross-links { padding: 48px 0 16px; }
+.cross-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+.content-page .cross-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-soft); text-decoration: none; transition: transform 300ms var(--ease-spring), border-color 300ms ease, box-shadow 300ms ease; }
+.content-page .cross-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-md); }
+.cross-title { color: var(--accent); font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.cross-desc { color: var(--ink-body); font-size: .88rem; line-height: 1.6; }
+.content-page .cross-card:active, .hero-page-links a:active { transform: scale(.98); transition-duration: 0ms; }
+
+@media (max-width: 900px) {
+ .bio-intro { grid-template-columns: minmax(0,1fr); gap: 28px; }
+ .bio-aside { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; padding: 0; }
+ .cross-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 680px) {
+ .content-page .content-hero { padding: 22px 0 32px; }
+ .breadcrumbs { margin-bottom: 22px; }
+ .content-page h1 { margin-bottom: 22px; }
+ .content-section { padding: 36px 0; }
+ .education-grid, .content-grid, .projects-grid, .personal-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+ .content-card, .project-card { padding: 22px 20px; }
+ .bio-aside { max-width: 380px; width: 100%; margin-inline: auto; grid-template-columns: minmax(0,1fr); }
+ .bio-photo img { aspect-ratio: 4 / 3.4; object-position: center 25%; }
+ .research-question { padding: 18px; }
+ .cross-links { padding-top: 32px; }
+ .cross-grid { grid-template-columns: minmax(0,1fr); }
+ .content-page .section-pills a { white-space: normal; text-align: center; }
+}
+@media (max-width: 360px) {
+ .content-page .inline-actions .btn { white-space: normal; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .content-page *, .hero-page-links a { transition: none !important; animation: none !important; }
+ .content-page .cross-card:hover { transform: none; }
+}
+.projects-grid .project-card:last-child { grid-column: 1 / -1; }

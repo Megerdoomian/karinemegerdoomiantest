@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=10" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
 </head>
 <body>
   <div class="announcement-banner" id="announcementBanner" hidden role="region" aria-label="Site announcement"></div>
@@ -27,9 +27,9 @@
       </a>
 
       <nav class="main-nav" aria-label="Primary navigation">
-        <a class="nav-link" href="#about" data-open-acc="about">About</a>
+        <a class="nav-link" href="/about/">About</a>
         <a class="nav-link" href="#books" data-open-acc="books">Books</a>
-        <a class="nav-link" href="#research" data-open-acc="research">Research</a>
+        <a class="nav-link" href="/research/">Research</a>
         <a class="nav-link" href="#business" data-open-acc="business">Ventures</a>
         <a class="nav-link" href="#events" data-open-acc="events">Events</a>
         <a class="nav-link" href="#contact-section" data-inquiry-tab="contact">Contact</a>
@@ -65,8 +65,9 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu">
     <div class="mobile-drawer-links">
-      <a href="#about" data-open-acc="about">About &amp; Credentials</a>
+      <a href="/about/">Bio (About Me)</a>
       <a href="#books" data-open-acc="books">Books &amp; Reference Volumes</a>
+      <a href="/research/">Research Overview</a>
       <a href="#research" data-open-acc="research">Research &amp; Publications</a>
       <a href="#business" data-open-acc="business">Business &amp; Advisory (Zoorna AI)</a>
       <a href="#nonprofit" data-open-acc="nonprofit">Non-Profit &amp; Impact</a>
@@ -86,6 +87,10 @@
       </div>
 
       <div class="container">
+        <nav class="hero-page-links" aria-label="Bio and research pages">
+          <a href="/about/">Bio (About Me) <span aria-hidden="true">→</span></a>
+          <a href="/research/">Research Overview <span aria-hidden="true">→</span></a>
+        </nav>
         <div class="hero-grid">
           <div>
             <div class="hero-eyebrow">
@@ -786,6 +791,8 @@
       <nav class="km-footer__nav" aria-label="Footer">
         <ul class="km-footer__links">
           <li><a href="/" aria-current="page">Home</a></li>
+          <li><a href="/about/">About / Bio</a></li>
+          <li><a href="/research/">Research Overview</a></li>
           <li><a href="/privacy/">Privacy</a></li>
           <li><a href="/terms/">Terms</a></li>
           <li><a href="/site-map/">Site Map</a></li>
