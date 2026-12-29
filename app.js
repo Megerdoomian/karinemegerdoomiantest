@@ -629,10 +629,71 @@
     });
   });
 
-  // Respect URL hash on load
-  if (window.location.hash === "#booking") {
-    switchInquiryTab("booking");
+  // Respect URL hash on load (and on hash changes), expanding the matching collapsible section.
+  const HASH_ALIASES = {
+    "section-about": "about",
+    "section-books": "books",
+    "section-research": "research",
+    "section-ventures": "business",
+    "section-business": "business",
+    "section-nonprofit": "nonprofit",
+    "section-events": "events",
+    "section-essays": "essays",
+    "hero": "top",
+    "booking-section": "booking",
+    "contact": "contact-section"
+  };
+  const CHILD_PARENT = {
+    "book-predicate-composition": "books",
+    "book-persian-pedagogy": "books",
+    "book-heritage-l2": "books",
+    "book-oxford-handbook": "books",
+    "zoorna-institute": "nonprofit",
+    "mitra-scholar": "nonprofit",
+    "artemis-house": "nonprofit"
+  };
+
+  function revealHashTarget() {
+    let id = "";
+    try {
+      id = decodeURIComponent((window.location.hash || "").slice(1));
+    } catch (_) {
+      id = (window.location.hash || "").slice(1);
+    }
+    if (!id) return;
+    id = HASH_ALIASES[id] || id;
+
+    if (id === "booking" || id === "contact-section") {
+      switchInquiryTab(id === "booking" ? "booking" : "contact");
+      const sec = document.getElementById("contact-section");
+      if (sec && window.location.hash !== "#booking") {
+        requestAnimationFrame(() => sec.scrollIntoView({ behavior: "smooth", block: "start" }));
+      } else if (sec) {
+        requestAnimationFrame(() => sec.scrollIntoView({ behavior: "smooth", block: "start" }));
+      }
+      return;
+    }
+
+    const parentId = CHILD_PARENT[id];
+    if (parentId) setSectionOpen(document.getElementById(parentId), true);
+
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (el.classList.contains("acc-section")) {
+      setSectionOpen(el, true);
+    } else {
+      const owner = el.closest(".acc-section");
+      if (owner) setSectionOpen(owner, true);
+      const details = el.querySelector("details");
+      if (details) details.open = true;
+    }
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "start" }));
+    });
   }
+
+  revealHashTarget();
+  window.addEventListener("hashchange", revealHashTarget);
 
   // ==================== 7. SPEAKING & EVENTS CALENDAR (NEXT 3 UPCOMING + EXPANDABLE PAST EVENTS) ====================
   const calGrid = document.getElementById("calGrid");

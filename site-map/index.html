@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Site Map — Dr. Karine Megerdoomian</title>
+  <meta name="description" content="Graphical site map of the preview website of Dr. Karine Megerdoomian." />
+  <link rel="canonical" href="https://karinemegerdoomiantest.doomshq.com/site-map/" />
+  <link rel="icon" type="image/png" href="/assets/images/site-emblem.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=5" />
+  <script>try { if (localStorage.getItem("km_theme_v2") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}</script>
+  <style>
+:root{--indent:36px;--spring:cubic-bezier(.22,1,.36,1)}
+.sm-wrap{width:min(1180px,100% - 44px);margin-inline:auto}
+.sm-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:44px 0 26px}
+.sm-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--warm)}
+.sm-eyebrow::before{content:"";width:28px;height:1.5px;background:linear-gradient(90deg,var(--accent),var(--warm),transparent)}
+.sm-intro h1{font-family:var(--font-serif);font-size:clamp(2.1rem,4.6vw,3.2rem);line-height:1.08;margin:10px 0 10px;color:var(--ink)}
+.sm-lede{margin:0;color:var(--ink-body);font-size:1.02rem;max-width:60ch}
+.sm-tools{width:min(100%,380px);flex:none}
+.sm-search{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 6px 6px 16px;border-radius:16px;background:var(--bg);border:1px solid var(--border-strong);color:var(--ink-muted);transition:border-color 250ms,box-shadow 250ms}
+.sm-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.sm-search>svg{width:18px;height:18px;flex:none}
+.sm-search input{width:100%;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;padding:8px 0;outline:none}
+.sm-search input:focus-visible{outline:none}
+.sm-search input::-webkit-search-cancel-button{display:none}
+.sm-clear{border:1px solid var(--border);border-radius:10px;min-height:36px;padding:0 12px;background:var(--bg-soft);color:var(--ink);font:inherit;font-size:.82rem;cursor:pointer}
+.sm-clear[hidden]{display:none}
+.sm-legend{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-top:8px;padding:0 4px;color:var(--ink-muted);font-size:.8rem}
+.diagram{position:relative;padding:32px 28px 30px;border-radius:24px;border:1px solid var(--border);background:var(--bg-soft);isolation:isolate;overflow:hidden}
+.connectors{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.connectors path{fill:none;stroke:color-mix(in srgb,var(--accent) 55%,transparent);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;transition:stroke 300ms,opacity 300ms}
+.connectors circle{fill:var(--bg-soft);stroke:var(--accent);stroke-width:1.8}
+.connectors g.lit path{stroke:var(--warm);stroke-width:2.4}
+.connectors g.lit circle{fill:var(--warm);stroke:var(--warm)}
+.root-row{display:flex;justify-content:flex-start;position:relative;z-index:1}
+.node{--tone:53,60,149;position:relative;z-index:1;display:flex;align-items:center;gap:12px;min-width:0;min-height:66px;padding:10px 12px;border-radius:18px;scroll-margin-top:calc(var(--header-h) + 16px);text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--border);box-shadow:var(--shadow-sm);transition:transform 320ms var(--spring),box-shadow 300ms,border-color 300ms,opacity 300ms;-webkit-tap-highlight-color:transparent;touch-action:manipulation;animation:smArrive 420ms ease backwards;animation-delay:var(--d,0ms)}
+.tone-terra{--tone:158,59,27}.tone-sage{--tone:64,124,81}.tone-indigo{--tone:53,60,149}
+.branch .node{--tone:inherit}
+.branch.tone-terra .node{--tone:158,59,27}
+.branch.tone-sage .node{--tone:64,124,81}
+.node:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px}
+.badge{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:12px;color:rgb(var(--tone));background:rgba(var(--tone),.09);box-shadow:inset 0 0 0 1px rgba(var(--tone),.22)}
+.badge svg{width:20px;height:20px}
+.copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.title{font-size:.98rem;font-weight:600;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.desc{font-size:.84rem;line-height:1.4;color:var(--ink-muted);overflow-wrap:anywhere}
+.go{width:18px;height:18px;flex:none;margin-right:4px;color:var(--ink-muted);transition:transform 320ms var(--spring),color 300ms}
+.go svg{width:18px;height:18px}
+.root{width:min(100%,440px);border-radius:22px;background:var(--accent);border-color:var(--accent);box-shadow:var(--shadow-md)}
+.root .title{font-family:var(--font-serif);font-size:1.35rem;color:#fff}
+.root .desc{color:rgba(255,255,255,.86)}
+.root .badge{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);width:48px;height:48px}
+.root .go{color:rgba(255,255,255,.9)}
+.category{border-radius:18px;background:rgba(var(--tone),.07);border-color:rgba(var(--tone),.32)}
+.category .title{font-family:var(--font-serif);font-size:1.2rem;color:rgb(var(--tone))}
+.count{flex:none;margin-right:4px;padding:4px 10px;border-radius:999px;background:rgba(var(--tone),.1);box-shadow:inset 0 0 0 1px rgba(var(--tone),.25);color:rgb(var(--tone));font-size:.8rem;font-weight:600;white-space:nowrap}
+.branches{position:relative;z-index:1;padding:26px 0 0 var(--indent);display:flex;flex-direction:column;gap:26px;margin:0;list-style:none}
+.children{padding:10px 0 0 var(--indent);display:flex;flex-direction:column;gap:10px;position:relative;margin:0;list-style:none}
+.children>li,.branch{min-width:0;position:relative}
+.branches::before,.children::before{content:"";position:absolute;left:calc(var(--indent) / 2 - 1px);width:2px;border-radius:2px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 60%,transparent) 0%,color-mix(in srgb,var(--accent) 42%,transparent) 70%,color-mix(in srgb,var(--accent) 14%,transparent) 100%);pointer-events:none;z-index:0}
+.branches::before{top:12px;bottom:24px}
+.children::before{top:0;bottom:22px}
+.children .children>li>.node{border-radius:16px;background:color-mix(in srgb,var(--bg) 80%,var(--bg-soft));box-shadow:none}
+.children .children>li>.node .badge{width:38px;height:38px}
+.children .children>li>.node .title{font-size:.93rem}
+.diagram:not(.has-svg) .children>li::before,.diagram:not(.has-svg) .branches>.branch::before{content:"";position:absolute;left:calc(-1 * var(--indent));top:-10px;width:var(--indent);height:44px;border-left:2px solid color-mix(in srgb,var(--accent) 55%,transparent);border-bottom:2px solid color-mix(in srgb,var(--accent) 55%,transparent);border-bottom-left-radius:12px}
+@media(hover:hover){.node:hover{transform:translateY(-2px);border-color:rgba(var(--tone),.6);box-shadow:var(--shadow-md)}.node:hover .go{transform:translate(2px,-2px);color:rgb(var(--tone))}.root:hover{border-color:var(--accent)}}
+.node:active{transform:scale(.98);transition-duration:0ms}
+.diagram.searching .node{opacity:.34}
+.diagram.searching .node.match{opacity:1;border-color:rgb(var(--tone));box-shadow:0 0 0 2px rgba(var(--tone),.35),var(--shadow-md)}
+.diagram.searching .connectors g{opacity:.3}
+.diagram.searching .connectors g.found{opacity:1}
+.diagram.searching .connectors g.found path{stroke:var(--warm)}
+@keyframes smArrive{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){.sm-intro{flex-direction:column;align-items:stretch;gap:18px;padding:30px 0 20px}.sm-tools{width:100%}}
+@media(max-width:560px){:root{--indent:22px}.sm-wrap{width:calc(100% - 24px)}.diagram{padding:12px 8px;border-radius:20px}.branches{padding-top:20px;gap:22px}.children{padding-top:8px;gap:8px}.node{border-radius:16px;padding:8px;gap:9px;min-height:60px}.badge{width:36px;height:36px;border-radius:10px}.badge svg{width:18px;height:18px}.title{font-size:.92rem}.desc{font-size:.8rem}.go{display:none}.root .title{font-size:1.2rem}.category .title{font-size:1.08rem}.children .children>li>.node .badge{width:32px;height:32px}}
+@media(max-width:360px){:root{--indent:20px}.sm-wrap{width:calc(100% - 16px)}.diagram{padding:10px 6px}}
+@media(prefers-reduced-motion:reduce){.diagram *,.diagram{animation:none!important;transition:none!important}.node:hover,.node:active{transform:none!important}}
+[data-theme="dark"] .root{background:#2b3178;border-color:#3a4194}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Dr. Karine Megerdoomian Home">
+        <img class="brand-mark" src="/assets/images/site-emblem.png" alt="" width="34" height="34" />
+        <span class="brand-name">Karine Megerdoomian</span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/#about">About</a>
+        <a class="nav-link" href="/#books">Books</a>
+        <a class="nav-link" href="/#research">Research</a>
+        <a class="nav-link" href="/#events">Events</a>
+        <a class="nav-link" href="/#contact-section">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="/#booking">Book to Speak</a>
+        <button class="icon-btn mobile-toggle" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu">
+    <div class="mobile-drawer-links">
+      <a href="/">Home</a>
+      <a href="/#about">About</a>
+      <a href="/#books">Books</a>
+      <a href="/#research">Research</a>
+      <a href="/#events">Events</a>
+      <a href="/#contact-section">Contact</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+    </div>
+  </div>
+
+  <main id="main">
+    <div class="sm-wrap">
+      <div class="sm-intro">
+        <div>
+          <span class="sm-eyebrow">Navigation</span>
+          <h1>Site Map</h1>
+          <p class="sm-lede">Every page and section of Dr. Karine Megerdoomian's preview site, arranged by parent and child. Select any card to open it; section links expand the matching collapsible section.</p>
+        </div>
+        <div class="sm-tools">
+          <div class="sm-search" role="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <label for="page-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Find a page</label>
+            <input id="page-search" type="search" placeholder="Find a page or section…" autocomplete="off" spellcheck="false" aria-controls="diagram" />
+            <button class="sm-clear" id="clear-search" type="button" hidden>Clear</button>
+          </div>
+          <div class="sm-legend"><span>Preview · not indexed</span><span id="search-status" role="status" aria-live="polite">Type to highlight · Enter opens the first match</span></div>
+        </div>
+      </div>
+      <nav class="diagram" id="diagram" aria-label="Site Map">
+        <svg class="connectors" id="connectors" aria-hidden="true" focusable="false"></svg>
+        
+<div class="root-row"><a class="node root" id="n-root" href="/" data-parent="" data-search="dr karine megerdoomian home front page language meaning ai systems" style="--d:0ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-6h4v6"/></svg></span><span class="copy"><span class="title">Dr. Karine Megerdoomian</span><span class="desc">Language, Meaning, and AI Systems — home</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div>
+<ul class="branches">
+<li class="branch tone-indigo" id="overview">
+<a class="node category" id="n-overview" href="/#top" data-parent="root" data-category="1" data-search="overview &amp; media splash hero, overview video, and biography /#top" style="--d:40ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></span><span class="copy"><span class="title">Overview &amp; Media</span><span class="desc">Splash hero, overview video, and biography</span></span><span class="count" aria-label="2 destinations">2</span></a>
+<ul class="children">
+<li><a class="node" id="n-hero" href="/#overview-video" data-parent="overview" data-search="splash hero overview video opening words narration" style="--d:80ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3V9Z"/></svg></span><span class="copy"><span class="title">Splash Hero &amp; Overview Video</span><span class="desc">Opening words and the narrated overview video</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+<li><a class="node" id="n-about" href="/#about" data-parent="overview" data-search="about &amp; academic credentials phd in linguistics (usc), mitre, georgetown, ucsd &amp; aua /#about" style="--d:110ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.5-6 7.5-6s6.7 2 7.5 6"/></svg></span><span class="copy"><span class="title">About &amp; Academic Credentials</span><span class="desc">PhD in Linguistics (USC), MITRE, Georgetown, UCSD &amp; AUA</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+</ul>
+</li>
+<li class="branch tone-terra" id="scholarship">
+<a class="node category" id="n-scholarship" href="/#books" data-parent="root" data-category="1" data-search="scholarship &amp; books books, publications archive, and essays /#books" style="--d:60ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/></svg></span><span class="copy"><span class="title">Scholarship &amp; Books</span><span class="desc">Books, publications archive, and essays</span></span><span class="count" aria-label="6 destinations">6</span></a>
+<ul class="children">
+<li><a class="node" id="n-books" href="/#books" data-parent="scholarship" data-search="books &amp; reference volumes four volumes, monographs, and handbook chapters /#books" style="--d:120ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg></span><span class="copy"><span class="title">Books &amp; Reference Volumes</span><span class="desc">Four volumes, monographs, and handbook chapters</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+<ul class="children">
+<li><a class="node" id="n-book1" href="/#book-predicate-composition" data-parent="books" data-search="predicate composition and complex predicates collected papers · 2026 /#book-predicate-composition" style="--d:150ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg></span><span class="copy"><span class="title">Predicate Composition and Complex Predicates</span><span class="desc">Collected Papers · 2026</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+<li><a class="node" id="n-book2" href="/#book-persian-pedagogy" data-parent="books" data-search="linguistic data-driven approach to persian language pedagogy routledge chapter · 2025 /#book-persian-pedagogy" style="--d:170ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg></span><span class="copy"><span class="title">Linguistic Data-Driven Approach to Persian Language Pedagogy</span><span class="desc">Routledge chapter · 2025</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+<li><a class="node" id="n-book3" href="/#book-heritage-l2" data-parent="books" data-search="linguistic competence of persian heritage versus second language speakers routledge handbook chapter · 2020 /#book-heritage-l2" style="--d:190ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg></span><span class="copy"><span class="title">Linguistic Competence of Persian Heritage Versus Second Language Speakers</span><span class="desc">Routledge Handbook chapter · 2020</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+<li><a class="node" id="n-book4" href="/#book-oxford-handbook" data-parent="books" data-search="computational linguistics — the oxford handbook of persian linguistics oxford university press · 2018 /#book-oxford-handbook" style="--d:210ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/></svg></span><span class="copy"><span class="title">Computational Linguistics — The Oxford Handbook of Persian Linguistics</span><span class="desc">Oxford University Press · 2018</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+</ul>
+</li>
+<li><a class="node" id="n-research" href="/#research" data-parent="scholarship" data-search="research &amp; publications archive 14 works with search, topic filters, and show all / hide all /#research" style="--d:140ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span><span class="copy"><span class="title">Research &amp; Publications Archive</span><span class="desc">14 works with search, topic filters, and Show All / Hide All</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+<li><a class="node" id="n-essays" href="/#essays" data-parent="scholarship" data-search="beyond research &amp; essays essays on language, ai, culture, and society /#essays" style="--d:160ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg></span><span class="copy"><span class="title">Beyond Research &amp; Essays</span><span class="desc">Essays on language, AI, culture, and society</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+</ul>
+</li>
+<li class="branch tone-sage" id="ventures">
+<a class="node category" id="n-ventures" href="/#business" data-parent="root" data-category="1" data-search="ventures &amp; impact zoorna ai and nonprofit community work /#business" style="--d:80ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg></span><span class="copy"><span class="title">Ventures &amp; Impact</span><span class="desc">Zoorna AI and nonprofit community work</span></span><span class="count" aria-label="5 destinations">5</span></a>
+<ul class="children">
+<li><a class="node" id="n-business" href="/#business" data-parent="ventures" data-search="zoorna ai — business &amp; advisory commercial ai advisory, evaluation, and consulting /#business" style="--d:150ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg></span><span class="copy"><span class="title">Zoorna AI — Business &amp; Advisory</span><span class="desc">Commercial AI advisory, evaluation, and consulting</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+<li><a class="node" id="n-nonprofit" href="/#nonprofit" data-parent="ventures" data-search="non-profit &amp; community impact zoorna institute, mitra scholar &amp; artemis house sanctuary /#nonprofit" style="--d:170ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg></span><span class="copy"><span class="title">Non-Profit &amp; Community Impact</span><span class="desc">Zoorna Institute, Mitra Scholar &amp; Artemis House Sanctuary</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+<ul class="children">
+<li><a class="node" id="n-institute" href="/#zoorna-institute" data-parent="nonprofit" data-search="zoorna institute 501(c)(3) nonprofit for language sovereignty in ai /#zoorna-institute" style="--d:200ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span><span class="copy"><span class="title">Zoorna Institute</span><span class="desc">501(c)(3) nonprofit for language sovereignty in AI</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+<li><a class="node" id="n-mitra" href="/#mitra-scholar" data-parent="nonprofit" data-search="mitra scholar open scholarly discovery and mentorship platform /#mitra-scholar" style="--d:220ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 9.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11.5V16c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.5"/></svg></span><span class="copy"><span class="title">Mitra Scholar</span><span class="desc">Open scholarly discovery and mentorship platform</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+<li><a class="node" id="n-artemis" href="/#artemis-house" data-parent="nonprofit" data-search="artemis house sanctuary animal-rescue advocacy and sanctuary care /#artemis-house" style="--d:240ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.3 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg></span><span class="copy"><span class="title">Artemis House Sanctuary</span><span class="desc">Animal-rescue advocacy and sanctuary care</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="branch tone-indigo" id="speaking">
+<a class="node category" id="n-speaking" href="/#events" data-parent="root" data-category="1" data-search="speaking &amp; contact events calendar, contact, and booking requests /#events" style="--d:100ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span class="copy"><span class="title">Speaking &amp; Contact</span><span class="desc">Events calendar, contact, and booking requests</span></span><span class="count" aria-label="3 destinations">3</span></a>
+<ul class="children">
+<li><a class="node" id="n-events" href="/#events" data-parent="speaking" data-search="speaking, media &amp; events calendar upcoming events, past talks, and media features /#events" style="--d:170ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span class="copy"><span class="title">Speaking, Media &amp; Events Calendar</span><span class="desc">Upcoming events, past talks, and media features</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+<li><a class="node" id="n-contact" href="/#contact-section" data-parent="speaking" data-search="contact dr. megerdoomian send a message for collaboration, media, or inquiries /#contact-section" style="--d:190ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span class="copy"><span class="title">Contact Dr. Megerdoomian</span><span class="desc">Send a message for collaboration, media, or inquiries</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+<li><a class="node" id="n-booking" href="/#booking" data-parent="speaking" data-search="book speaking &amp; advisory request a keynote, lecture, panel, or advisory engagement /#booking" style="--d:210ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span><span class="copy"><span class="title">Book Speaking &amp; Advisory</span><span class="desc">Request a keynote, lecture, panel, or advisory engagement</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+</ul>
+</li>
+<li class="branch tone-terra" id="legal">
+<a class="node category" id="n-legal" href="/site-map/" data-parent="root" data-category="1" data-search="legal &amp; navigation privacy, terms, and this site map /site-map/" style="--d:120ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/></svg></span><span class="copy"><span class="title">Legal &amp; Navigation</span><span class="desc">Privacy, terms, and this site map</span></span><span class="count" aria-label="3 destinations">3</span></a>
+<ul class="children">
+<li><a class="node" id="n-privacy" href="/privacy/" data-parent="legal" data-search="privacy policy draft for review: how form submissions are handled /privacy/" style="--d:190ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/></svg></span><span class="copy"><span class="title">Privacy Policy</span><span class="desc">Draft for review: how form submissions are handled</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+<li><a class="node" id="n-terms" href="/terms/" data-parent="legal" data-search="terms of use draft for review: terms governing use of this site /terms/" style="--d:210ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10M5 7h14"/><path d="m5 7-2.5 6h5L5 7ZM19 7l-2.5 6h5L19 7Z"/></svg></span><span class="copy"><span class="title">Terms of Use</span><span class="desc">Draft for review: terms governing use of this site</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+<li><a class="node" id="n-sitemap" href="/site-map/" data-parent="legal" data-search="site map this graphical map of every page and section /site-map/" style="--d:230ms"><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 6 5.5-2.5 6 2.5 5.5-2.5v14L15 20l-6-2.5L3.5 20V6Z"/><path d="M9 3.5v14M15 6v14"/></svg></span><span class="copy"><span class="title">Site Map</span><span class="desc">This graphical map of every page and section</span></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></li>
+</ul>
+</li>
+</ul>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer km-footer">
+    <div class="container km-footer__inner">
+      <nav class="km-footer__nav" aria-label="Footer">
+        <ul class="km-footer__links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/terms/">Terms</a></li>
+          <li><a href="/site-map/" aria-current="page">Site Map</a></li>
+          <li><a href="/#contact-section">Contact Dr. Megerdoomian</a></li>
+        </ul>
+      </nav>
+      <div class="km-footer__meta">
+        <p>&copy; <span id="footerYear">2026</span> Dr. Karine Megerdoomian · Preview Showcase</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+  (function () {
+    "use strict";
+    var themeBtn = document.getElementById("themeToggleBtn");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", function () {
+        var isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) document.documentElement.removeAttribute("data-theme");
+        else document.documentElement.setAttribute("data-theme", "dark");
+        try { localStorage.setItem("km_theme_v2", isDark ? "light" : "dark"); } catch (e) {}
+      });
+    }
+    var menuBtn = document.getElementById("mobileMenuBtn");
+    var drawer = document.getElementById("mobileDrawer");
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener("click", function () {
+        var open = drawer.classList.toggle("is-open");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+    var fy = document.getElementById("footerYear");
+    if (fy) fy.textContent = String(new Date().getFullYear());
+  })();
+  </script>
+  <script>
+(function(){
+ var diagram=document.getElementById('diagram');
+ var svg=document.getElementById('connectors');
+ var nodes=Array.prototype.slice.call(diagram.querySelectorAll('.node'));
+ var byId={};
+ nodes.forEach(function(n){byId[n.id.slice(2)]=n;});
+ var NS='http://www.w3.org/2000/svg';
+ var input=document.getElementById('page-search');
+ var clear=document.getElementById('clear-search');
+ var status=document.getElementById('search-status');
+ var active=null, frame=0, matches=[];
+ function box(el){
+   var x=0,y=0,n=el;
+   while(n && n!==diagram){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent;}
+   var w=el.offsetWidth,h=el.offsetHeight;
+   return {l:x,t:y,r:x+w,b:y+h,cx:x+w/2,cy:y+h/2};
+ }
+ function path(points){
+   var p=[];
+   points.forEach(function(pt){var a=p[p.length-1];if(!a||Math.abs(a[0]-pt[0])>.1||Math.abs(a[1]-pt[1])>.1)p.push(pt);});
+   for(var i=p.length-2;i>0;i--){var a=p[i-1],b=p[i],c=p[i+1];if((Math.abs(a[0]-b[0])<.1&&Math.abs(b[0]-c[0])<.1)||(Math.abs(a[1]-b[1])<.1&&Math.abs(b[1]-c[1])<.1))p.splice(i,1);}
+   if(!p.length)return '';
+   var d='M '+p[0][0]+' '+p[0][1];
+   for(var j=1;j<p.length-1;j++){
+     var prev=p[j-1],cur=p[j],next=p[j+1];
+     var l1=Math.hypot(cur[0]-prev[0],cur[1]-prev[1]);
+     var l2=Math.hypot(next[0]-cur[0],next[1]-cur[1]);
+     var r=Math.min(12,l1/2,l2/2);
+     if(!l1||!l2){d+=' L '+cur[0]+' '+cur[1];continue;}
+     var s=[cur[0]+(prev[0]-cur[0])*r/l1,cur[1]+(prev[1]-cur[1])*r/l1];
+     var e=[cur[0]+(next[0]-cur[0])*r/l2,cur[1]+(next[1]-cur[1])*r/l2];
+     d+=' L '+s[0]+' '+s[1]+' Q '+cur[0]+' '+cur[1]+' '+e[0]+' '+e[1];
+   }
+   var last=p[p.length-1];
+   return d+' L '+last[0]+' '+last[1];
+ }
+ function draw(){
+   frame=0;
+   var frag=document.createDocumentFragment();
+   nodes.forEach(function(n){
+     var pid=n.getAttribute('data-parent');
+     if(!pid||!byId[pid])return;
+     var p=box(byId[pid]),c=box(n);
+     var trunk=p.l+Math.max(8,(c.l-p.l)/2);
+     if(pid==='root') trunk=p.l+22;
+     var pts=[[trunk,p.b],[trunk,c.cy],[c.l,c.cy]];
+     var g=document.createElementNS(NS,'g');
+     g.setAttribute('data-to',n.id.slice(2));
+     var line=document.createElementNS(NS,'path');
+     line.setAttribute('d',path(pts));
+     var dot=document.createElementNS(NS,'circle');
+     dot.setAttribute('cx',c.l);dot.setAttribute('cy',c.cy);dot.setAttribute('r','2.6');
+     g.appendChild(line);g.appendChild(dot);frag.appendChild(g);
+   });
+   svg.replaceChildren(frag);
+   diagram.classList.add('has-svg');
+   paint();
+ }
+ function schedule(){if(!frame)frame=requestAnimationFrame(draw);}
+ function chain(id,set){while(id&&byId[id]){set.add(id);id=byId[id].getAttribute('data-parent');}}
+ function paint(){
+   var lit=new Set(),found=new Set();
+   if(active)chain(active,lit);
+   matches.forEach(function(n){chain(n.id.slice(2),found);});
+   Array.prototype.forEach.call(svg.children,function(g){
+     var id=g.getAttribute('data-to');
+     g.classList.toggle('lit',lit.has(id));
+     g.classList.toggle('found',found.has(id));
+   });
+ }
+ function filter(){
+   var q=input.value.trim().toLowerCase();
+   var terms=q.split(/\s+/).filter(Boolean);
+   matches=[];
+   nodes.forEach(function(n){
+     var text=((n.getAttribute('data-search')||'')+' '+(n.textContent||'')).toLowerCase();
+     var hit=terms.length>0 && terms.every(function(t){return text.indexOf(t)!==-1;});
+     n.classList.toggle('match',hit);
+     if(hit)matches.push(n);
+   });
+   diagram.classList.toggle('searching',terms.length>0);
+   clear.hidden=!input.value;
+   status.textContent=terms.length?(matches.length?matches.length+(matches.length===1?' match':' matches')+' · Press Enter to open the first':'No matching pages'):'Type to highlight · Enter opens the first match';
+   paint();
+ }
+ input.addEventListener('input',filter);
+ input.addEventListener('keydown',function(e){
+   if(e.key==='Enter'&&matches.length){e.preventDefault();window.location.href=matches[0].getAttribute('href');}
+   if(e.key==='Escape'){input.value='';filter();}
+ });
+ clear.addEventListener('click',function(){input.value='';filter();input.focus();});
+ nodes.forEach(function(n){
+   n.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){active=n.id.slice(2);paint();}});
+   n.addEventListener('pointerleave',function(){if(active===n.id.slice(2)){active=null;paint();}});
+   n.addEventListener('focus',function(){active=n.id.slice(2);paint();});
+   n.addEventListener('blur',function(){active=null;paint();});
+ });
+ if('ResizeObserver' in window){new ResizeObserver(schedule).observe(diagram);}
+ window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('load',schedule);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(schedule);
+ draw();
+})();
+</script>
+</body>
+</html>
