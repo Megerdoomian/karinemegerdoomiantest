@@ -9,14 +9,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/admin/admin.css?v=1" />
+  <link rel="stylesheet" href="/admin/admin.css?v=2" />
 </head>
 <body>
   <!-- ==================== LOADING VIEW ==================== -->
   <div class="auth-shell" id="authLoading">
     <div class="auth-card auth-loading-card">
       <img class="auth-emblem" src="/assets/images/site-emblem.png" alt="" width="40" height="40" />
-      <p class="muted">Checking admin session…</p>
+      <p class="muted" id="authLoadingMessage" role="status">Checking admin session…</p>
+      <div id="authLoadingError" role="alert" hidden>
+        <h1>Unable to Load Site Manager</h1>
+        <p>Please check your connection and try again.</p>
+        <div class="auth-actions">
+          <button class="btn btn-primary btn-full" type="button" id="authRetryBtn">Try Again</button>
+        </div>
+        <div class="auth-foot"><a class="text-link" href="/">Return to public website</a></div>
+      </div>
+      <noscript><p>Please enable JavaScript to use Site Manager.</p></noscript>
     </div>
   </div>
 
@@ -191,6 +200,6 @@
   <!-- ==================== TOASTS ==================== -->
   <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="/admin/admin.js?v=1"></script>
+  <script src="/admin/admin.js?v=2"></script>
 </body>
 </html>

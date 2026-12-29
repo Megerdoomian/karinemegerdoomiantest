@@ -180,19 +180,16 @@
   }
 
   // ==================== THEME ====================
-  const savedTheme = localStorage.getItem("km_theme_v2");
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("km_theme_v2"); } catch (_) {}
   if (savedTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
   const adminThemeBtn = document.getElementById("adminThemeBtn");
   if (adminThemeBtn) {
     adminThemeBtn.addEventListener("click", () => {
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      if (isDark) {
-        document.documentElement.removeAttribute("data-theme");
-        localStorage.setItem("km_theme_v2", "light");
-      } else {
-        document.documentElement.setAttribute("data-theme", "dark");
-        localStorage.setItem("km_theme_v2", "dark");
-      }
+      if (isDark) document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", "dark");
+      try { localStorage.setItem("km_theme_v2", isDark ? "light" : "dark"); } catch (_) {}
     });
   }
 
@@ -1673,8 +1670,34 @@
     AUDIT_ENTRIES = res.entries || [];
   }
 
-  async function bootDashboard() {
+  function showLoadError() {
     showView("loading");
+    document.getElementById("authLoadingMessage").hidden = true;
+    document.getElementById("authLoadingError").hidden = false;
+  }
+
+  function withTimeout(promise, ms = 12000) {
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("The admin service took too long to respond.")), ms);
+      Promise.resolve(promise).then(
+        (value) => { clearTimeout(timer); resolve(value); },
+        (err) => { clearTimeout(timer); reject(err); }
+      );
+    });
+  }
+
+  async function bootDashboard() {
+    try {
+      await withTimeout(loadDashboard(), 15000);
+    } catch (err) {
+      if (!(err && err.message === "Unauthorized" && !document.getElementById("loginView").hidden)) showLoadError();
+    }
+  }
+
+  async function loadDashboard() {
+    showView("loading");
+    document.getElementById("authLoadingMessage").hidden = false;
+    document.getElementById("authLoadingError").hidden = true;
     document.getElementById("accountNameLabel").textContent = (USER && USER.name) ? USER.name.split(" ")[0] : "Account";
     document.getElementById("accountMenuName").textContent = (USER && USER.name) || "";
     document.getElementById("accountMenuEmail").textContent = (USER && USER.email) || "";
@@ -1703,8 +1726,23 @@
 
   async function init() {
     showView("loading");
+    document.getElementById("authLoadingMessage").hidden = false;
+    document.getElementById("authLoadingError").hidden = true;
     try {
-      const status = await api("/api/admin/auth-status");
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 12000) : null;
+      let status;
+      try {
+        status = await withTimeout(api("/api/admin/auth-status", {
+          cache: "no-store",
+          ...(controller ? { signal: controller.signal } : {}),
+        }));
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+      if (!status || status.ok !== true || typeof status.initialized !== "boolean" || typeof status.authenticated !== "boolean") {
+        throw new Error("Invalid response from the admin service.");
+      }
       if (!status.initialized) {
         showView("setup");
       } else if (!status.authenticated) {
@@ -1713,11 +1751,11 @@
         USER = status.user;
         await bootDashboard();
       }
-    } catch (err) {
-      showView("login");
-      toast("Unable to reach admin service: " + err.message, "error");
+    } catch (_) {
+      showLoadError();
     }
   }
 
+  document.getElementById("authRetryBtn").addEventListener("click", init);
   init();
 })();

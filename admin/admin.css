@@ -742,3 +742,8 @@ input:focus, select:focus, textarea:focus {
   .item-row { flex-direction: column; }
   .item-row-actions { width: 100%; }
 }
+
+/* Honor the HTML hidden attribute even when a component defines its own display. */
+[hidden] { display: none !important; }
+.auth-loading-card h1 { font-size: 1.3rem; margin-bottom: 10px; }
+.auth-loading-card .auth-actions { margin-top: 18px; }

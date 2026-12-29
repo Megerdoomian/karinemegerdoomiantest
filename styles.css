@@ -1903,3 +1903,6 @@ html body footer.km-footer .km-footer__meta p {
 .custom-section-note .item-links {
   margin-top: 10px;
 }
+
+/* Ensure hidden public-site elements set by admin feature flags stay hidden. */
+[hidden] { display: none !important; }
