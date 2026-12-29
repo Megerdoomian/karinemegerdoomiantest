@@ -1,951 +1,657 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dr. Karine Megerdoomian | Linguist, AI Scientist, Keynote Speaker &amp; Author</title>
-  <meta name="description" content="Dr. Karine Megerdoomian — Computational Linguist, AI Researcher, Keynote Speaker, Author, and Founder of Zoorna AI &amp; the Zoorna Institute for Language, AI &amp; Society. 18 years at MITRE, PhD USC, Wharton CTO." />
-  <link rel="canonical" href="https://karinemegerdoomiantest.doomshq.com/" />
-  <link rel="icon" type="image/png" href="assets/images/site-emblem.png" />
-
-  <!-- Open Graph & Twitter Card (15-point gate #2) -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dr. Karine Megerdoomian — Language, Meaning, and AI Systems</title>
+  <meta name="description" content="Dr. Karine Megerdoomian: Linguist, AI Researcher, Keynote Speaker, Author, and Founder of Zoorna AI and the Zoorna Institute." />
+  <meta property="og:title" content="Dr. Karine Megerdoomian — Language, Meaning, and AI Systems" />
+  <meta property="og:description" content="Exploring how meaning is represented across human language and artificial intelligence. Keynote speaking, advisory, books, research, Zoorna AI &amp; Zoorna Institute." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://karinemegerdoomiantest.doomshq.com/" />
-  <meta property="og:title" content="Dr. Karine Megerdoomian — Linguist, AI Scientist, Speaker &amp; Author" />
-  <meta property="og:description" content="Exploring how meaning is represented across human language and artificial intelligence. Keynote speaking, AI evaluation, multilingual NLP, books, and Zoorna Institute." />
   <meta property="og:image" content="https://karinemegerdoomiantest.doomshq.com/assets/images/og-preview.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Dr. Karine Megerdoomian — Linguist, AI Scientist &amp; Keynote Speaker" />
-  <meta name="twitter:description" content="Founder of Zoorna AI &amp; Zoorna Institute. Former Principal AI Engineer at MITRE (18 yrs). Book speaking, explore research, books, and events." />
-  <meta name="twitter:image" content="https://karinemegerdoomiantest.doomshq.com/assets/images/og-preview.png" />
-
-  <!-- Typography: Libre Baskerville (supplied identity) + Work Sans + JetBrains Mono -->
+  <link rel="icon" type="image/png" href="assets/images/site-emblem.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <link rel="preload" as="image" href="assets/images/karine-portrait.webp" />
   <link rel="stylesheet" href="styles.css" />
-
-  <!-- Verified Person Schema -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Karine Megerdoomian",
-    "honorificPrefix": "Dr.",
-    "jobTitle": "Founder & Research Director, Zoorna Institute; Founder, Zoorna AI",
-    "description": "Computational linguist, AI scientist, educator, keynote speaker, and author specializing in multilingual NLP, culturally responsive AI, narrative analytics, and linguistic theory.",
-    "url": "https://karinemegerdoomiantest.doomshq.com/",
-    "image": "https://karinemegerdoomiantest.doomshq.com/assets/images/karine-portrait.webp",
-    "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "University of Southern California" },
-      { "@type": "CollegeOrUniversity", "name": "Wharton School of the University of Pennsylvania" },
-      { "@type": "CollegeOrUniversity", "name": "George Mason University" }
-    ],
-    "affiliation": [
-      { "@type": "Organization", "name": "Zoorna Institute for Language, AI and Society", "url": "https://www.zoornainstitute.org" },
-      { "@type": "Organization", "name": "Zoorna AI", "url": "https://www.zoorna.ai" }
-    ],
-    "sameAs": [
-      "https://www.karinemegerdoomian.org",
-      "https://scholar.google.com/citations?user=GqR4T1oAAAAJ",
-      "https://www.linkedin.com/in/karine-megerdoomian-5801267/",
-      "https://www.researchgate.net/profile/Karine-Megerdoomian",
-      "https://independent.academia.edu/KarineMegerdoomian",
-      "https://substack.com/@karinemegerdoomian"
-    ]
-  }
-  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
-
-  <!-- Sticky Frosted Header -->
-  <header class="site-header" id="siteHeader">
-    <div class="container nav-inner">
+  <header class="site-header">
+    <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Dr. Karine Megerdoomian Home">
-        <span class="brand-mark">
-          <img src="assets/images/site-emblem.png" alt="KM Monogram" width="26" height="26" />
-        </span>
-        <span class="brand-text">
-          <span class="brand-name">Karine Megerdoomian, PhD</span>
-          <span class="brand-sub">Linguist · AI Scientist · Speaker</span>
-        </span>
+        <img class="brand-mark" src="assets/images/site-emblem.png" alt="" width="34" height="34" />
+        <span class="brand-name">Karine Megerdoomian</span>
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#research">Research</a>
-        <a href="#books">Books</a>
-        <a href="#publications">Publications</a>
-        <a href="#ventures">Ventures</a>
-        <a href="#events">Events</a>
-        <a href="#essays">Essays</a>
-        <a href="#booking">Book Karine</a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#about" data-open-acc="about">About</a>
+        <a class="nav-link" href="#books" data-open-acc="books">Books</a>
+        <a class="nav-link" href="#research" data-open-acc="research">Research</a>
+        <a class="nav-link" href="#business" data-open-acc="business">Ventures</a>
+        <a class="nav-link" href="#events" data-open-acc="events">Events</a>
       </nav>
 
-      <div class="nav-controls">
-        <!-- Search Expand Micro-Interaction (press '/' shortcut) -->
-        <div class="search-expand" id="globalSearchWrap">
-          <button class="search-trigger" id="globalSearchTrigger" type="button" aria-label="Search site (press slash)" title="Search publications, books, talks, ventures (/)">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </button>
-          <input class="search-input" id="globalSearchInput" type="search" placeholder="Search papers, talks, books..." aria-label="Search site" autocomplete="off" />
-          <button class="search-clear" id="globalSearchClear" type="button" aria-label="Clear search">&times;</button>
-        </div>
-
-        <!-- Origin-Aware Menu Micro-Interaction -->
-        <div class="origin-menu-wrap" id="profilesWrap">
-          <button class="icon-btn" id="profilesBtn" type="button" aria-expanded="false" aria-controls="profilesMenu">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-            </svg>
-            <span class="btn-label">Profiles</span>
-          </button>
-          <div class="origin-menu" id="profilesMenu" role="menu">
-            <div class="origin-menu-label">Academic &amp; Writing</div>
-            <a href="https://scholar.google.com/citations?user=GqR4T1oAAAAJ" target="_blank" rel="noopener noreferrer" role="menuitem">Google Scholar <span>&#8599;</span></a>
-            <a href="https://www.researchgate.net/profile/Karine-Megerdoomian" target="_blank" rel="noopener noreferrer" role="menuitem">ResearchGate <span>&#8599;</span></a>
-            <a href="https://independent.academia.edu/KarineMegerdoomian" target="_blank" rel="noopener noreferrer" role="menuitem">Academia.edu <span>&#8599;</span></a>
-            <a href="https://substack.com/@karinemegerdoomian" target="_blank" rel="noopener noreferrer" role="menuitem">Substack <span>&#8599;</span></a>
-            <a href="https://www.linkedin.com/in/karine-megerdoomian-5801267/" target="_blank" rel="noopener noreferrer" role="menuitem">LinkedIn <span>&#8599;</span></a>
-            <div class="origin-menu-label">Organizations</div>
-            <a href="https://www.zoorna.ai/" target="_blank" rel="noopener noreferrer" role="menuitem">Zoorna AI <span>&#8599;</span></a>
-            <a href="https://www.zoornainstitute.org/" target="_blank" rel="noopener noreferrer" role="menuitem">Zoorna Institute <span>&#8599;</span></a>
-            <a href="https://www.silkroadnlp.org/" target="_blank" rel="noopener noreferrer" role="menuitem">SilkRoadNLP 2027 <span>&#8599;</span></a>
-          </div>
-        </div>
-
-        <!-- Toggle Squash Micro-Interaction (True Dark <-> Editorial Light) -->
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light theme" title="Switch between True Dark Mode and Editorial Light Mode">
-          <span class="theme-toggle-knob" aria-hidden="true">
-            <svg id="themeIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </span>
+      <div class="header-actions">
+        <button class="icon-btn" id="searchToggleBtn" type="button" aria-label="Search site" aria-expanded="false" title="Search (/)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
-
-        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="#booking">Book to Speak</a>
+        <button class="icon-btn mobile-toggle" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Global Search Popover -->
-  <div class="search-popover" id="searchPopover" role="region" aria-label="Site search results">
-    <div class="search-pop-header">
-      <span id="searchCountLabel">Type to search across all work</span>
-      <span class="mono">ESC to close</span>
+  <!-- Expandable Site-Wide Search Bar -->
+  <div class="search-drawer" id="searchDrawer" role="search">
+    <div class="container">
+      <div class="search-bar-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="globalSearchInput" type="search" placeholder="Search books, research papers, Zoorna AI, TaarofBench, SilkRoadNLP, talks, essays…" aria-label="Search site content" />
+        <button class="btn btn-ghost btn-sm" id="searchClearBtn" type="button">Clear</button>
+      </div>
+      <div class="search-status" id="globalSearchStatus">Press Enter or type to filter and auto-open matching sections.</div>
     </div>
-    <div id="searchResultsList"></div>
   </div>
 
-  <main id="main-content">
-    <!-- SECTION 1: Dynamic Splash Hero (100svh) -->
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu">
+    <div class="mobile-drawer-links">
+      <a href="#about" data-open-acc="about">About &amp; Credentials</a>
+      <a href="#books" data-open-acc="books">Books &amp; Reference Volumes</a>
+      <a href="#research" data-open-acc="research">Research &amp; Publications</a>
+      <a href="#business" data-open-acc="business">Business &amp; Advisory (Zoorna AI)</a>
+      <a href="#nonprofit" data-open-acc="nonprofit">Non-Profit &amp; Impact</a>
+      <a href="#events" data-open-acc="events">Speaking &amp; Events Calendar</a>
+      <a href="#essays" data-open-acc="essays">Beyond Research &amp; Essays</a>
+      <a href="#booking" class="btn btn-primary" style="margin-top:8px;">Book Karine to Speak &rarr;</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ==================== SPLASH HERO ==================== -->
     <section class="hero" id="top">
-      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="ambient-backdrop" aria-hidden="true">
+        <div class="ambient-wash ambient-wash-1"></div>
+        <div class="ambient-wash ambient-wash-2"></div>
+      </div>
+
       <div class="container">
         <div class="hero-grid">
           <div>
-            <div class="hero-roles">
-              <span class="role-chip"><span class="role-dot"></span>Keynote Speaker</span>
-              <span class="role-chip">AI &amp; Linguistics Scientist</span>
-              <span class="role-chip">Educator &amp; Author</span>
+            <div class="hero-eyebrow">
+              <span>Keynote Speaker</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span>AI &amp; Linguistics Scientist</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span>Professor &amp; Author</span>
             </div>
 
-            <h1>Language, Meaning, and <span class="highlight">AI Systems</span></h1>
+            <h1>Language, Meaning, and <span class="accent-word">AI Systems</span></h1>
 
-            <p class="hero-lead">
-              I study how the architecture of human language can shape the next generation of artificial intelligence—investigating where large language models miss structure, cultural pragmatics, and underrepresented communities, and building linguistically grounded AI through <strong>Zoorna AI</strong> and the <strong>Zoorna Institute</strong>.
+            <!-- Exact verbatim opening words from karinemegerdoomian.org -->
+            <p class="hero-opening-words">
+              &ldquo;Exploring how meaning is represented across human language and artificial intelligence.&rdquo;
+            </p>
+            <p class="hero-sub-words">
+              <strong>Linguist, AI Researcher, and Interdisciplinary Scholar.</strong> I study language, artificial intelligence, culture, and meaning—helping organizations, universities, and global conferences build linguistically grounded, culturally aware AI.
             </p>
 
+            <div class="verbatim-phrases" aria-label="Signature phrases from karinemegerdoomian.org">
+              <span class="phrase-pill">Language, Meaning, and AI Systems</span>
+              <span class="phrase-pill is-warm">From Representation to Sovereignty</span>
+              <span class="phrase-pill">Syntax matters. So does society.</span>
+            </div>
+
+            <!-- 30-Second Overview Video directly underneath her opening words — UNMUTED by default -->
+            <div class="hero-video-card" id="overview-video">
+              <div class="hero-video-stage">
+                <video id="splashVideo" controls playsinline preload="metadata" poster="assets/video/karine-splash-poster.webp" width="1280" height="720">
+                  <source src="assets/video/karine-splash.mp4" type="video/mp4" />
+                  Your browser does not support HTML5 video.
+                </video>
+                <button class="video-play-overlay" id="videoPlayOverlay" type="button" aria-label="Play 30-second overview video with audio">
+                  <span class="play-circle" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff"><polygon points="6,4 20,12 6,20"/></svg>
+                  </span>
+                  <span class="play-label">&#9654; Watch 30-Second Overview (with audio)</span>
+                </button>
+              </div>
+              <div class="hero-video-bar">
+                <div class="video-chapters-inline" aria-label="Video chapters">
+                  <button class="chap-pill is-active" type="button" data-seek="0">1. Overview</button>
+                  <button class="chap-pill" type="button" data-seek="10">2. Research &amp; Books</button>
+                  <button class="chap-pill" type="button" data-seek="15">3. Zoorna AI Value</button>
+                  <button class="chap-pill" type="button" data-seek="20">4. Speaking &amp; Press</button>
+                </div>
+                <span class="mono" id="vidTimecode">00:00 / 00:30</span>
+              </div>
+            </div>
+
             <div class="hero-actions">
-              <a class="btn btn-primary magnetic" href="#booking">
-                <span class="magnetic-inner">Book Karine to Speak &rarr;</span>
-              </a>
-              <a class="btn btn-secondary magnetic" href="#publications">
-                <span class="magnetic-inner">Explore Research &amp; Books</span>
-              </a>
-              <a class="btn btn-ghost" href="#events">Events Calendar</a>
-            </div>
-
-            <div class="hero-metrics">
-              <div>
-                <div class="metric-val mono">18 yrs</div>
-                <div class="metric-lbl">MITRE Principal AI Engineer</div>
-              </div>
-              <div>
-                <div class="metric-val mono">100+</div>
-                <div class="metric-lbl">Publications &amp; Reports</div>
-              </div>
-              <div>
-                <div class="metric-val mono">3 Univs</div>
-                <div class="metric-lbl">Georgetown · UCSD · AUA</div>
-              </div>
-              <div>
-                <div class="metric-val mono">Mar 2027</div>
-                <div class="metric-lbl">SilkRoadNLP · EACL Athens</div>
-              </div>
+              <a class="btn btn-primary" href="#booking">Book Karine to Speak &rarr;</a>
+              <a class="btn btn-secondary" href="#sections-directory" id="exploreWorkBtn">Explore Her Work</a>
             </div>
           </div>
 
-          <div class="hero-portrait-frame">
-            <div class="portrait-stage skel-wrap">
-              <img class="skel-img" src="assets/images/karine-portrait.webp" alt="Dr. Karine Megerdoomian, Linguist and AI Scientist" width="568" height="1400" fetchpriority="high" />
+          <!-- Portrait & Credentials Card -->
+          <aside class="hero-portrait-card">
+            <div class="portrait-frame">
+              <img src="assets/images/karine-portrait.webp" alt="Dr. Karine Megerdoomian, Linguist and AI Scientist" width="568" height="1400" fetchpriority="high" />
             </div>
-            <div class="portrait-caption">
-              <div>
-                <strong>Dr. Karine Megerdoomian</strong>
-                <span>Founder, Zoorna Institute &amp; Zoorna AI</span>
+            <div class="portrait-meta">
+              <strong>Dr. Karine Megerdoomian</strong>
+              <span>Founder, Zoorna AI &amp; Zoorna Institute (501(c)(3))</span>
+            </div>
+            <div class="portrait-stats">
+              <div class="stat-box">
+                <div class="stat-val mono">18 yrs</div>
+                <div class="stat-lbl">MITRE Principal AI Engineer</div>
               </div>
-              <a class="next-stage-pill" href="#events">EACL 2027 &rarr;</a>
-            </div>
-          </div>
-        </div>
-
-        
-        <!-- Exact Verbatim Sliding Words Ribbon from karinemegerdoomian.org & Substack -->
-        <div class="sliding-words-bar" aria-label="Signature research phrases">
-          <div class="sliding-words-track">
-            <span class="sw-item">Language, Meaning, and AI Systems</span><span class="sw-sep" aria-hidden="true"></span>
-            <span class="sw-item accent">Linguist, AI Researcher, and Interdisciplinary Scholar</span><span class="sw-sep" aria-hidden="true"></span>
-            <span class="sw-item">I study language, artificial intelligence, culture, and meaning.</span><span class="sw-sep" aria-hidden="true"></span>
-            <span class="sw-item accent">From Representation to Sovereignty</span><span class="sw-sep" aria-hidden="true"></span>
-            <span class="sw-item">Syntax matters. So does society.</span><span class="sw-sep" aria-hidden="true"></span>
-            <!-- Duplicate track for seamless infinite glide -->
-            <span class="sw-item" aria-hidden="true">Language, Meaning, and AI Systems</span><span class="sw-sep" aria-hidden="true"></span>
-            <span class="sw-item accent" aria-hidden="true">Linguist, AI Researcher, and Interdisciplinary Scholar</span><span class="sw-sep" aria-hidden="true"></span>
-            <span class="sw-item" aria-hidden="true">I study language, artificial intelligence, culture, and meaning.</span><span class="sw-sep" aria-hidden="true"></span>
-            <span class="sw-item accent" aria-hidden="true">From Representation to Sovereignty</span><span class="sw-sep" aria-hidden="true"></span>
-            <span class="sw-item" aria-hidden="true">Syntax matters. So does society.</span><span class="sw-sep" aria-hidden="true"></span>
-          </div>
-        </div>
-
-        <div class="cred-strip" aria-label="Affiliations and press">
-          <span class="cred-label">Affiliations, Teaching &amp; Press</span>
-          <div class="cred-items">
-            <span class="cred-item">The MITRE Corporation</span>
-            <span class="cred-item">USC PhD Linguistics</span>
-            <span class="cred-item">Wharton CTO (2026)</span>
-            <span class="cred-item">Georgetown University</span>
-            <span class="cred-item">UC San Diego</span>
-            <span class="cred-item">PNAS · EMNLP · ACL</span>
-            <span class="cred-item">Ars Technica</span>
-            <span class="cred-item">ValiantCEO</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- SECTION 1B: 30-Second Executive Splash Video -->
-    <section class="section section-alt" id="reel">
-      <div class="container reveal-group">
-        <div class="section-head">
-          <div>
-            <h2>30-Second Executive Overview</h2>
-            <p class="section-sub">What Dr. Karine Megerdoomian does—and the measurable value her linguistic AI science brings to organizations, universities, and global conferences.</p>
-          </div>
-          <a class="btn btn-primary btn-sm" href="#booking">Request Speaking &amp; Advisory &rarr;</a>
-        </div>
-
-        <div class="video-showcase-grid">
-          <div class="video-stage-card">
-            <div class="video-frame">
-              <video id="splashVideo" playsinline muted loop preload="metadata" poster="assets/video/karine-splash-poster.webp" width="1280" height="720">
-                <source src="assets/video/karine-splash.mp4" type="video/mp4" />
-                Your browser does not support HTML5 video.
-              </video>
-            </div>
-            <div class="video-controls-bar">
-              <div class="video-btn-group">
-                <button class="btn btn-primary btn-sm" id="vidPlayBtn" type="button" aria-label="Play or pause overview video">Pause</button>
-                <button class="btn btn-secondary btn-sm" id="vidMuteBtn" type="button" aria-label="Toggle video sound">Unmute Audio</button>
-                <button class="btn btn-ghost btn-sm" id="vidReplayBtn" type="button" aria-label="Replay video from start">Replay</button>
+              <div class="stat-box">
+                <div class="stat-val mono">100+</div>
+                <div class="stat-lbl">Publications &amp; Reports</div>
               </div>
-              <span class="mono" id="vidTimecode" style="font-size:0.8rem;color:var(--ink-muted);">00:00 / 00:30</span>
-            </div>
-          </div>
-
-          <aside class="video-aside">
-            <div>
-              <div class="kicker">JUMP TO CHAPTER</div>
-              <h3 style="font-size:1.18rem;margin-bottom:12px;">Inside the 30-Second Reel</h3>
-              <div class="video-chapters">
-                <button class="chapter-btn" type="button" data-seek="0"><span>1. Language, Meaning &amp; AI Systems</span><span class="mono">00:00</span></button>
-                <button class="chapter-btn" type="button" data-seek="5"><span>2. Exact Signature Focus</span><span class="mono">00:05</span></button>
-                <button class="chapter-btn" type="button" data-seek="10"><span>3. Science, Faculty &amp; Books</span><span class="mono">00:10</span></button>
-                <button class="chapter-btn" type="button" data-seek="15"><span>4. Client Value &amp; Zoorna AI</span><span class="mono">00:15</span></button>
-                <button class="chapter-btn" type="button" data-seek="20"><span>5. Global Speaking &amp; Press</span><span class="mono">00:20</span></button>
-                <button class="chapter-btn" type="button" data-seek="25"><span>6. Book Dr. Megerdoomian</span><span class="mono">00:25</span></button>
+              <div class="stat-box">
+                <div class="stat-val mono">3 Univs</div>
+                <div class="stat-lbl">Georgetown · UCSD · AUA</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val mono">Mar 2027</div>
+                <div class="stat-lbl">SilkRoadNLP · EACL Athens</div>
               </div>
             </div>
-            <p style="margin:0;font-size:0.82rem;color:var(--ink-muted);">Autoplays silently on load for instant preview; tap <strong>Unmute Audio</strong> for the ambient score.</p>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 2: Featured Spotlight -->
-    <section class="section section-alt" id="featured">
-      <div class="container reveal-group">
-        <div class="section-head">
-          <div>
-            <h2>Current Spotlight</h2>
-            <p class="section-sub">Active international workshops, flagship multilingual AI tools, and recent executive press coverage.</p>
-          </div>
-          <a class="btn btn-ghost" href="#events">View All Events &rarr;</a>
+    <!-- ==================== DIRECTORY CONTROL BAR ==================== -->
+    <div class="directory-bar" id="sections-directory">
+      <div class="container directory-bar-inner">
+        <div class="directory-hint">
+          <strong>Explore by Topic:</strong> Open any section below, or expand individual books, papers, and talks for full details.
         </div>
-
-        <div class="spotlight-grid">
-          <article class="spotlight-card">
-            <div class="spotlight-media skel-wrap">
-              <img class="skel-img" src="assets/images/silkroadnlp-2027.webp" alt="SilkRoadNLP 2027: Flowing Language Futures" loading="lazy" width="1161" height="1355" />
-            </div>
-            <div class="spotlight-body">
-              <div class="kicker mono">UPCOMING · MARCH 14, 2027 · ATHENS</div>
-              <h3>SilkRoadNLP 2027 at EACL</h3>
-              <p>Co-founded ACL workshop advancing NLP and LLMs for the Iranian language family. Theme: <em>From Representation to Sovereignty</em>, featuring the Tajik Cyrillic &harr; Perso-Arabic transliteration shared task.</p>
-              <a class="btn btn-secondary btn-sm" href="https://www.silkroadnlp.org/" target="_blank" rel="noopener noreferrer">Workshop Details &#8599;</a>
-            </div>
-          </article>
-
-          <article class="spotlight-card">
-            <div class="spotlight-media skel-wrap">
-              <img class="skel-img" src="assets/images/mitra-scholar.webp" alt="Mitra Scholar: Learning in every language" loading="lazy" width="1161" height="1355" />
-            </div>
-            <div class="spotlight-body">
-              <div class="kicker mono">RESEARCH IN PROGRESS · ZOORNA</div>
-              <h3>Mitra: Multilingual AI Learning Companion</h3>
-              <p>Linguistically grounded AI supporting language acquisition through reading, vocabulary, and guided narrative interaction—built for minority and heritage languages. Available for classroom pilots.</p>
-              <a class="btn btn-secondary btn-sm" href="https://www.zoornainstitute.org/mitrascholar" target="_blank" rel="noopener noreferrer">Explore Mitra &#8599;</a>
-            </div>
-          </article>
-
-          <article class="spotlight-card">
-            <div class="spotlight-media skel-wrap">
-              <img class="skel-img" src="assets/images/valiantceo-zoorna.webp" alt="ValiantCEO Feature on Zoorna Institute" loading="lazy" width="1161" height="1355" />
-            </div>
-            <div class="spotlight-body">
-              <div class="kicker mono">PRESS FEATURE · JULY 2026</div>
-              <h3>ValiantCEO: AI Has a Language Problem</h3>
-              <p>Editorial spotlight profiling Zoorna Institute's mission to fix AI's data imbalance, build tools for underrepresented linguistic communities, and broaden global access to AI education.</p>
-              <a class="btn btn-secondary btn-sm" href="https://valiantceo.com/artificial-intelligence-has-a-language-problem-zoorna-institute-is-working-to-fix-it/" target="_blank" rel="noopener noreferrer">Read Feature &#8599;</a>
-            </div>
-          </article>
+        <div class="directory-btns">
+          <button class="btn btn-secondary btn-sm" id="expandAllBtn" type="button">Expand All</button>
+          <button class="btn btn-ghost btn-sm" id="collapseAllBtn" type="button">Collapse All</button>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- SECTION 3: About, Biography & Executive Credentials -->
-    <section class="section" id="about">
-      <div class="container reveal-group">
-        <div class="section-head">
-          <div>
-            <h2>Scientist, Educator &amp; AI Strategist</h2>
-            <p class="section-sub">Bridging formal linguistic theory, public-sector AI engineering, and culturally responsive technology.</p>
-          </div>
-          <a class="btn btn-primary btn-sm" href="#booking">Invite to Speak</a>
-        </div>
+    <!-- ==================== COLLAPSIBLE ACCORDION DIRECTORY ==================== -->
+    <div class="container">
+      <div class="accordion-stack" id="accordionStack">
 
-        <div class="about-grid">
-          <div class="prose">
-            <p>Dr. Karine Megerdoomian is Founder and Research Director of the Zoorna Institute for Language, AI &amp; Society and Founder of Zoorna AI.</p>
-            <p>She spent 18 years at The MITRE Corporation—most recently as Principal Artificial Intelligence Engineer—leading interdisciplinary research and applied AI programs for federal sponsors across justice, healthcare, defense, and civilian agencies, including long-term modernization with the U.S. federal judiciary.</p>
-            <p>Earlier in her career, she served as lead linguist on the Shiraz Project at New Mexico State University's Computing Research Laboratory (1997–1999), developing the first Persian-to-English machine translation system. She has taught at Georgetown University, UC San Diego, and the American University of Armenia, and reviewed grants and research for NSF, NSERC, and top computational linguistics venues.</p>
-            <p>Her work appears in the <em>Proceedings of the National Academy of Sciences (PNAS)</em>, <em>Natural Language &amp; Linguistic Theory</em>, <em>Syntax</em>, EMNLP, COLING, and LREC, as well as Oxford University Press and Routledge handbooks. Her collaborative research on cultural-pragmatic alignment in LLMs has been featured in <em>Ars Technica</em>, <em>ValiantCEO</em>, ISNA, and Tasnim News Agency.</p>
+        <!-- 01. ABOUT & ACADEMIC CREDENTIALS -->
+        <section class="acc-section" id="about" data-acc="about">
+          <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="panel-about">
+            <span class="acc-trigger-left">
+              <span class="acc-num mono">01</span>
+              <span class="acc-titles">
+                <span class="acc-title">About &amp; Academic Credentials</span>
+                <span class="acc-subtitle">PhD in Linguistics (USC), 18 years as MITRE Principal AI Engineer, faculty at Georgetown, UCSD &amp; AUA.</span>
+              </span>
+            </span>
+            <span class="acc-trigger-right">
+              <span class="acc-count mono">Bio &amp; Profiles</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="acc-panel" id="panel-about">
+            <div class="card-grid">
+              <article class="expand-card">
+                <div class="card-kicker">Executive Biography</div>
+                <h3 class="card-title">Bridging Theoretical Linguistics &amp; Frontier AI</h3>
+                <p class="card-intro">Dr. Karine Megerdoomian investigates how linguistic structure, cultural pragmatics, and narrative semantics govern real-world AI performance.</p>
+                <details class="item-details">
+                  <summary>Read full trajectory &amp; academic background</summary>
+                  <div class="item-details-body">
+                    <p>She earned her PhD in Linguistics from the University of Southern California under <a href="https://fr.wikipedia.org/wiki/Jean-Roger_Vergnaud" target="_blank" rel="noopener">Jean-Roger Vergnaud</a>, pioneering work on complex predicate composition across Persian and Eastern Armenian.</p>
+                    <p>Over 18 years as a Principal AI &amp; NLP Engineer at MITRE, she led national-scale narrative analytics, responsible AI evaluation, and low-resource language systems—producing more than 100 peer-reviewed papers and technical reports.</p>
+                    <p>She has taught and mentored scholars at <strong>Georgetown University</strong>, <strong>UC San Diego</strong>, and the <strong>American University of Armenia (AUA)</strong>, and today leads <strong>Zoorna AI</strong> and the <strong>Zoorna Institute</strong>.</p>
+                  </div>
+                </details>
+              </article>
 
-            <div class="speaking-topics">
-              <h3>Signature Keynote &amp; Advisory Topics</h3>
-              <div class="topic-list">
-                <span class="topic-tag">Cultural-Pragmatic Alignment in LLMs</span>
-                <span class="topic-tag">Why AI Has a Language Problem</span>
-                <span class="topic-tag">Linguistically Grounded AI Systems</span>
-                <span class="topic-tag">Women in AI &amp; Data Sovereignty</span>
-                <span class="topic-tag">Responsible AI Evaluation &amp; Governance</span>
-                <span class="topic-tag">Narrative Analytics for Justice &amp; Policy</span>
-                <span class="topic-tag">AI-Assisted Language Pedagogy</span>
-                <span class="topic-tag">Low-Resource &amp; Heritage Language NLP</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="cred-timeline" aria-label="Education and executive credentials">
-            <div class="cred-card">
-              <div>
-                <h4>Chief Technology Officer Certification</h4>
-                <p>Wharton Business School, University of Pennsylvania</p>
-              </div>
-              <span class="cred-year mono">Apr 2026</span>
-            </div>
-            <div class="cred-card">
-              <div>
-                <h4>Chief AI Officer Certification</h4>
-                <p>World AI X University</p>
-              </div>
-              <span class="cred-year mono">2025</span>
-            </div>
-            <div class="cred-card">
-              <div>
-                <h4>Graduate Certificate, Computational Social Science</h4>
-                <p>George Mason University</p>
-              </div>
-              <span class="cred-year mono">2017</span>
-            </div>
-            <div class="cred-card">
-              <div>
-                <h4>Ph.D. in Linguistics</h4>
-                <p>University of Southern California · Advisor: Jean-Roger Vergnaud</p>
-              </div>
-              <span class="cred-year mono">2002</span>
-            </div>
-            <div class="cred-card">
-              <div>
-                <h4>M.A. in Linguistics</h4>
-                <p>University of Southern California · Neural Computation specialization</p>
-              </div>
-              <span class="cred-year mono">1995</span>
-            </div>
-            <div class="cred-card">
-              <div>
-                <h4>B.S. in Physics</h4>
-                <p>University of Southern California · French specialization</p>
-              </div>
-              <span class="cred-year mono">1991</span>
+              <article class="expand-card">
+                <div class="card-kicker">Verified Academic &amp; Professional Profiles</div>
+                <h3 class="card-title">Scholarly Records &amp; Direct Links</h3>
+                <p class="card-intro">Access her full citation index, peer-reviewed papers, Substack commentary, and original homepage.</p>
+                <details class="item-details" open>
+                  <summary>View profile links</summary>
+                  <div class="item-details-body">
+                    <div class="item-links">
+                      <a class="btn btn-secondary btn-sm" href="https://scholar.google.com/citations?user=GqR4T1oAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+                      <a class="btn btn-secondary btn-sm" href="https://www.researchgate.net/profile/Karine-Megerdoomian" target="_blank" rel="noopener">ResearchGate</a>
+                      <a class="btn btn-secondary btn-sm" href="https://independent.academia.edu/KarineMegerdoomian" target="_blank" rel="noopener">Academia.edu</a>
+                      <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/karine-megerdoomian-5801267/" target="_blank" rel="noopener">LinkedIn</a>
+                      <a class="btn btn-secondary btn-sm" href="https://substack.com/@karinemegerdoomian" target="_blank" rel="noopener">Substack</a>
+                      <a class="btn btn-ghost btn-sm" href="https://www.karinemegerdoomian.org/" target="_blank" rel="noopener">karinemegerdoomian.org</a>
+                    </div>
+                  </div>
+                </details>
+              </article>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- SECTION 4: Research Programs & Applied AI Impact -->
-    <section class="section section-alt" id="research">
-      <div class="container reveal-group">
-        <div class="section-head">
-          <div>
-            <h2>Research Programs &amp; Applied Impact</h2>
-            <p class="section-sub">Deeply influenced by <a href="https://fr.wikipedia.org/wiki/Jean-Roger_Vergnaud" target="_blank" rel="noopener noreferrer" style="color:var(--accent-sapphire);text-decoration:underline;">Jean-Roger Vergnaud</a>'s formal architecture of grammar, asking how linguistic primitives can inform faithful, culturally aware AI.</p>
-          </div>
-        </div>
+        <!-- 02. BOOKS & REFERENCE VOLUMES -->
+        <section class="acc-section" id="books" data-acc="books">
+          <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="panel-books">
+            <span class="acc-trigger-left">
+              <span class="acc-num mono">02</span>
+              <span class="acc-titles">
+                <span class="acc-title">Books &amp; Reference Volumes</span>
+                <span class="acc-subtitle">Collected monograph on predicate composition plus chapters in Routledge and Oxford University Press handbooks.</span>
+              </span>
+            </span>
+            <span class="acc-trigger-right">
+              <span class="acc-count mono">4 Volumes</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="acc-panel" id="panel-books">
+            <div class="card-grid">
+              <article class="expand-card">
+                <div class="expand-card-row">
+                  <img class="card-thumb" src="assets/images/book-predicate-composition.png" alt="Cover of Predicate Composition and Complex Predicates" loading="lazy" />
+                  <div>
+                    <div class="card-kicker"><span class="mono">2026</span><span>Collected Monograph</span></div>
+                    <h3 class="card-title">Predicate Composition and Complex Predicates: Collected Papers</h3>
+                    <p class="card-intro">Six foundational studies on Persian complex predicates, Eastern Armenian causatives, and cross-linguistic event structure.</p>
+                  </div>
+                </div>
+                <details class="item-details">
+                  <summary>Expand full synopsis &amp; purchase link</summary>
+                  <div class="item-details-body">
+                    <p>Brings together six influential studies examining how verbal and nonverbal components jointly determine argument structure, causation, and telicity across Persian and Eastern Armenian, framed by a new unifying introduction connecting theoretical syntax to modern computational modeling.</p>
+                    <div class="item-links">
+                      <a class="btn btn-primary btn-sm" href="https://a.co/d/08OkvojW" target="_blank" rel="noopener">View on Amazon &rarr;</a>
+                    </div>
+                  </div>
+                </details>
+              </article>
 
-        <div class="research-pillars">
-          <article class="pillar-card">
-            <div class="kicker">PILLAR 01 · FORMAL LINGUISTICS</div>
-            <h3>Linguistic Structure &amp; Meaning</h3>
-            <p>Complex predicates, event structure, morphology, and the syntax–semantics interface across Persian and Eastern Armenian—examining how grammatical primitives compose into causation, telicity, and argument structure.</p>
-          </article>
-          <article class="pillar-card">
-            <div class="kicker">PILLAR 02 · MULTILINGUAL NLP</div>
-            <h3>Multilingual &amp; Culturally Responsive AI</h3>
-            <p>Evaluating where frontier language models break down on pragmatic conventions, indirect meaning, and social norms (such as Persian <em>taarof</em>), while building language technologies for underrepresented communities.</p>
-          </article>
-          <article class="pillar-card">
-            <div class="kicker">PILLAR 03 · COMPUTATIONAL SOCIAL SCIENCE</div>
-            <h3>Narrative &amp; Event Analytics</h3>
-            <p>Extracting events, participants, relationships, and timelines across multilingual corpora, legal records, and social discourse—analyzing how differing narratives organize the same events.</p>
-          </article>
-          <article class="pillar-card">
-            <div class="kicker">PILLAR 04 · PEDAGOGY &amp; SCIENTOMETRICS</div>
-            <h3>AI in Education &amp; Knowledge Discovery</h3>
-            <p>Applying linguistic theory and deterministic AI validation to CEFR-aligned heritage language learning alongside scientometric knowledge graphs mapping global research landscapes.</p>
-          </article>
-        </div>
+              <article class="expand-card">
+                <div class="expand-card-row">
+                  <img class="card-thumb" src="assets/images/book-persian-pedagogy.jpg" alt="Cover of Persian Language Pedagogy: New Trends and Innovations" loading="lazy" />
+                  <div>
+                    <div class="card-kicker"><span class="mono">2025</span><span>Routledge Chapter</span></div>
+                    <h3 class="card-title">Linguistic Data-Driven Approach to Persian Language Pedagogy</h3>
+                    <p class="card-intro">A practical framework uniting linguistic theory, acquisition research, and AI tools for teaching Persian compound verbs.</p>
+                  </div>
+                </div>
+                <details class="item-details">
+                  <summary>Expand full synopsis &amp; publisher link</summary>
+                  <div class="item-details-body">
+                    <p>Published in <em>Persian Language Pedagogy: New Trends and Innovations</em> (eds. A. Taleghani &amp; P. Shabani-Jadidi, Routledge, Nov 2025). Advocates a collaborative program of practice integrating corpus linguistics and AI-assisted drills into university language curricula.</p>
+                    <div class="item-links">
+                      <a class="btn btn-primary btn-sm" href="https://www.routledge.com/Persian-Language-Pedagogy-New-Trends-and-Innovations/HojatollahTaleghani-Shabani-Jadidi/p/book/9781041010524" target="_blank" rel="noopener">View on Routledge &rarr;</a>
+                    </div>
+                  </div>
+                </details>
+              </article>
 
-        <div class="impact-grid">
-          <div class="impact-card">
-            <div class="impact-org mono">MITRE · 2017–2023</div>
-            <h4>U.S. Federal Judiciary AI</h4>
-            <p>Led AI workflow modernization for U.S. Courts—cutting manual effort by up to 80% and enabling narrative analytics across nearly 100,000 individuals.</p>
-          </div>
-          <div class="impact-card">
-            <div class="impact-org mono">ZOORNA INSTITUTE · 2025</div>
-            <h4>TaarofBench (EMNLP)</h4>
-            <p>Surfaced systematic cultural-pragmatic alignment failures in mainstream LLMs invisible to standard multilingual benchmarks.</p>
-          </div>
-          <div class="impact-card">
-            <div class="impact-org mono">ZOORNA AI · 2025</div>
-            <h4>Frontier Reasoning Eval</h4>
-            <p>Architected research-grade LLM evaluation frameworks with rubric design, AI judge calibration, and structured-output validation.</p>
-          </div>
-          <div class="impact-card">
-            <div class="impact-org mono">ZOORNA AI · 2025–2026</div>
-            <h4>CEFR Curriculum Engine</h4>
-            <p>Combined LLMs with deterministic linguistic validation to automate multilingual curriculum generation with strict pedagogical progression.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+              <article class="expand-card">
+                <div class="card-kicker"><span class="mono">2020</span><span>Routledge Handbook Chapter</span></div>
+                <h3 class="card-title">Linguistic Competence of Persian Heritage Versus Second Language Speakers</h3>
+                <p class="card-intro">Comparative empirical study of morphological and syntactic competence in heritage vs. L2 learners of Persian.</p>
+                <details class="item-details">
+                  <summary>Expand details &amp; chapter links</summary>
+                  <div class="item-details-body">
+                    <p>Published in <em>The Routledge Handbook of Second Language Acquisition and Pedagogy of Persian</em>. Analyzes where heritage speakers diverge from classroom learners on complex predicates, agreement, and discourse structure—informing both pedagogy and NLP benchmarks.</p>
+                    <div class="item-links">
+                      <a class="btn btn-secondary btn-sm" href="https://www.taylorfrancis.com/chapters/edit/10.4324/9780429446221-5/linguistic-competence-persian-heritage-versus-second-language-speakers-karine-megerdoomian" target="_blank" rel="noopener">Taylor &amp; Francis</a>
+                      <a class="btn btn-ghost btn-sm" href="https://www.karinemegerdoomian.org/_files/ugd/fd304e_4c021d6d0e1549a5a0bbe8516d99ac1d.pdf" target="_blank" rel="noopener">Author PDF</a>
+                    </div>
+                  </div>
+                </details>
+              </article>
 
-    <!-- SECTION 5: Books & Authoritative Reference Volumes -->
-    <section class="section" id="books">
-      <div class="container reveal-group">
-        <div class="section-head">
-          <div>
-            <h2>Books &amp; Reference Volumes</h2>
-            <p class="section-sub">Collected monographs and authoritative chapters published with Amazon, Routledge, and Oxford University Press.</p>
-          </div>
-        </div>
-
-        <div class="books-grid">
-          <article class="book-card">
-            <div class="book-cover skel-wrap">
-              <img class="skel-img" src="assets/images/book-predicate-composition.png" alt="Predicate Composition and Complex Predicates book cover" loading="lazy" width="406" height="524" />
+              <article class="expand-card">
+                <div class="card-kicker"><span class="mono">2018</span><span>Oxford University Press</span></div>
+                <h3 class="card-title">Computational Linguistics — The Oxford Handbook of Persian Linguistics</h3>
+                <p class="card-intro">Authoritative Oxford reference chapter surveying Persian computational morphology, syntax, corpora, and NLP pipelines.</p>
+                <details class="item-details">
+                  <summary>Expand details &amp; Oxford link</summary>
+                  <div class="item-details-body">
+                    <p>Comprehensive reference chapter charting the computational challenges of Persian script, tokenization, complex predicates, and annotated corpus development for researchers and NLP engineers worldwide.</p>
+                    <div class="item-links">
+                      <a class="btn btn-secondary btn-sm" href="https://academic.oup.com/edited-volume/34676/chapter/295531600" target="_blank" rel="noopener">Oxford Academic &rarr;</a>
+                    </div>
+                  </div>
+                </details>
+              </article>
             </div>
-            <div class="book-info">
-              <div class="book-meta mono">BOOK · OCTOBER 2026</div>
-              <h3>Predicate Composition and Complex Predicates: Collected Papers</h3>
-              <p>Six foundational studies on Persian complex predicates, Eastern Armenian causatives, and cross-linguistic patterns of predicate composition—examining argument structure, causation, and telicity with a new introduction.</p>
-              <a class="btn btn-primary btn-sm" href="https://a.co/d/08OkvojW" target="_blank" rel="noopener noreferrer">View on Amazon &#8599;</a>
-            </div>
-          </article>
+          </div>
+        </section>
 
-          <article class="book-card">
-            <div class="book-cover skel-wrap">
-              <img class="skel-img" src="assets/images/book-persian-pedagogy.jpg" alt="Persian Language Pedagogy: New Trends and Innovations Routledge book cover" loading="lazy" width="350" height="535" />
-            </div>
-            <div class="book-info">
-              <div class="book-meta mono">BOOK CHAPTER · NOVEMBER 2025 · ROUTLEDGE</div>
-              <h3>Persian Language Pedagogy: New Trends and Innovations</h3>
-              <p>Chapter: <em>Linguistic Data-Driven Approach to Persian Language Pedagogy: Practical Application to Compound Verbs</em>. Integrates linguistic theory, acquisition research, and AI into student-centered curriculum design.</p>
-              <a class="btn btn-secondary btn-sm" href="https://www.routledge.com/Persian-Language-Pedagogy-New-Trends-and-Innovations/HojatollahTaleghani-Shabani-Jadidi/p/book/9781041010524" target="_blank" rel="noopener noreferrer">Routledge Page &#8599;</a>
-            </div>
-          </article>
-
-          <article class="book-card">
-            <div class="book-cover book-cover-typo">
-              <small class="mono">ROUTLEDGE HANDBOOK</small>
-              <strong>Second Language Acquisition &amp; Pedagogy of Persian</strong>
-              <span>Chapter 5 · K. Megerdoomian</span>
-            </div>
-            <div class="book-info">
-              <div class="book-meta mono">HANDBOOK CHAPTER · 2020 · ROUTLEDGE</div>
-              <h3>Linguistic Competence of Persian Heritage vs. Second Language Speakers</h3>
-              <p>Comparative analysis of phonology, morphology, and syntax across heritage and L2 Persian speakers, detailing structural strengths and dominant-language transfer.</p>
-              <div class="pub-links">
-                <a class="btn btn-secondary btn-sm" href="https://www.taylorfrancis.com/chapters/edit/10.4324/9780429446221-5/linguistic-competence-persian-heritage-versus-second-language-speakers-karine-megerdoomian" target="_blank" rel="noopener noreferrer">Taylor &amp; Francis &#8599;</a>
-                <a class="btn btn-ghost btn-sm" href="https://www.karinemegerdoomian.org/_files/ugd/fd304e_4c021d6d0e1549a5a0bbe8516d99ac1d.pdf" target="_blank" rel="noopener noreferrer">PDF &#8595;</a>
+        <!-- 03. RESEARCH & PUBLICATIONS -->
+        <section class="acc-section" id="research" data-acc="research">
+          <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="panel-research">
+            <span class="acc-trigger-left">
+              <span class="acc-num mono">03</span>
+              <span class="acc-titles">
+                <span class="acc-title">Research &amp; Publications Archive</span>
+                <span class="acc-subtitle">Filterable archive of 14 featured works: TaarofBench (EMNLP 2025), Narrative AI, Responsible AI &amp; Syntax.</span>
+              </span>
+            </span>
+            <span class="acc-trigger-right">
+              <span class="acc-count mono" id="pubCountPill">14 Works</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="acc-panel" id="panel-research">
+            <div class="filter-toolbar">
+              <input class="filter-search" id="pubSearchInput" type="search" placeholder="Filter publications by title, topic, year, or venue…" aria-label="Filter publications" />
+              <div class="filter-pills" id="pubFilterPills" role="group" aria-label="Filter publications by type">
+                <button class="filter-pill is-active" type="button" data-pub-type="ALL">All</button>
+                <button class="filter-pill" type="button" data-pub-type="Book">Books</button>
+                <button class="filter-pill" type="button" data-pub-type="Proceedings Article">Proceedings</button>
+                <button class="filter-pill" type="button" data-pub-type="Technical Report">Tech Reports</button>
+                <button class="filter-pill" type="button" data-pub-type="Journal Article">Journals</button>
               </div>
             </div>
-          </article>
-
-          <article class="book-card">
-            <div class="book-cover book-cover-typo">
-              <small class="mono">OXFORD UNIVERSITY PRESS</small>
-              <strong>The Oxford Handbook of Persian Linguistics</strong>
-              <span>Computational Linguistics · K. Megerdoomian</span>
-            </div>
-            <div class="book-info">
-              <div class="book-meta mono">OXFORD HANDBOOK · OXFORD ACADEMIC</div>
-              <h3>Computational Linguistics (Oxford Handbook of Persian Linguistics)</h3>
-              <p>Reference survey covering computational grammar, tokenization, morphological analysis, corpora, and machine translation milestones in Persian NLP.</p>
-              <a class="btn btn-secondary btn-sm" href="https://academic.oup.com/edited-volume/34676/chapter/295531600" target="_blank" rel="noopener noreferrer">Oxford Academic &#8599;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 6: Searchable Publications & Archive Explorer -->
-    <section class="section section-alt" id="publications">
-      <div class="container reveal-group">
-        <div class="section-head">
-          <div>
-            <h2>Publications &amp; Research Archive</h2>
-            <p class="section-sub">Filter selected peer-reviewed papers, books, and technical reports—or browse all 100+ indexed works on Google Scholar.</p>
+            <div class="card-grid card-grid-1" id="publicationsList"></div>
           </div>
-          <a class="btn btn-ghost" href="https://scholar.google.com/citations?user=GqR4T1oAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar &#8599;</a>
-        </div>
+        </section>
 
-        <div class="pub-controls">
-          <div class="pub-top-row">
-            <!-- Tap Pill Glide Segmented Control -->
-            <div class="segmented" id="pubTypeSeg" role="tablist" aria-label="Filter publications by type">
-              <span class="seg-pill" id="pubSegPill" aria-hidden="true"></span>
-              <button class="seg-btn active" type="button" data-type="all" role="tab" aria-selected="true">All Types</button>
-              <button class="seg-btn" type="button" data-type="book" role="tab" aria-selected="false">Books &amp; Chapters</button>
-              <button class="seg-btn" type="button" data-type="article" role="tab" aria-selected="false">Papers &amp; Talks</button>
-              <button class="seg-btn" type="button" data-type="report" role="tab" aria-selected="false">MITRE Reports</button>
-            </div>
+        <!-- 04. BUSINESS & ADVISORY (ZOORNA AI) -->
+        <section class="acc-section" id="business" data-acc="business">
+          <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="panel-business">
+            <span class="acc-trigger-left">
+              <span class="acc-num mono">04</span>
+              <span class="acc-titles">
+                <span class="acc-title">Business &amp; Advisory — Zoorna AI</span>
+                <span class="acc-subtitle">Executive AI strategy, multilingual LLM evaluation, cultural-pragmatic alignment &amp; responsible AI audits.</span>
+              </span>
+            </span>
+            <span class="acc-trigger-right">
+              <span class="acc-count mono">Advisory &amp; Press</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="acc-panel" id="panel-business">
+            <div class="card-grid">
+              <article class="expand-card">
+                <div class="expand-card-row">
+                  <img class="card-thumb-wide" src="assets/images/zoorna-ai-og.png" alt="Zoorna AI" loading="lazy" />
+                  <div>
+                    <div class="card-kicker">Founder &amp; Principal Advisor</div>
+                    <h3 class="card-title">Zoorna AI — Linguistically Grounded AI Advisory</h3>
+                    <p class="card-intro">Helping enterprises and product teams fix where generic LLMs fail on structure, cultural nuance, and multilingual reliability.</p>
+                  </div>
+                </div>
+                <details class="item-details">
+                  <summary>Expand client capabilities &amp; deliverables</summary>
+                  <div class="item-details-body">
+                    <p><strong>Core Engagements:</strong> Multilingual &amp; low-resource LLM benchmarking (modeled on TaarofBench), Responsible AI risk mitigation, narrative &amp; discourse analytics architecture, and executive leadership workshops.</p>
+                    <div class="item-links">
+                      <a class="btn btn-primary btn-sm" href="https://www.zoorna.ai/" target="_blank" rel="noopener">Visit zoorna.ai &rarr;</a>
+                      <a class="btn btn-secondary btn-sm" href="#booking">Request Advisory Call</a>
+                    </div>
+                  </div>
+                </details>
+              </article>
 
-            <div class="pub-search-box">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input id="pubSearchInput" type="search" placeholder="Filter by title, author, venue..." aria-label="Filter publications" />
-            </div>
-          </div>
-
-          <!-- Multi-Select Topic Chips + Live Count Handoff -->
-          <div class="filter-chips-row" id="pubTopicChips">
-            <button class="filter-chip" type="button" data-topic="Cultural AI"><span class="chip-check">&#10003;</span>Cultural AI</button>
-            <button class="filter-chip" type="button" data-topic="Persian NLP"><span class="chip-check">&#10003;</span>Persian NLP</button>
-            <button class="filter-chip" type="button" data-topic="Narrative Analytics"><span class="chip-check">&#10003;</span>Narrative Analytics</button>
-            <button class="filter-chip" type="button" data-topic="Complex Predicates"><span class="chip-check">&#10003;</span>Complex Predicates</button>
-            <button class="filter-chip" type="button" data-topic="Responsible AI"><span class="chip-check">&#10003;</span>Responsible AI</button>
-            <button class="filter-chip" type="button" data-topic="Armenian Linguistics"><span class="chip-check">&#10003;</span>Armenian Linguistics</button>
-            <button class="filter-chip" type="button" data-topic="Legal AI"><span class="chip-check">&#10003;</span>Legal AI</button>
-            <span class="live-count-pill mono" id="pubLiveCount">Showing 14 works</span>
-          </div>
-        </div>
-
-        <div class="pub-list" id="pubList" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 7: Ventures, Non-Profits & Beyond Research -->
-    <section class="section" id="ventures">
-      <div class="container reveal-group">
-        <div class="section-head">
-          <div>
-            <h2>Ventures, Non-Profits &amp; Community</h2>
-            <p class="section-sub">Translating linguistic science into real-world AI products, open multilingual research, and community sanctuary care.</p>
-          </div>
-        </div>
-
-        <div class="ventures-grid">
-          <!-- Business: Zoorna AI -->
-          <article class="venture-card">
-            <div class="venture-head">
-              <img class="venture-logo" src="assets/images/zoorna-ai-og.png" alt="Zoorna AI logo" width="52" height="52" loading="lazy" />
-              <span class="venture-type">AI ADVISORY &amp; PRODUCTS</span>
-            </div>
-            <h3>Zoorna AI</h3>
-            <p>Applied AI consulting, agentic analytics, and frontier LLM evaluation—drawing on 20+ years of computational linguistics and federal-scale AI engineering to turn scattered information into coordinated action.</p>
-            <div class="venture-products">
-              <div class="vp-item">
-                <strong>Document &amp; Narrative Intelligence</strong>
-                <span>Case timelines, provenance-preserving multilingual analytics.</span>
-              </div>
-              <div class="vp-item">
-                <strong>Mitra · Language Learning</strong>
-                <span>Linguistically grounded AI tailored to heritage &amp; minority languages.</span>
-              </div>
-              <div class="vp-item">
-                <strong>Business Command Center</strong>
-                <span>Unified workspace connecting comms, calendar, and AI follow-up.</span>
-              </div>
-              <div class="vp-item">
-                <strong>Rescue Portal</strong>
-                <span>Coordinated medical records, volunteers, and sanctuary operations.</span>
-              </div>
-            </div>
-            <div>
-              <a class="btn btn-primary btn-sm" href="https://www.zoorna.ai/" target="_blank" rel="noopener noreferrer">Visit Zoorna AI &#8599;</a>
-            </div>
-          </article>
-
-          <!-- Non-Profit: Zoorna Institute -->
-          <article class="venture-card">
-            <div class="venture-head">
-              <img class="venture-logo" src="assets/images/zoorna-institute-logo.png" alt="Zoorna Institute logo" width="52" height="52" loading="lazy" />
-              <span class="venture-type">501(c)(3) NON-PROFIT</span>
-            </div>
-            <h3>Zoorna Institute for Language, AI &amp; Society</h3>
-            <p>Tax-exempt research and education institute (EIN <span class="mono">33-4870255</span>) building linguistically grounded AI, open benchmarks, and AI literacy programs for underrepresented languages of the Middle East and the Caucasus.</p>
-            <div class="venture-products">
-              <div class="vp-item">
-                <strong>Cultural-Pragmatic Benchmarks</strong>
-                <span>TaarofBench &amp; global LLM evaluation beyond English-first datasets.</span>
-              </div>
-              <div class="vp-item">
-                <strong>SilkRoadNLP Community</strong>
-                <span>ACL-affiliated workshops at EACL 2026 (Rabat) &amp; EACL 2027 (Athens).</span>
-              </div>
-              <div class="vp-item">
-                <strong>Mitra Scholar Pilots</strong>
-                <span>Classroom partnerships bringing AI literacy to educators &amp; learners.</span>
-              </div>
-              <div class="vp-item">
-                <strong>Women &amp; Inclusive AI</strong>
-                <span>Data sovereignty advocacy featured at UN CSW70 &amp; ValiantCEO.</span>
-              </div>
-            </div>
-            <div class="pub-links">
-              <a class="btn btn-secondary btn-sm" href="https://www.zoornainstitute.org/" target="_blank" rel="noopener noreferrer">Zoorna Institute &#8599;</a>
-              <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/company/zoornainstitute" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
-            </div>
-          </article>
-        </div>
-
-        <!-- Beyond Research: Artemis House Sanctuary + Custom GPTs -->
-        <div class="beyond-strip">
-          <div class="beyond-photo-wrap">
-            <div class="beyond-photo skel-wrap">
-              <img class="skel-img" src="assets/images/karine-kitten.webp" alt="Dr. Karine Megerdoomian with a rescued kitten at Artemis House Sanctuary" loading="lazy" width="1122" height="1400" />
-            </div>
-            <div>
-              <div class="kicker">BEYOND RESEARCH · 501(c)(3) SANCTUARY</div>
-              <h3 style="margin-bottom:8px;">Artemis House Cat Rescue &amp; Sanctuary</h3>
-              <p style="margin:0 0 14px;font-size:0.9rem;color:var(--ink-secondary);">Founded in rural Archer, Florida (EIN <span class="mono">88-3007242</span>) to rescue, rehabilitate, and provide lifelong climate-controlled care for vulnerable and FeLV-positive sanctuary cats.</p>
-              <a class="btn btn-ghost btn-sm" href="https://www.artemishousesanctuary.org" target="_blank" rel="noopener noreferrer">Artemis House Sanctuary &#8599;</a>
+              <article class="expand-card">
+                <div class="expand-card-row">
+                  <img class="card-thumb-wide" src="assets/images/valiantceo-zoorna.webp" alt="ValiantCEO feature on Karine Megerdoomian" loading="lazy" />
+                  <div>
+                    <div class="card-kicker"><span class="mono">Jul 2026</span><span>ValiantCEO Feature</span></div>
+                    <h3 class="card-title">&ldquo;Artificial Intelligence Has a Language Problem&rdquo;</h3>
+                    <p class="card-intro">National press profile highlighting why linguistic sovereignty and cultural evaluation are critical to trustworthy AI.</p>
+                  </div>
+                </div>
+                <details class="item-details">
+                  <summary>Expand press summary &amp; article link</summary>
+                  <div class="item-details-body">
+                    <p>Profiles Dr. Megerdoomian's transition from nearly two decades of national-security NLP engineering into founding Zoorna AI and the Zoorna Institute to close the global language gap in modern AI systems.</p>
+                    <div class="item-links">
+                      <a class="btn btn-secondary btn-sm" href="https://valiantceo.com/artificial-intelligence-has-a-language-problem-zoorna-institute-is-working-to-fix-it/" target="_blank" rel="noopener">Read ValiantCEO Feature &rarr;</a>
+                    </div>
+                  </div>
+                </details>
+              </article>
             </div>
           </div>
+        </section>
 
-          <div>
-            <div class="kicker">CREATIVE EXPERIMENTS · CUSTOM GPTS</div>
-            <h3 style="margin-bottom:10px;font-size:1.1rem;">Playful AI Side Projects</h3>
-            <div class="gpts-mini">
-              <div class="gpt-chip">
-                <strong>SoorjGPT</strong>
-                <span>Armenian, Turkish &amp; Greek coffee-cup fortune teller from cup photos.</span>
+        <!-- 05. NON-PROFIT & IMPACT (ZOORNA INSTITUTE & COMMUNITY) -->
+        <section class="acc-section" id="nonprofit" data-acc="nonprofit">
+          <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="panel-nonprofit">
+            <span class="acc-trigger-left">
+              <span class="acc-num mono">05</span>
+              <span class="acc-titles">
+                <span class="acc-title">Non-Profit &amp; Community Impact</span>
+                <span class="acc-subtitle">Zoorna Institute (501(c)(3)), Mitra Scholar, SilkRoadNLP &amp; Artemis House Sanctuary.</span>
+              </span>
+            </span>
+            <span class="acc-trigger-right">
+              <span class="acc-count mono">3 Initiatives</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="acc-panel" id="panel-nonprofit">
+            <div class="card-grid">
+              <article class="expand-card">
+                <div class="expand-card-row">
+                  <img class="card-thumb-wide" src="assets/images/zoorna-institute-logo.png" alt="Zoorna Institute 501(c)(3) logo" loading="lazy" style="object-fit:contain;padding:8px;" />
+                  <div>
+                    <div class="card-kicker">501(c)(3) Non-Profit</div>
+                    <h3 class="card-title">Zoorna Institute</h3>
+                    <p class="card-intro">Advancing open research, datasets, and language sovereignty for underrepresented and Iranian-family languages in AI.</p>
+                  </div>
+                </div>
+                <details class="item-details">
+                  <summary>Expand mission &amp; programs</summary>
+                  <div class="item-details-body">
+                    <p>Co-organizes <strong>SilkRoadNLP</strong> at EACL and champions open cultural-pragmatic evaluation datasets, mentorship, and community-led NLP standards—moving languages <em>From Representation to Sovereignty</em>.</p>
+                    <div class="item-links">
+                      <a class="btn btn-primary btn-sm" href="https://www.zoornainstitute.org/" target="_blank" rel="noopener">Zoorna Institute</a>
+                      <a class="btn btn-secondary btn-sm" href="https://www.silkroadnlp.org/" target="_blank" rel="noopener">SilkRoadNLP</a>
+                      <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/company/zoornainstitute" target="_blank" rel="noopener">LinkedIn</a>
+                    </div>
+                  </div>
+                </details>
+              </article>
+
+              <article class="expand-card">
+                <div class="expand-card-row">
+                  <img class="card-thumb-wide" src="assets/images/mitra-scholar.webp" alt="Mitra Scholar platform" loading="lazy" />
+                  <div>
+                    <div class="card-kicker">Open Research Platform</div>
+                    <h3 class="card-title">Mitra Scholar</h3>
+                    <p class="card-intro">Open scholarly discovery and mentorship ecosystem connecting researchers across low-resource NLP and linguistics.</p>
+                  </div>
+                </div>
+                <details class="item-details">
+                  <summary>Expand platform details</summary>
+                  <div class="item-details-body">
+                    <p>Hosted by Zoorna Institute to make cross-disciplinary linguistics and AI literature, benchmarks, and collaborations accessible to global researchers and students.</p>
+                    <div class="item-links">
+                      <a class="btn btn-secondary btn-sm" href="https://www.zoornainstitute.org/mitrascholar" target="_blank" rel="noopener">Explore Mitra Scholar &rarr;</a>
+                    </div>
+                  </div>
+                </details>
+              </article>
+
+              <article class="expand-card">
+                <div class="expand-card-row">
+                  <img class="card-thumb-wide" src="assets/images/karine-kitten.webp" alt="Dr. Karine Megerdoomian with rescue kitten" loading="lazy" />
+                  <div>
+                    <div class="card-kicker">Community &amp; Animal Welfare</div>
+                    <h3 class="card-title">Artemis House Sanctuary</h3>
+                    <p class="card-intro">Dedicated animal-rescue advocacy supporting compassionate sanctuary care outside the research lab.</p>
+                  </div>
+                </div>
+                <details class="item-details">
+                  <summary>Expand sanctuary link</summary>
+                  <div class="item-details-body">
+                    <p>Alongside her scientific and educational work, Karine supports animal rescue and sanctuary care through Artemis House Sanctuary.</p>
+                    <div class="item-links">
+                      <a class="btn btn-secondary btn-sm" href="https://www.artemishousesanctuary.org" target="_blank" rel="noopener">Artemis House Sanctuary &rarr;</a>
+                    </div>
+                  </div>
+                </details>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06. SPEAKING, MEDIA & EVENTS CALENDAR -->
+        <section class="acc-section" id="events" data-acc="events">
+          <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="panel-events">
+            <span class="acc-trigger-left">
+              <span class="acc-num mono">06</span>
+              <span class="acc-titles">
+                <span class="acc-title">Speaking, Media &amp; Events Calendar</span>
+                <span class="acc-subtitle">Interactive calendar anchored on EACL 2027 (Athens), verified keynotes, lectures &amp; click-to-book dates.</span>
+              </span>
+            </span>
+            <span class="acc-trigger-right">
+              <span class="acc-count mono">9 Events</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="acc-panel" id="panel-events">
+            <div class="calendar-layout">
+              <div class="calendar-box">
+                <div class="cal-head">
+                  <button class="btn btn-ghost btn-sm" id="calPrevBtn" type="button" aria-label="Previous month">&larr;</button>
+                  <strong class="cal-month-label" id="calMonthLabel">March 2027</strong>
+                  <button class="btn btn-ghost btn-sm" id="calNextBtn" type="button" aria-label="Next month">&rarr;</button>
+                </div>
+                <div class="cal-grid" id="calGrid"></div>
+                <p class="cal-note">Tap any date to pre-fill the Booking Request Form below. Highlighted dates mark verified conferences &amp; talks.</p>
+                <div class="item-links" style="margin-top:10px;">
+                  <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/watch?v=zuj9JZI3fsE" target="_blank" rel="noopener">Recorded Talk 1 (YouTube)</a>
+                  <a class="btn btn-ghost btn-sm" href="https://www.youtube.com/watch?v=qN9VSV7y7ZY" target="_blank" rel="noopener">Recorded Talk 2 (YouTube)</a>
+                </div>
               </div>
-              <div class="gpt-chip">
-                <strong>Bad Janet</strong>
-                <span>Rude, apathetic anti-sycophantic chatbot inspired by <em>The Good Place</em>.</span>
-              </div>
-              <div class="gpt-chip">
-                <strong>CheGPT</strong>
-                <span>Decolonial critique &amp; liberation history conversational persona.</span>
-              </div>
+
+              <div class="card-grid card-grid-1" id="eventsList" style="margin-top:0;"></div>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- SECTION 8: Interactive Speaking & Events Calendar -->
-    <section class="section section-alt" id="events">
-      <div class="container reveal-group">
-        <div class="section-head">
-          <div>
-            <h2>Speaking &amp; Events Calendar</h2>
-            <p class="section-sub">Explore verified upcoming workshops and past keynote highlights—or select any date on the calendar to request Karine's availability.</p>
+        <!-- 07. BEYOND RESEARCH & ESSAYS -->
+        <section class="acc-section" id="essays" data-acc="essays">
+          <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="panel-essays">
+            <span class="acc-trigger-left">
+              <span class="acc-num mono">07</span>
+              <span class="acc-titles">
+                <span class="acc-title">Beyond Research &amp; Essays</span>
+                <span class="acc-subtitle">Public scholarship on Women in AI, Fractal Linguistics, TaarofBench &amp; low-resource narratives.</span>
+              </span>
+            </span>
+            <span class="acc-trigger-right">
+              <span class="acc-count mono">5 Essays</span>
+              <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+          <div class="acc-panel" id="panel-essays">
+            <div class="card-grid" id="essaysList"></div>
+            <div class="item-links" style="margin-top:18px;">
+              <a class="btn btn-secondary btn-sm" href="https://www.karinemegerdoomian.org/blog" target="_blank" rel="noopener">All Blog Posts &rarr;</a>
+              <a class="btn btn-ghost btn-sm" href="https://substack.com/@karinemegerdoomian" target="_blank" rel="noopener">Subscribe on Substack &rarr;</a>
+            </div>
           </div>
-          <div class="segmented" id="calViewSeg" role="tablist" aria-label="Calendar view mode">
-            <span class="seg-pill" id="calSegPill" aria-hidden="true"></span>
-            <button class="seg-btn active" type="button" data-view="calendar" role="tab" aria-selected="true">Calendar Grid</button>
-            <button class="seg-btn" type="button" data-view="timeline" role="tab" aria-selected="false">Timeline List</button>
-          </div>
-        </div>
-
-        <div class="cal-toolbar">
-          <div class="filter-chips-row" id="eventCatChips">
-            <button class="filter-chip selected" type="button" data-cat="all"><span class="chip-check">&#10003;</span>All Events</button>
-            <button class="filter-chip" type="button" data-cat="Keynote & Talk"><span class="chip-check">&#10003;</span>Keynotes &amp; Talks</button>
-            <button class="filter-chip" type="button" data-cat="Workshop & Conference"><span class="chip-check">&#10003;</span>Workshops &amp; Conferences</button>
-            <button class="filter-chip" type="button" data-cat="Book & Publication"><span class="chip-check">&#10003;</span>Books</button>
-            <button class="filter-chip" type="button" data-cat="Media & Press"><span class="chip-check">&#10003;</span>Media &amp; Press</button>
-          </div>
-        </div>
-
-        <!-- Calendar Grid View -->
-        <div class="cal-layout" id="calendarGridView">
-          <div class="cal-box">
-            <div class="cal-header">
-              <div class="cal-month-title" id="calMonthTitle">March 2027</div>
-              <div class="cal-nav-btns">
-                <button class="icon-btn" id="calPrevBtn" type="button" aria-label="Previous month">&larr;</button>
-                <button class="icon-btn" id="calNextBtn" type="button" aria-label="Next month">&rarr;</button>
-              </div>
-            </div>
-
-            <div class="cal-jumps" id="calJumps" aria-label="Jump to verified event months">
-              <button class="cal-jump active" type="button" data-ym="2027-03">Mar 2027 (Upcoming)</button>
-              <button class="cal-jump" type="button" data-ym="2026-10">Oct 2026</button>
-              <button class="cal-jump" type="button" data-ym="2026-07">Jul 2026</button>
-              <button class="cal-jump" type="button" data-ym="2026-03">Mar 2026</button>
-              <button class="cal-jump" type="button" data-ym="2025-09">Sep 2025</button>
-              <button class="cal-jump" type="button" data-ym="2025-05">May 2025</button>
-              <button class="cal-jump" type="button" data-ym="2025-03">Mar 2025</button>
-            </div>
-
-            <div class="cal-weekdays" aria-hidden="true">
-              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
-            </div>
-            <div class="cal-days" id="calDaysGrid"></div>
-          </div>
-
-          <div class="cal-detail-panel" id="calDetailPanel" aria-live="polite"></div>
-        </div>
-
-        <!-- Timeline View -->
-        <div class="events-timeline" id="eventsTimelineView" hidden></div>
-
-        <!-- Real Verified Speaking & Recorded Lectures Gallery -->
-        <div class="speaking-gallery" aria-label="Verified speaking engagements and recorded lectures">
-          <article class="speaking-card">
-            <div class="speaking-thumb skel-wrap">
-              <img class="skel-img" src="assets/images/speaking-podium-lecture.webp" alt="Dr. Karine Megerdoomian delivering invited lecture on Recursion and Scaling in Complex Predicates" loading="lazy" width="640" height="360" />
-            </div>
-            <div class="speaking-card-body">
-              <div class="kicker mono">RECORDED LECTURE · PODIUM</div>
-              <h4>Recursion and Scaling in Complex Predicates</h4>
-              <p>Invited academic lecture presenting formal syntactic composition and scaling patterns across Persian complex predicates.</p>
-              <a class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=zuj9JZI3fsE" target="_blank" rel="noopener noreferrer">Watch on YouTube &#8599;</a>
-            </div>
-          </article>
-
-          <article class="speaking-card">
-            <div class="speaking-thumb skel-wrap">
-              <img class="skel-img" src="assets/images/speaking-toronto-lecture.webp" alt="University of Toronto and University of Chicago Virtual Lecture Series on Persian Language Pedagogy featuring Dr. Karine Megerdoomian" loading="lazy" width="640" height="360" />
-            </div>
-            <div class="speaking-card-body">
-              <div class="kicker mono">U OF TORONTO &amp; U OF CHICAGO · 1h 08m</div>
-              <h4>Linguistic Data-Driven Approach to Persian Pedagogy</h4>
-              <p>Full-length invited lecture on integrating linguistic theory, acquisition research, and AI into Persian language education.</p>
-              <a class="btn btn-secondary btn-sm" href="https://www.youtube.com/watch?v=qN9VSV7y7ZY" target="_blank" rel="noopener noreferrer">Watch Lecture &#8599;</a>
-            </div>
-          </article>
-
-          <article class="speaking-card">
-            <div class="speaking-thumb skel-wrap">
-              <img class="skel-img" src="assets/images/feminno-csw-2026.webp" alt="FEMINNO NGO CSW70 Parallel Event featuring Dr. Karine Megerdoomian" loading="lazy" width="1080" height="1350" style="object-position:center 18%;" />
-            </div>
-            <div class="speaking-card-body">
-              <div class="kicker mono">UN NGO CSW70 · MARCH 2026</div>
-              <h4>AI Is Deciding Our Lives. Are Women Deciding AI?</h4>
-              <p>Global invited talk at the FEMINNO Armenia CSW70 parallel event addressing data sovereignty and women in AI.</p>
-              <a class="btn btn-secondary btn-sm" href="https://www.karinemegerdoomian.org/post/ai-is-deciding-our-lives-are-women-deciding-ai" target="_blank" rel="noopener noreferrer">Read Talk Essay &#8599;</a>
-            </div>
-          </article>
-        </div>
+        </section>
 
       </div>
-    </section>
+    </div>
 
-    <!-- SECTION 9: Essays & Substack -->
-    <section class="section" id="essays">
-      <div class="container reveal-group">
-        <div class="section-head">
-          <div>
-            <h2>Essays &amp; Commentary</h2>
-            <p class="section-sub">Writing on cultural AI, fractal linguistics, data sovereignty, and the hidden geometry of human language.</p>
-          </div>
-          <div class="pub-links">
-            <a class="btn btn-secondary btn-sm" href="https://substack.com/@karinemegerdoomian" target="_blank" rel="noopener noreferrer">Follow on Substack &#8599;</a>
-            <a class="btn btn-ghost btn-sm" href="https://www.karinemegerdoomian.org/blog" target="_blank" rel="noopener noreferrer">All Blog Posts &#8599;</a>
-          </div>
-        </div>
-
-        <div class="essays-grid" id="essaysGrid"></div>
-      </div>
-    </section>
-
-    <!-- SECTION 10: Executive Booking Request Form -->
-    <section class="section section-alt" id="booking">
-      <div class="container reveal-group">
-        <div class="section-head">
-          <div>
-            <h2>Book Dr. Karine Megerdoomian</h2>
-            <p class="section-sub">Keynote addresses, university lectures, AI evaluation advisory, executive workshops, and media commentary.</p>
-          </div>
-        </div>
-
+    <!-- ==================== EXECUTIVE BOOKING REQUEST FORM ==================== -->
+    <section class="booking-section" id="booking">
+      <div class="container">
         <div class="booking-grid">
-          <aside class="booking-aside">
-            <div class="booking-card-info">
-              <h3>Engagement Formats</h3>
-              <ul class="booking-list">
-                <li><strong>Keynote Addresses &amp; Panels</strong> — International AI, NLP, policy, and women-in-tech conferences.</li>
-                <li><strong>Academic Lectures &amp; Colloquia</strong> — Linguistics, computational social science, and AI pedagogy.</li>
-                <li><strong>Executive AI Advisory</strong> — Multilingual LLM evaluation, cultural-pragmatic alignment, and responsible AI audits via Zoorna AI.</li>
-                <li><strong>AI Literacy &amp; Mitra Pilots</strong> — Institutional workshops and classroom language-learning pilots via Zoorna Institute.</li>
+          <div>
+            <div class="hero-eyebrow" style="margin-bottom:10px;">Speaking &amp; Advisory Inquiries</div>
+            <h2 style="font-size:clamp(1.65rem,3vw,2.25rem);margin-bottom:14px;">Book Dr. Karine Megerdoomian</h2>
+            <p style="margin:0 0 18px;color:var(--ink-body);">
+              Available for international keynotes, university lectures, executive AI strategy briefings, and multilingual LLM evaluation advisory.
+            </p>
+            <div class="expand-card" style="background:var(--surface);">
+              <div class="card-kicker">Signature Keynote Topics</div>
+              <ul style="margin:6px 0 0;padding-left:18px;font-size:0.9rem;color:var(--ink-body);line-height:1.7;">
+                <li>Language, Meaning, and AI Systems</li>
+                <li>Teaching AI to Hesitate: Cultural Pragmatics &amp; TaarofBench</li>
+                <li>From Representation to Sovereignty: Low-Resource NLP</li>
+                <li>AI Is Deciding Our Lives. Are Women Deciding AI?</li>
               </ul>
             </div>
+          </div>
 
-            <div class="booking-card-info">
-              <h3>Direct Location &amp; Channels</h3>
-              <p style="margin:0 0 12px;font-size:0.9rem;color:var(--ink-secondary);">Based in Archer, Florida, USA · Available worldwide for in-person, virtual, and hybrid engagements.</p>
-              <div class="pub-links">
-                <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/karine-megerdoomian-5801267/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
-                <a class="btn btn-ghost btn-sm" href="https://www.zoorna.ai/" target="_blank" rel="noopener noreferrer">Zoorna AI &#8599;</a>
-                <a class="btn btn-ghost btn-sm" href="https://www.karinemegerdoomian.org/contact" target="_blank" rel="noopener noreferrer">Original Contact &#8599;</a>
-              </div>
-            </div>
-          </aside>
-
-          <div class="booking-form-wrap">
+          <div class="booking-card">
             <form id="bookingForm" novalidate>
-              <!-- Anti-spam honeypot -->
               <input class="hp-field" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
               <div class="form-grid">
-                <div class="float-field" data-validate="name">
-                  <input id="bkName" name="name" type="text" placeholder=" " required autocomplete="name" />
+                <div class="form-field">
                   <label for="bkName">Full Name *</label>
-                  <span class="field-check" aria-hidden="true">&#10003;</span>
+                  <input id="bkName" name="name" type="text" required autocomplete="name" placeholder="Your full name" />
                 </div>
-
-                <div class="float-field" data-validate="email">
-                  <input id="bkEmail" name="email" type="email" placeholder=" " required autocomplete="email" />
+                <div class="form-field">
                   <label for="bkEmail">Work Email *</label>
-                  <span class="field-check" aria-hidden="true">&#10003;</span>
+                  <input id="bkEmail" name="email" type="email" required autocomplete="email" placeholder="you@organization.org" />
                 </div>
-
-                <div class="float-field" data-validate="optional">
-                  <input id="bkOrg" name="organization" type="text" placeholder=" " autocomplete="organization" />
+                <div class="form-field">
                   <label for="bkOrg">Organization / University</label>
-                  <span class="field-check" aria-hidden="true">&#10003;</span>
+                  <input id="bkOrg" name="organization" type="text" autocomplete="organization" placeholder="Conference, university, or company" />
                 </div>
-
-                <div class="float-field filled" data-validate="select">
-                  <select id="bkType" name="engagementType" required>
-                    <option value="">Select engagement type...</option>
-                    <option value="Keynote Address">Keynote Address</option>
-                    <option value="Conference Panel">Conference Panel</option>
-                    <option value="Academic Lecture / Seminar">Academic Lecture / Seminar</option>
-                    <option value="AI & Linguistics Advisory">AI &amp; Linguistics Advisory</option>
-                    <option value="Executive / AI Literacy Workshop">Executive / AI Literacy Workshop</option>
-                    <option value="Media / Podcast Interview">Media / Podcast Interview</option>
-                  </select>
+                <div class="form-field">
                   <label for="bkType">Engagement Type *</label>
-                  <span class="field-check" aria-hidden="true">&#10003;</span>
+                  <select id="bkType" name="engagementType" required>
+                    <option value="">Select engagement…</option>
+                    <option value="Keynote Speaking">Keynote Speaking</option>
+                    <option value="University Lecture / Seminar">University Lecture / Seminar</option>
+                    <option value="Executive AI Advisory (Zoorna AI)">Executive AI Advisory (Zoorna AI)</option>
+                    <option value="Panel / Media Interview">Panel / Media Interview</option>
+                    <option value="Research Collaboration">Research Collaboration</option>
+                  </select>
                 </div>
-
-                <div class="float-field filled" data-validate="optional">
-                  <input id="bkDate" name="targetDate" type="date" placeholder=" " />
-                  <label for="bkDate">Target Date (or click Calendar)</label>
-                  <span class="field-check" aria-hidden="true">&#10003;</span>
+                <div class="form-field">
+                  <label for="bkDate">Target Date</label>
+                  <input id="bkDate" name="targetDate" type="date" />
                 </div>
-
-                <div class="float-field filled" data-validate="optional">
+                <div class="form-field">
+                  <label for="bkFormat">Format</label>
                   <select id="bkFormat" name="format">
                     <option value="In-Person">In-Person</option>
                     <option value="Virtual">Virtual</option>
                     <option value="Hybrid">Hybrid</option>
-                    <option value="Flexible">Flexible / TBD</option>
+                    <option value="Flexible">Flexible</option>
                   </select>
-                  <label for="bkFormat">Format</label>
-                  <span class="field-check" aria-hidden="true">&#10003;</span>
                 </div>
-
-                <div class="float-field filled field-full" data-validate="optional">
+                <div class="form-field full">
+                  <label for="bkBudget">Estimated Honorarium / Advisory Scope</label>
                   <select id="bkBudget" name="budget">
-                    <option value="To Be Discussed">Honorarium / Budget: To Be Discussed</option>
-                    <option value="Academic / Non-Profit">Academic / Non-Profit Honorarium</option>
-                    <option value="$5,000 - $10,000">$5,000 – $10,000</option>
-                    <option value="$10,000 - $20,000">$10,000 – $20,000</option>
-                    <option value="$20,000+">$20,000+ (Enterprise / Multi-Day)</option>
+                    <option value="To be discussed">To be discussed</option>
+                    <option value="Academic / Non-Profit">Academic / Non-Profit</option>
+                    <option value="Corporate Keynote / Workshop">Corporate Keynote / Workshop</option>
+                    <option value="Multi-Week Advisory">Multi-Week Advisory</option>
                   </select>
-                  <label for="bkBudget">Estimated Honorarium / Budget Range</label>
-                  <span class="field-check" aria-hidden="true">&#10003;</span>
                 </div>
-
-                <div class="float-field field-full" data-validate="optional">
-                  <textarea id="bkNotes" name="notes" placeholder=" "></textarea>
-                  <label for="bkNotes">Audience, Event Location, &amp; Topic Notes</label>
-                  <span class="field-check" aria-hidden="true">&#10003;</span>
+                <div class="form-field full">
+                  <label for="bkNotes">Event or Project Details</label>
+                  <textarea id="bkNotes" name="notes" placeholder="Share audience profile, location, topic focus, or timeline…"></textarea>
                 </div>
-              </div>
-
-              <label class="consent-row">
-                <input id="bkConsent" name="consent" type="checkbox" required />
-                <span>I consent to submitting this booking inquiry so Dr. Megerdoomian's team can review availability and follow up regarding this engagement.</span>
-              </label>
-
-              <div class="progress-submit-wrap">
-                <button class="btn btn-primary btn-progress" id="bookingSubmitBtn" type="submit">
-                  <span class="btn-progress-bar" id="bookingProgressBar"></span>
-                  <span id="bookingBtnText">Submit Booking Request</span>
-                </button>
-                <div class="form-status" id="bookingStatus" role="status" aria-live="polite"></div>
+                <div class="form-field full">
+                  <label class="consent-row">
+                    <input id="bkConsent" name="consent" type="checkbox" required />
+                    <span>I understand this inquiry is logged securely for scheduling follow-up with Dr. Karine Megerdoomian.</span>
+                  </label>
+                </div>
+                <div class="form-field full">
+                  <button class="btn btn-primary" id="bkSubmitBtn" type="submit">Submit Booking Request &rarr;</button>
+                  <div class="form-status" id="bkStatus" role="status" aria-live="polite"></div>
+                </div>
               </div>
             </form>
           </div>
@@ -955,37 +661,19 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <a class="brand" href="#top">
-          <span class="brand-mark">
-            <img src="assets/images/site-emblem.png" alt="KM Monogram" width="24" height="24" />
-          </span>
-          <span class="brand-text">
-            <span class="brand-name">Dr. Karine Megerdoomian</span>
-            <span class="brand-sub">Archer, Florida, USA · Linguist &amp; AI Scientist</span>
-          </span>
-        </a>
-
-        <div class="footer-links">
-          <a href="https://www.karinemegerdoomian.org/" target="_blank" rel="noopener noreferrer">karinemegerdoomian.org</a>
-          <a href="https://www.zoorna.ai/" target="_blank" rel="noopener noreferrer">Zoorna AI</a>
-          <a href="https://www.zoornainstitute.org/" target="_blank" rel="noopener noreferrer">Zoorna Institute</a>
-          <a href="https://www.silkroadnlp.org/" target="_blank" rel="noopener noreferrer">SilkRoadNLP</a>
-          <a href="https://scholar.google.com/citations?user=GqR4T1oAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-          <a href="https://substack.com/@karinemegerdoomian" target="_blank" rel="noopener noreferrer">Substack</a>
-          <a href="https://www.linkedin.com/in/karine-megerdoomian-5801267/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-      </div>
-
-      <div class="footer-note">
-        <span>Modern Redesign Showcase · All credentials, publications, books, links, and images sourced from verified public records.</span>
-        <span class="mono">karinemegerdoomiantest.doomshq.com</span>
+    <div class="container footer-inner">
+      <div>&copy; <span id="footerYear">2026</span> Dr. Karine Megerdoomian · Preview Showcase</div>
+      <div class="footer-links">
+        <a href="https://www.karinemegerdoomian.org/" target="_blank" rel="noopener">Original Site</a>
+        <a href="https://www.zoorna.ai/" target="_blank" rel="noopener">Zoorna AI</a>
+        <a href="https://www.zoornainstitute.org/" target="_blank" rel="noopener">Zoorna Institute</a>
+        <a href="https://www.karinemegerdoomian.org/contact" target="_blank" rel="noopener">Original Contact</a>
+        <a href="#top">Back to Top &uarr;</a>
       </div>
     </div>
   </footer>
 
-  <script src="data.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
