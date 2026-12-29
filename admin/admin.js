@@ -33,7 +33,8 @@
   const clone = (obj) => JSON.parse(JSON.stringify(obj));
 
   function todayIso() {
-    return new Date().toISOString().slice(0, 10);
+    const now = new Date();
+    return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
   }
 
   function fmtDateTime(iso) {
@@ -74,8 +75,48 @@
     return out;
   }
 
+function parseEventDisplayDate(value) {
+    const text = String(value || "").trim().toLowerCase()
+      .replace(/^(sunday|monday|tuesday|wednesday|thursday|friday|saturday|sun|mon|tue|wed|thu|fri|sat),?\s+/, "");
+    let year, month, day;
+    let m = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+    const monthRe = "(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)";
+    if (m) {
+      year = Number(m[1]); month = Number(m[2]); day = Number(m[3]);
+    } else {
+      m = text.match(new RegExp("^(\\d{1,2})(?:st|nd|rd|th)?\\s+" + monthRe + "\\.?,?\\s+(\\d{4})$"));
+      if (m) {
+        day = Number(m[1]); month = months.indexOf(m[2].slice(0, 3)) + 1; year = Number(m[3]);
+      } else {
+        m = text.match(new RegExp("^" + monthRe + "\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+)(\\d{4})$"));
+        if (m) {
+          month = months.indexOf(m[1].slice(0, 3)) + 1; day = Number(m[2]); year = Number(m[3]);
+        }
+      }
+    }
+    if (!year || !month || !day) return "";
+    const d = new Date(Date.UTC(year, month - 1, day));
+    if (d.getUTCFullYear() !== year || d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day) return "";
+    return String(year).padStart(4, "0") + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+  }
+
+  function reconcileLegacyEvent(ev) {
+    if (!ev || typeof ev !== "object" || ev.dateVersion >= 2) return ev;
+    const m = /^ev-(\d{13})$/.exec(String(ev.id || ""));
+    if (!m) return ev;
+    const displayed = parseEventDisplayDate(ev.dateDisplay);
+    const defaultDate = new Date(Number(m[1])).toISOString().slice(0, 10);
+    // Older forms prefilled today's date, while allowing a different date to be typed as the display date.
+    if (displayed && displayed !== ev.date && ev.date === defaultDate) {
+      return Object.assign({}, ev, { date: displayed, status: displayed >= new Date().toISOString().slice(0, 10) ? "upcoming" : "past" });
+    }
+    return ev;
+  }
+
   function rebuildMerged() {
     MERGED = deepMerge(BASELINE || {}, OVERRIDES || {});
+    if (Array.isArray(MERGED.events)) MERGED.events = MERGED.events.map(reconcileLegacyEvent);
     updateNavBadges();
   }
 
@@ -151,6 +192,16 @@
     });
     let data = {};
     try { data = await res.json(); } catch (_) {}
+    if (res.ok && /^\/api\/admin\/(content|restore|reset|media\/)/.test(path) && options.method && options.method !== "GET") {
+      try {
+        if (typeof BroadcastChannel !== "undefined") {
+          const channel = new BroadcastChannel("km-site-content");
+          channel.postMessage({ type: "changed" });
+          channel.close();
+        }
+        localStorage.setItem("km_site_content_changed", String(Date.now()) + ":" + Math.random());
+      } catch (_) {}
+    }
     if (res.status === 401 && !path.endsWith("/login") && !path.endsWith("/auth-status")) {
       USER = null;
       showView("login");
@@ -564,6 +615,211 @@
     return html;
   }
 
+
+  function imageEditorHtml(prefix, item, label) {
+    const current = item.imageUrl !== undefined ? item.imageUrl : (item.image || "");
+    const inlineLabel = label || "Image";
+    return (
+      '<div class="field full image-editor" id="' + prefix + 'ImageEditor">' +
+        '<span class="image-editor-label" id="' + prefix + 'ImageLabel">' + esc(inlineLabel) + ' <span class="hint">(optional)</span></span>' +
+        '<label class="image-dropzone" id="' + prefix + 'Dropzone" for="' + prefix + 'Upload" tabindex="0" role="button" aria-label="' + esc(inlineLabel) + ': upload or drop an image">' +
+          '<input id="' + prefix + 'Upload" class="image-upload-input" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" tabindex="-1" />' +
+          '<img class="image-editor-preview" id="' + prefix + 'Preview" alt="Selected image preview" hidden />' +
+          '<span class="image-dropzone-copy">' +
+            '<strong id="' + prefix + 'DropTitle">Drop an image here or tap to upload</strong>' +
+            '<span class="image-dropzone-sub">Choose from Photos or Files. Images are resized automatically.</span>' +
+          '</span>' +
+        '</label>' +
+        '<div class="image-editor-actions">' +
+          '<span id="' + prefix + 'UploadStatus" role="status" aria-live="polite"></span>' +
+          '<button class="btn btn-danger btn-sm" type="button" id="' + prefix + 'RemoveImage" hidden>Remove Image</button>' +
+        '</div>' +
+        '<details class="image-editor-more">' +
+          '<summary>Use an existing image or URL</summary>' +
+          '<div class="form-grid-2" style="margin-top:10px;">' +
+            '<div class="field"><label for="' + prefix + 'ImgPick">Media Library</label><select id="' + prefix + 'ImgPick">' + mediaOptionsHtml(current) + '</select></div>' +
+            '<div class="field"><label for="' + prefix + 'Img">Image URL</label><input id="' + prefix + 'Img" type="text" value="' + esc(current) + '" placeholder="/api/media/… or https://…" /></div>' +
+          '</div>' +
+        '</details>' +
+      '</div>'
+    );
+  }
+
+  // Prevent the browser from navigating away when a file is dropped just outside a dropzone.
+  window.addEventListener("dragover", (e) => {
+    if (document.getElementById("dashboardView").hidden) return;
+    if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) e.preventDefault();
+  });
+  window.addEventListener("drop", (e) => {
+    if (document.getElementById("dashboardView").hidden) return;
+    if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes("Files")) e.preventDefault();
+  });
+
+  function mountImageEditor(body, prefix, alt, usage) {
+    const get = (suffix) => body.querySelector("#" + prefix + suffix);
+    const zone = get("Dropzone");
+    const fileInput = get("Upload");
+    const preview = get("Preview");
+    const remove = get("RemoveImage");
+    const status = get("UploadStatus");
+    const input = get("Img");
+    const pick = get("ImgPick");
+    const form = zone.closest("form");
+    const saveButton = form.querySelector('button[type="submit"]');
+    let busy = false;
+    let localUrl = null;
+    let sequence = 0;
+
+    function releaseLocal() {
+      if (localUrl) { URL.revokeObjectURL(localUrl); localUrl = null; }
+    }
+    function previewSource(value) {
+      if (/^(assets\/)/.test(value)) return "/" + value;
+      return value;
+    }
+    function refresh() {
+      const value = localUrl || input.value.trim();
+      const safe = localUrl || /^(https?:\/\/|\/(?!\/)|assets\/)/i.test(value);
+      if (value && safe) {
+        preview.src = previewSource(value);
+        preview.hidden = false;
+      } else {
+        preview.removeAttribute("src");
+        preview.hidden = true;
+      }
+      remove.hidden = !input.value.trim() && !busy;
+      get("DropTitle").textContent = value ? "Drop or tap to replace image" : "Drop an image here or tap to upload";
+      input.maxLength = 2048;
+    }
+    function setBusy(value) {
+      busy = value;
+      if (saveButton) saveButton.disabled = value;
+      zone.setAttribute("aria-busy", value ? "true" : "false");
+      refresh();
+    }
+    function syncPicker() {
+      pick.value = Array.from(pick.options).some((o) => o.value === input.value) ? input.value : "";
+    }
+
+    async function uploadFile(file) {
+      if (!file) return;
+      if (busy) {
+        status.textContent = "An image is already uploading. Please wait.";
+        return;
+      }
+      const allowed = ["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"];
+      if (!allowed.includes(file.type) && !( !file.type && /\.(jpe?g|png|webp|heic|heif)$/i.test(file.name || ""))) {
+        status.className = "image-upload-error";
+        status.textContent = "Please choose a JPEG, PNG, WebP, or HEIC image.";
+        return;
+      }
+      const token = ++sequence;
+      status.className = "";
+      status.textContent = "Optimizing and uploading image…";
+      releaseLocal();
+      localUrl = URL.createObjectURL(file);
+      setBusy(true);
+      try {
+        const compressed = await compressImageFile(file);
+        const titleInput = form.querySelector("#" + prefix + "Title");
+        const res = await api("/api/admin/media", {
+          method: "POST",
+          body: JSON.stringify({ ...compressed, usage, alt: (titleInput && titleInput.value.trim()) || alt || file.name || "" }),
+        });
+        MEDIA_ITEMS.unshift(res.media);
+        updateNavBadges();
+        if (token !== sequence || !zone.isConnected) return;
+        const option = document.createElement("option");
+        option.value = res.media.url;
+        option.textContent = res.media.filename;
+        pick.appendChild(option);
+        input.value = res.media.url;
+        syncPicker();
+        status.textContent = "Image uploaded. Save this item to publish it.";
+      } catch (err) {
+        if (token === sequence && zone.isConnected) {
+          status.className = "image-upload-error";
+          status.textContent = "Image upload failed. " + (err.message || "Please try another image.");
+        }
+      } finally {
+        if (token === sequence) {
+          releaseLocal();
+          setBusy(false);
+        }
+      }
+    }
+
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files && fileInput.files[0];
+      fileInput.value = "";
+      if (file) uploadFile(file);
+    });
+    zone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        if (!busy) fileInput.click();
+      }
+    });
+    zone.addEventListener("click", (e) => {
+      if (busy && e.target !== fileInput) e.preventDefault();
+    });
+    let depth = 0;
+    zone.addEventListener("dragenter", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      depth++; zone.classList.add("is-dragging");
+    });
+    zone.addEventListener("dragover", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
+      zone.classList.add("is-dragging");
+    });
+    zone.addEventListener("dragleave", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      depth = Math.max(0, depth - 1);
+      if (!depth) zone.classList.remove("is-dragging");
+    });
+    zone.addEventListener("drop", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      depth = 0; zone.classList.remove("is-dragging");
+      const files = e.dataTransfer && e.dataTransfer.files;
+      if (files && files.length) {
+        if (files.length > 1) {
+          status.className = "image-upload-error";
+          status.textContent = "Please drop one image at a time.";
+          return;
+        }
+        uploadFile(files[0]);
+      } else {
+        status.className = "image-upload-error";
+        status.textContent = "Drop an image file, or tap to choose one.";
+      }
+    });
+    remove.addEventListener("click", () => {
+      sequence++;
+      releaseLocal();
+      input.value = "";
+      fileInput.value = "";
+      syncPicker();
+      status.className = "";
+      status.textContent = "Image removed. Save this item to publish the change.";
+      setBusy(false);
+    });
+    pick.addEventListener("change", () => {
+      if (busy) { syncPicker(); return; }
+      if (pick.value) {
+        input.value = pick.value;
+        status.className = "";
+        status.textContent = "";
+        refresh();
+      }
+    });
+    input.addEventListener("input", () => {
+      if (!busy) { syncPicker(); refresh(); }
+    });
+    refresh();
+    return { isBusy: () => busy, getValue: () => input.value.trim() };
+  }
+
   function openEventEditor(existing) {
     const ev = existing ? clone(existing) : {
       id: "ev-" + Date.now(),
@@ -586,7 +842,7 @@
       '<form id="eventForm" class="stack-md">' +
         '<div class="form-grid-2">' +
           '<div class="field full"><label for="efTitle">Event Title *</label><input id="efTitle" type="text" required value="' + esc(ev.title) + '" placeholder="e.g. Keynote at Global AI &amp; Language Summit" /></div>' +
-          '<div class="field"><label for="efDate">Date (YYYY-MM-DD) *</label><input id="efDate" type="date" required value="' + esc(ev.date) + '" /></div>' +
+          '<div class="field"><label for="efDate">Calendar Date *</label><input id="efDate" type="date" required value="' + esc(ev.date) + '" /><span class="hint">Day shown on the website calendar.</span></div>' +
           '<div class="field"><label for="efDateDisplay">Display Date <span class="hint">(optional)</span></label><input id="efDateDisplay" type="text" value="' + esc(ev.dateDisplay || "") + '" placeholder="e.g. March 28, 2027" /></div>' +
           '<div class="field"><label for="efCat">Category / Badge</label><input id="efCat" list="evCatList" type="text" value="' + esc(ev.category || "") + '" /><datalist id="evCatList">' + categories.map((c) => '<option value="' + esc(c) + '"></option>').join("") + '</datalist></div>' +
           '<div class="field"><label for="efRole">Your Role</label><input id="efRole" type="text" value="' + esc(ev.role || "") + '" placeholder="Keynote Speaker, Panelist, Co-Chair" /></div>' +
@@ -594,8 +850,7 @@
           '<div class="field"><label for="efLink">Link URL</label><input id="efLink" type="url" value="' + esc(ev.link || "") + '" placeholder="https://…" /></div>' +
           '<div class="field"><label for="efLinkLabel">Link Button Label</label><input id="efLinkLabel" type="text" value="' + esc(ev.linkLabel || "") + '" placeholder="Event Details" /></div>' +
           '<div class="field full"><label for="efDesc">Summary</label><textarea id="efDesc" placeholder="Brief description of the talk, panel, or appearance…">' + esc(ev.description || "") + '</textarea></div>' +
-          '<div class="field"><label for="efImgPick">Pick Uploaded Image</label><select id="efImgPick">' + mediaOptionsHtml(ev.image) + '</select></div>' +
-          '<div class="field"><label for="efImg">Image URL <span class="hint">(optional)</span></label><input id="efImg" type="text" value="' + esc(ev.image || "") + '" placeholder="/api/media/… or assets/images/…" /></div>' +
+          imageEditorHtml("ef", ev, "Event Photo or Flyer") +
           '<div class="field full"><label class="checkbox-row"><input id="efFeatured" type="checkbox"' + (ev.featured ? " checked" : "") + ' /><span>Mark as Featured Event</span></label></div>' +
         "</div>" +
         '<div style="display:flex;justify-content:flex-end;gap:8px;">' +
@@ -605,14 +860,49 @@
       "</form>",
       (body) => {
         body.querySelector("#efCancel").addEventListener("click", closeModal);
-        const pick = body.querySelector("#efImgPick");
-        const imgIn = body.querySelector("#efImg");
-        pick.addEventListener("change", () => { if (pick.value) imgIn.value = pick.value; });
+        const upload = mountImageEditor(body, "ef", ev.title || "", "event");
+        const dateInput = body.querySelector("#efDate");
+        const displayInput = body.querySelector("#efDateDisplay");
+        let lastDate = dateInput.value;
+        let dateChoicesChanged = false;
+        function readableEventDate(iso) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+          const parts = iso.split("-").map(Number);
+          return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])).toLocaleDateString("en-US", { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" });
+        }
+        function syncCalendarDate() {
+          const value = dateInput.value;
+          if (!value || value === lastDate) return;
+          lastDate = value;
+          dateChoicesChanged = true;
+          displayInput.value = readableEventDate(value);
+        }
+        function syncDisplayDate() {
+          const parsed = parseEventDisplayDate(displayInput.value);
+          if (parsed) {
+            dateInput.value = parsed;
+            lastDate = parsed;
+            dateChoicesChanged = true;
+          }
+        }
+        dateInput.addEventListener("change", syncCalendarDate);
+        dateInput.addEventListener("input", syncCalendarDate);
+        displayInput.addEventListener("input", syncDisplayDate);
+        displayInput.addEventListener("change", syncDisplayDate);
+
         body.querySelector("#eventForm").addEventListener("submit", async (e) => {
           e.preventDefault();
-          const dateVal = body.querySelector("#efDate").value.trim();
-          const dispVal = body.querySelector("#efDateDisplay").value.trim() || dateVal;
+          if (upload.isBusy()) return toast("Please wait for the image upload to finish.", "error");
+          const displayedDate = parseEventDisplayDate(displayInput.value);
+          const typedDisplayChanged = dateChoicesChanged && displayInput.value.trim() !== String(ev.dateDisplay || "") && displayedDate;
+          if (typedDisplayChanged) dateInput.value = displayedDate;
+          const dateVal = dateInput.value.trim() || displayedDate;
+          if (!dateVal) return toast("Please choose the event's calendar date.", "error");
+          const dispVal = displayInput.value.trim() || readableEventDate(dateVal);
           const updated = {
+            ...clone(ev),
+            dateVersion: 2,
+            calendarUpdatedAt: new Date().toISOString(),
             id: ev.id,
             date: dateVal,
             dateDisplay: dispVal,
@@ -624,7 +914,8 @@
             description: body.querySelector("#efDesc").value.trim(),
             link: body.querySelector("#efLink").value.trim(),
             linkLabel: body.querySelector("#efLinkLabel").value.trim() || "Event Details",
-            image: imgIn.value.trim(),
+            image: upload.getValue(),
+            imageUrl: upload.getValue(),
             featured: body.querySelector("#efFeatured").checked,
           };
           if (!updated.title) return toast("Event title is required.", "error");
@@ -823,8 +1114,7 @@
           '<div class="field"><label for="wfLinkLabel">Link Button Label</label><input id="wfLinkLabel" type="text" value="' + esc(w.weblinkLabel || "") + '" /></div>' +
           '<div class="field"><label for="wfSecLink">Secondary Link <span class="hint">(optional)</span></label><input id="wfSecLink" type="url" value="' + esc(w.secondaryLink || "") + '" /></div>' +
           '<div class="field"><label for="wfSecLabel">Secondary Label</label><input id="wfSecLabel" type="text" value="' + esc(w.secondaryLabel || "") + '" /></div>' +
-          '<div class="field"><label for="wfImgPick">Pick Uploaded Image</label><select id="wfImgPick">' + mediaOptionsHtml(w.image) + '</select></div>' +
-          '<div class="field"><label for="wfImg">Image URL <span class="hint">(optional)</span></label><input id="wfImg" type="text" value="' + esc(w.image || "") + '" /></div>' +
+          imageEditorHtml("wf", w, "Book Cover or Artwork") +
           '<div class="field full"><label class="checkbox-row"><input id="wfFeatured" type="checkbox"' + (w.featured ? " checked" : "") + ' /><span>Mark as Featured Work</span></label></div>' +
         "</div>" +
         '<div style="display:flex;justify-content:flex-end;gap:8px;">' +
@@ -834,11 +1124,11 @@
       "</form>",
       (body) => {
         body.querySelector("#wfCancel").addEventListener("click", closeModal);
-        const pick = body.querySelector("#wfImgPick");
+        const upload = mountImageEditor(body, "wf", w.title || "", "work");
         const imgIn = body.querySelector("#wfImg");
-        pick.addEventListener("change", () => { if (pick.value) imgIn.value = pick.value; });
         body.querySelector("#workForm").addEventListener("submit", async (e) => {
           e.preventDefault();
+          if (upload.isBusy()) return toast("Please wait for the image upload to finish.", "error");
           const updated = {
             id: w.id,
             year: Number(body.querySelector("#wfYear").value) || new Date().getFullYear(),
@@ -854,7 +1144,8 @@
             secondaryLink: body.querySelector("#wfSecLink").value.trim(),
             secondaryLabel: body.querySelector("#wfSecLabel").value.trim(),
             featured: body.querySelector("#wfFeatured").checked,
-            image: imgIn.value.trim(),
+            image: upload.getValue(),
+            imageUrl: upload.getValue(),
           };
           if (!updated.title) return toast("Title is required.", "error");
           const list = (MERGED.works || []).slice();
@@ -890,8 +1181,7 @@
           '<div class="field"><label for="esRead">Read Time</label><input id="esRead" type="text" value="' + esc(es.readTime || "") + '" placeholder="4 min read" /></div>' +
           '<div class="field"><label for="esUrl">Essay URL</label><input id="esUrl" type="url" value="' + esc(es.url || "") + '" placeholder="https://…" /></div>' +
           '<div class="field full"><label for="esExcerpt">Summary / Excerpt</label><textarea id="esExcerpt">' + esc(es.excerpt || "") + '</textarea></div>' +
-          '<div class="field"><label for="esImgPick">Pick Uploaded Image</label><select id="esImgPick">' + mediaOptionsHtml(es.image) + '</select></div>' +
-          '<div class="field"><label for="esImg">Image URL</label><input id="esImg" type="text" value="' + esc(es.image || "") + '" /></div>' +
+          imageEditorHtml("es", es, "Essay Image") +
         "</div>" +
         '<div style="display:flex;justify-content:flex-end;gap:8px;">' +
           '<button class="btn btn-ghost" type="button" id="esCancel">Cancel</button>' +
@@ -900,11 +1190,11 @@
       "</form>",
       (body) => {
         body.querySelector("#esCancel").addEventListener("click", closeModal);
-        const pick = body.querySelector("#esImgPick");
+        const upload = mountImageEditor(body, "es", es.title || "", "essay");
         const imgIn = body.querySelector("#esImg");
-        pick.addEventListener("change", () => { if (pick.value) imgIn.value = pick.value; });
         body.querySelector("#essayForm").addEventListener("submit", async (e) => {
           e.preventDefault();
+          if (upload.isBusy()) return toast("Please wait for the image upload to finish.", "error");
           const updated = {
             id: es.id,
             date: body.querySelector("#esDate").value.trim(),
@@ -913,7 +1203,8 @@
             title: body.querySelector("#esTitle").value.trim(),
             excerpt: body.querySelector("#esExcerpt").value.trim(),
             url: body.querySelector("#esUrl").value.trim(),
-            image: imgIn.value.trim(),
+            image: upload.getValue(),
+            imageUrl: upload.getValue(),
           };
           if (!updated.title) return toast("Title is required.", "error");
           const list = (MERGED.essays || []).slice();

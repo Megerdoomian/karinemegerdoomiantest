@@ -1906,3 +1906,41 @@ html body footer.km-footer .km-footer__meta p {
 
 /* Ensure hidden public-site elements set by admin feature flags stay hidden. */
 [hidden] { display: none !important; }
+
+/* Admin-managed images and calendar details */
+.work-cover {
+  width: 84px;
+  height: 116px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-tint);
+}
+.work-card-content, #eventsList .expand-card-row > div, #essaysList .expand-card-row > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#eventsList .card-thumb-wide, #essaysList .card-thumb-wide { object-fit: contain; object-position: center; }
+.cal-month-agenda { margin-top: 12px; }
+.cal-month-events { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.cal-month-events li { display: flex; align-items: baseline; gap: 10px; font-size: 0.84rem; color: var(--ink); overflow-wrap: anywhere; }
+.cal-month-events .mono { color: var(--accent); white-space: nowrap; flex-shrink: 0; }
+.cal-jump { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 0.8rem; color: var(--ink-body); }
+.cal-jump select, .pub-topic-filter {
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+}
+.pub-topic-filter { display: block; margin: 12px 0; }
+.video-custom-caption { margin: 0; padding: 10px 14px; color: var(--ink-body); font-size: 0.86rem; }
+.more-upcoming-events { width: 100%; }
+@media (max-width: 640px) {
+  .work-cover { width: 66px; height: 92px; }
+  #eventsList .card-thumb-wide { width: 78px; height: 90px; }
+}

@@ -2,6 +2,7 @@
 (function () {
   "use strict";
 
+  let customEventsActive = false;
   const DATA = window.KM_DATA || { publications: [], events: [], essays: [] };
 
   const escapeHtml = (s) =>
@@ -234,7 +235,7 @@
       else if (/book/i.test(catRaw)) format = "Books";
 
       const iso = parseApproxDate(ev.date);
-      const isUpcoming = iso >= todayIso || ev.status === "upcoming";
+      const isUpcoming = customEventsActive ? eventIsUpcoming(ev) : (iso >= todayIso || ev.status === "upcoming");
       const hay = [ev.title, ev.venue, ev.role, ev.description, ev.category].join(" ");
       items.push({
         id: ev.id,
@@ -447,13 +448,15 @@
   const pubCountPill = document.getElementById("pubCountPill");
   const pubToggleAllBtn = document.getElementById("pubToggleAllBtn");
   let activePubType = "ALL";
+  let activePubTopic = "ALL";
+  let customWorksActive = false;
   let pubShowAll = false; // Default to hidden per user request
 
   function renderPublications() {
     if (!pubListEl) return;
     const totalPubs = (DATA.publications || []).length;
     const q = (pubSearchInput ? pubSearchInput.value : "").trim().toLowerCase();
-    const isFiltering = q !== "" || activePubType !== "ALL";
+    const isFiltering = q !== "" || activePubType !== "ALL" || activePubTopic !== "ALL";
     const shouldDisplay = pubShowAll || isFiltering;
 
     if (pubToggleAllBtn) {
@@ -482,6 +485,7 @@
         if (activePubType === "Book" && !/book/i.test(p.type)) return false;
         if (activePubType !== "Book" && p.type !== activePubType) return false;
       }
+      if (activePubTopic !== "ALL" && !(p.topics || []).includes(activePubTopic)) return false;
       if (!q) return true;
       const hay = [p.title, p.authors, p.venue, p.abstract, p.type, p.year, ...(p.topics || [])]
         .join(" ")
@@ -524,19 +528,25 @@
               "</a>"
           );
         }
+        const workImage = customWorksActive ? itemImage(p) : "";
+        const workImageHtml = workImage
+          ? '<img class="work-cover" src="' + escapeHtml(workImage) + '" alt="' + escapeHtml(p.title) + '" loading="lazy" />'
+          : "";
         return (
           '<article class="expand-card">' +
+          (workImage ? '<div class="expand-card-row">' + workImageHtml + "<div class=\"work-card-content\">" : "") +
           '<div class="card-kicker"><span class="mono">' +
           escapeHtml(p.dateLabel || p.year) +
           "</span><span>" +
           escapeHtml(p.type) +
-          "</span></div>" +
+          "</span>" + (customWorksActive && p.featured ? '<span class="badge-sage">Featured</span>' : "") + "</div>" +
           '<h3 class="card-title">' +
           escapeHtml(p.title) +
           "</h3>" +
           '<p class="card-intro">' +
           escapeHtml(intro) +
           "</p>" +
+          (workImage ? "</div></div>" : "") +
           '<details class="item-details">' +
           "<summary>Expand full abstract, authors &amp; links</summary>" +
           '<div class="item-details-body">' +
@@ -560,10 +570,13 @@
   if (pubToggleAllBtn) {
     pubToggleAllBtn.addEventListener("click", () => {
       const q = (pubSearchInput ? pubSearchInput.value : "").trim();
-      const currentlyShowing = pubShowAll || q !== "" || activePubType !== "ALL";
+      const currentlyShowing = pubShowAll || q !== "" || activePubType !== "ALL" || activePubTopic !== "ALL";
       if (currentlyShowing) {
         pubShowAll = false;
         activePubType = "ALL";
+        activePubTopic = "ALL";
+        const topicFilter = document.getElementById("pubTopicFilter");
+        if (topicFilter) topicFilter.value = "ALL";
         if (pubSearchInput) pubSearchInput.value = "";
         pubFilterPills.forEach((b) => b.classList.toggle("is-active", b.getAttribute("data-pub-type") === "ALL"));
       } else {
@@ -597,6 +610,8 @@
   const paneBooking = document.getElementById("paneBooking");
 
   function switchInquiryTab(tabName) {
+    if (tabName === "booking" && tabBooking && tabBooking.hidden && tabContact && !tabContact.hidden) tabName = "contact";
+    if (tabName !== "booking" && tabContact && tabContact.hidden && tabBooking && !tabBooking.hidden) tabName = "booking";
     const isBooking = tabName === "booking";
     if (tabContact) {
       tabContact.classList.toggle("is-active", !isBooking);
@@ -703,8 +718,83 @@
   const eventsListEl = document.getElementById("eventsList");
   const bkDateInput = document.getElementById("bkDate");
 
+function parseEventDisplayDate(value) {
+    const text = String(value || "").trim().toLowerCase()
+      .replace(/^(sunday|monday|tuesday|wednesday|thursday|friday|saturday|sun|mon|tue|wed|thu|fri|sat),?\s+/, "");
+    let year, month, day;
+    let m = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+    const monthRe = "(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)";
+    if (m) {
+      year = Number(m[1]); month = Number(m[2]); day = Number(m[3]);
+    } else {
+      m = text.match(new RegExp("^(\\d{1,2})(?:st|nd|rd|th)?\\s+" + monthRe + "\\.?,?\\s+(\\d{4})$"));
+      if (m) {
+        day = Number(m[1]); month = months.indexOf(m[2].slice(0, 3)) + 1; year = Number(m[3]);
+      } else {
+        m = text.match(new RegExp("^" + monthRe + "\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+)(\\d{4})$"));
+        if (m) {
+          month = months.indexOf(m[1].slice(0, 3)) + 1; day = Number(m[2]); year = Number(m[3]);
+        }
+      }
+    }
+    if (!year || !month || !day) return "";
+    const d = new Date(Date.UTC(year, month - 1, day));
+    if (d.getUTCFullYear() !== year || d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day) return "";
+    return String(year).padStart(4, "0") + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+  }
+
+  function reconcileLegacyEvent(ev) {
+    if (!ev || typeof ev !== "object" || ev.dateVersion >= 2) return ev;
+    const m = /^ev-(\d{13})$/.exec(String(ev.id || ""));
+    if (!m) return ev;
+    const displayed = parseEventDisplayDate(ev.dateDisplay);
+    const defaultDate = new Date(Number(m[1])).toISOString().slice(0, 10);
+    // Older forms prefilled today's date, while allowing a different date to be typed as the display date.
+    if (displayed && displayed !== ev.date && ev.date === defaultDate) {
+      return Object.assign({}, ev, { date: displayed, status: displayed >= new Date().toISOString().slice(0, 10) ? "upcoming" : "past" });
+    }
+    return ev;
+  }
+
   let calYear = 2027;
   let calMonth = 2; // March 2027 (SilkRoadNLP 2027 · Athens)
+  let calendarNavigated = false;
+
+  function localTodayIso() {
+    const n = new Date();
+    return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+  }
+  function itemImage(item) {
+    if (!item) return "";
+    if (item.imageUrl !== undefined) return item.imageUrl || "";
+    return item.image || "";
+  }
+  function eventIsUpcoming(ev) {
+    if (customEventsActive && /^\d{4}-\d{2}-\d{2}$/.test(String(ev.date || ""))) {
+      return ev.date >= localTodayIso();
+    }
+    return Boolean((ev.date && ev.date >= todayIso) || ev.status === "upcoming");
+  }
+  function setCalendarDate(iso) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso || ""))) return false;
+    calYear = Number(iso.slice(0, 4));
+    calMonth = Number(iso.slice(5, 7)) - 1;
+    return true;
+  }
+  function focusCalendarOnEvents() {
+    if (calendarNavigated) return;
+    const events = (DATA.events || []).filter((e) => e && /^\d{4}-\d{2}-\d{2}$/.test(String(e.date || "")));
+    const upcoming = events.filter(eventIsUpcoming).sort((x, y) => x.date.localeCompare(y.date));
+    function recency(e) {
+      if (e.calendarUpdatedAt) return Date.parse(e.calendarUpdatedAt) || 0;
+      const m = /^ev-(\d{13})$/.exec(String(e.id || ""));
+      return m ? Number(m[1]) : 0;
+    }
+    const recent = events.filter((e) => recency(e) > 0).sort((x, y) => recency(y) - recency(x))[0];
+    const chosen = recent || upcoming[0];
+    if (chosen) setCalendarDate(chosen.date);
+  }
 
   const monthNames = [
     "January", "February", "March", "April", "May", "June",
@@ -742,18 +832,54 @@
         "-" +
         String(day).padStart(2, "0");
       const hasEv = eventDatesSet.has(iso);
+      const dayEvents = customEventsActive ? (DATA.events || []).filter((e) => e.date === iso) : [];
+      const dayTitle = dayEvents.length ? dayEvents.map((e) => e.title).join("; ") + " — " + iso : "Verified event on " + iso + " — click to inquire";
       html +=
         '<button type="button" class="cal-day' +
         (hasEv ? " has-event" : "") +
         '" data-cal-date="' +
         iso +
         '" title="' +
-        (hasEv ? "Verified event on " + iso + " — click to inquire" : "Request " + iso) +
+        (hasEv ? escapeHtml(dayTitle) : "Request " + iso) +
         '">' +
         day +
         "</button>";
     }
     calGrid.innerHTML = html;
+
+    if (customEventsActive) {
+      let agenda = document.getElementById("calMonthAgenda");
+      if (!agenda) {
+        agenda = document.createElement("div");
+        agenda.id = "calMonthAgenda";
+        agenda.className = "cal-month-agenda";
+        calGrid.insertAdjacentElement("afterend", agenda);
+      }
+      const prefix = calYear + "-" + String(calMonth + 1).padStart(2, "0");
+      const monthEvents = (DATA.events || []).filter((e) => String(e.date || "").slice(0, 7) === prefix)
+        .sort((x, y) => String(x.date).localeCompare(String(y.date)));
+      const months = Array.from(new Set((DATA.events || []).map((e) => String(e.date || "").slice(0, 7))
+        .filter((m) => /^\d{4}-\d{2}$/.test(m)))).sort((x, y) => y.localeCompare(x));
+      agenda.innerHTML =
+        (monthEvents.length
+          ? '<ul class="cal-month-events">' + monthEvents.map((e) =>
+              "<li><span class=\"mono\">" + Number(e.date.slice(8, 10)) + " " + escapeHtml(monthNames[calMonth].slice(0, 3)) + "</span><strong>" + escapeHtml(e.title) + "</strong></li>"
+            ).join("") + "</ul>"
+          : '<p class="cal-note">No events listed for this month.</p>') +
+        (months.length
+          ? '<label class="cal-jump"><span>Jump to an event month</span><select id="calJumpSelect"><option value="">Choose a month…</option>' +
+            months.map((m) => '<option value="' + escapeHtml(m) + '"' + (m === prefix ? " selected" : "") + ">" +
+              escapeHtml(monthNames[Number(m.slice(5, 7)) - 1]) + " " + escapeHtml(m.slice(0, 4)) + "</option>").join("") +
+            "</select></label>"
+          : "");
+      const jump = document.getElementById("calJumpSelect");
+      if (jump) jump.addEventListener("change", () => {
+        if (setCalendarDate(jump.value + "-01")) {
+          calendarNavigated = true;
+          renderCalendar();
+        }
+      });
+    }
 
     calGrid.querySelectorAll("[data-cal-date]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -764,6 +890,7 @@
 
   if (calPrevBtn) {
     calPrevBtn.addEventListener("click", () => {
+      calendarNavigated = true;
       calMonth--;
       if (calMonth < 0) { calMonth = 11; calYear--; }
       renderCalendar();
@@ -771,6 +898,7 @@
   }
   if (calNextBtn) {
     calNextBtn.addEventListener("click", () => {
+      calendarNavigated = true;
       calMonth++;
       if (calMonth > 11) { calMonth = 0; calYear++; }
       renderCalendar();
@@ -779,8 +907,9 @@
   renderCalendar();
 
   function renderEventCard(ev, isUpcoming) {
-    const imgHtml = ev.image
-      ? '<img class="card-thumb-wide" src="' + escapeHtml(ev.image) + '" alt="' + escapeHtml(ev.title) + '" loading="lazy" />'
+    const image = itemImage(ev);
+    const imgHtml = image
+      ? '<img class="card-thumb-wide" src="' + escapeHtml(image) + '" alt="' + escapeHtml(ev.title) + '" loading="lazy" />'
       : "";
     const dateText = ev.dateDisplay || ev.dateLabel || ev.date;
     const venueText = ev.venue || ev.location || "";
@@ -798,6 +927,7 @@
       escapeHtml(ev.category || "") +
       "</span>" +
       (isUpcoming ? '<span class="badge-sage">Upcoming</span>' : "") +
+      (customEventsActive && ev.featured ? '<span class="badge-sage">Featured</span>' : "") +
       "</div>" +
       '<h3 class="card-title">' +
       escapeHtml(ev.title) +
@@ -826,11 +956,12 @@
   function renderEventsList() {
     if (!eventsListEl) return;
     const allEvents = (DATA.events || []).slice();
-    const upcomingEvents = allEvents
-      .filter((ev) => (ev.date && ev.date >= todayIso) || ev.status === "upcoming")
-      .sort((a, b) => String(a.date).localeCompare(String(b.date)))
-      .slice(0, 3);
-    const upcomingIds = new Set(upcomingEvents.map((e) => e.id));
+    const allUpcoming = allEvents
+      .filter(eventIsUpcoming)
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const upcomingEvents = allUpcoming.slice(0, 3);
+    const moreUpcoming = customEventsActive ? allUpcoming.slice(3) : [];
+    const upcomingIds = new Set(upcomingEvents.concat(moreUpcoming).map((e) => e.id));
     const pastEvents = allEvents
       .filter((ev) => !upcomingIds.has(ev.id))
       .sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -847,6 +978,11 @@
         "<span>Looking to host Dr. Megerdoomian for an upcoming keynote, panel, or university lecture?</span>" +
         '<button class="btn btn-secondary btn-sm" type="button" id="requestUpcomingDateBtn">Request an Upcoming Date &rarr;</button>' +
         "</div>";
+    }
+
+    if (moreUpcoming.length) {
+      html += '<details class="item-details more-upcoming-events"><summary>Show More Upcoming Events (' + moreUpcoming.length + ')</summary><div class="item-details-body card-grid card-grid-1">' +
+        moreUpcoming.map((ev) => renderEventCard(ev, true)).join("") + "</div></details>";
     }
 
     if (pastEvents.length) {
@@ -894,12 +1030,14 @@
 
   // ==================== 8. ESSAYS (SHORT INTRO -> EXPANDABLE SUMMARY) ====================
   const essaysListEl = document.getElementById("essaysList");
+  let customEssaysActive = false;
   function renderEssaysList() {
     if (!essaysListEl) return;
     essaysListEl.innerHTML = (DATA.essays || [])
       .map((es) => {
-        const imgHtml = es.image
-          ? '<img class="card-thumb-wide" src="' + escapeHtml(es.image) + '" alt="' + escapeHtml(es.title) + '" loading="lazy" />'
+        const image = itemImage(es);
+        const imgHtml = image
+          ? '<img class="card-thumb-wide" src="' + escapeHtml(image) + '" alt="' + escapeHtml(es.title) + '" loading="lazy" />'
           : "";
         return (
           '<article class="expand-card">' +
@@ -1143,12 +1281,80 @@
   if (fy) fy.textContent = String(new Date().getFullYear());
 
   // ==================== 12. LIVE HYDRATION FROM /api/site-content ====================
+  function renderPlacedWorks() {
+    document.querySelectorAll(".custom-placed-work").forEach((el) => el.remove());
+    const originalBooks = new Map();
+    document.querySelectorAll("#panel-books .expand-card").forEach((card) => {
+      const h = card.querySelector(".card-title");
+      if (h) originalBooks.set(h.getAttribute("data-original-title") || h.textContent.trim(), card);
+    });
+
+    (DATA.publications || []).forEach((p) => {
+      const type = String(p.type || "");
+      let target = "";
+      if (/book/i.test(type)) target = "books";
+      else if (/zoorna institute|non.?profit|advocacy/i.test(type)) target = "nonprofit";
+      else if (/advisory/i.test(type)) target = "business";
+      if (!target) return;
+
+      // Update a matching static book card only for newly tracked edits.
+      const knownIds = {
+        "pub-predicate-book-2026": "book-predicate-composition",
+        "pub-persian-pedagogy-2025": "book-persian-pedagogy"
+      };
+      if (knownIds[p.id] && p.imageUrl !== undefined) {
+        const card = document.getElementById(knownIds[p.id]);
+        if (card) {
+          const title = card.querySelector(".card-title");
+          const image = card.querySelector("img");
+          if (title) title.textContent = p.title || "";
+          if (image) {
+            image.hidden = !p.imageUrl;
+            if (p.imageUrl) {
+              image.src = p.imageUrl;
+              image.alt = p.title || "";
+            }
+          }
+        }
+        return;
+      }
+
+      if (!/^pub-\d{13}$/.test(String(p.id || ""))) return;
+      const panel = document.getElementById("panel-" + target);
+      const grid = panel && panel.querySelector(".card-grid");
+      if (!grid) return;
+      const card = document.createElement("article");
+      card.className = "expand-card custom-placed-work";
+      const image = itemImage(p);
+      card.innerHTML =
+        '<div class="expand-card-row">' +
+        (image ? '<img class="work-cover" src="' + escapeHtml(image) + '" alt="' + escapeHtml(p.title || "") + '" loading="lazy" />' : "") +
+        '<div class="work-card-content"><div class="card-kicker"><span class="mono">' + escapeHtml(p.year || "") +
+        "</span><span>" + escapeHtml(type) + "</span>" +
+        (p.featured ? '<span class="badge-sage">Featured</span>' : "") + "</div>" +
+        '<h3 class="card-title">' + escapeHtml(p.title || "") + "</h3>" +
+        '<p class="card-intro">' + escapeHtml(shortSentence(p.abstract || "", 135)) + "</p></div></div>" +
+        '<details class="item-details"><summary>Expand details</summary><div class="item-details-body">' +
+        (p.venue ? "<p><strong>Venue:</strong> " + escapeHtml(p.venue) + "</p>" : "") +
+        "<p>" + escapeHtml(p.abstract || "") + "</p>" +
+        (p.weblink ? '<div class="item-links"><a class="btn btn-secondary btn-sm" href="' + escapeHtml(p.weblink) +
+          '" target="_blank" rel="noopener">' + escapeHtml(p.weblinkLabel || "View Work") + " &rarr;</a></div>" : "") +
+        "</div></details>";
+      grid.prepend(card);
+    });
+  }
+
+  let lastResearchExpandedDefault = false;
   function applySiteContent(content) {
     if (!content || typeof content !== "object") return;
 
     // 1. Events
     if (Array.isArray(content.events)) {
-      DATA.events = content.events;
+      customEventsActive = true;
+      DATA.events = content.events.filter(Boolean).map(reconcileLegacyEvent).map((e) =>
+        Object.assign({}, e, { date: e.date || parseEventDisplayDate(e.dateDisplay || e.displayDate) || "", venue: e.venue || e.location || "", description: e.description || e.summary || "" })
+      );
+      focusCalendarOnEvents();
       renderCalendar();
       renderEventsList();
       const evBadge = document.querySelector("#events .acc-count");
@@ -1157,13 +1363,61 @@
 
     // 2. Works / Publications
     if (Array.isArray(content.works)) {
-      DATA.publications = content.works;
+      customWorksActive = true;
+      DATA.publications = content.works.filter(Boolean);
+      const filterWrap = document.getElementById("pubFilterPills");
+      if (filterWrap) {
+        const types = Array.from(new Set(DATA.publications.map((p) => p.type).filter(Boolean)));
+        filterWrap.querySelectorAll("[data-custom-filter]").forEach((b) => {
+          const at = pubFilterPills.indexOf(b);
+          if (at >= 0) pubFilterPills.splice(at, 1);
+          b.remove();
+        });
+        types.forEach((type) => {
+          if (pubFilterPills.some((b) => b.getAttribute("data-pub-type") === type) || /book/i.test(type)) return;
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "filter-pill" + (activePubType === type ? " is-active" : "");
+          b.setAttribute("data-pub-type", type);
+          b.setAttribute("data-custom-filter", "true");
+          b.textContent = type;
+          b.addEventListener("click", () => {
+            activePubType = type;
+            pubFilterPills.forEach((pill) => pill.classList.toggle("is-active", pill === b));
+            renderPublications();
+          });
+          filterWrap.appendChild(b);
+          pubFilterPills.push(b);
+        });
+
+        const topics = Array.from(new Set(DATA.publications.reduce((all, p) => all.concat(p.topics || []), []))).sort();
+        let topicSelect = document.getElementById("pubTopicFilter");
+        if (!topicSelect) {
+          topicSelect = document.createElement("select");
+          topicSelect.id = "pubTopicFilter";
+          topicSelect.className = "pub-topic-filter";
+          topicSelect.setAttribute("aria-label", "Filter publications by topic");
+          filterWrap.insertAdjacentElement("afterend", topicSelect);
+          topicSelect.addEventListener("change", () => {
+            activePubTopic = topicSelect.value || "ALL";
+            renderPublications();
+          });
+        }
+        if (!topics.includes(activePubTopic)) activePubTopic = "ALL";
+        topicSelect.innerHTML = '<option value="ALL">All Topics</option>' + topics.map((t) =>
+          '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + "</option>").join("");
+        topicSelect.value = activePubTopic;
+        topicSelect.hidden = topics.length === 0;
+      }
+      if (pubSearchInput) pubSearchInput.placeholder = "Search " + DATA.publications.length + " works by title, topic, year, or venue…";
       renderPublications();
+      renderPlacedWorks();
     }
 
     // 3. Essays
     if (Array.isArray(content.essays)) {
-      DATA.essays = content.essays;
+      customEssaysActive = true;
+      DATA.essays = content.essays.filter(Boolean);
       renderEssaysList();
       const esBadge = document.querySelector("#essays .acc-count");
       if (esBadge) esBadge.textContent = DATA.essays.length + (DATA.essays.length === 1 ? " Essay" : " Essays");
@@ -1181,6 +1435,13 @@
       if (s.displayName) {
         const pmStrong = document.querySelector(".portrait-meta strong");
         if (pmStrong) pmStrong.textContent = s.displayName;
+        if (s.displayName !== "Dr. Karine Megerdoomian") {
+          const brand = document.querySelector(".brand-name");
+          if (brand) brand.textContent = s.displayName;
+        } else {
+          const brand = document.querySelector(".brand-name");
+          if (brand) brand.textContent = "Karine Megerdoomian";
+        }
       }
       if (s.portraitCaptionSub) {
         const pmSpan = document.querySelector(".portrait-meta span");
@@ -1221,7 +1482,7 @@
             escapeHtml(s.heroSubBody || "");
         }
       }
-      if (Array.isArray(s.phrases) && s.phrases.length) {
+      if (Array.isArray(s.phrases)) {
         const wrap = document.querySelector(".verbatim-phrases");
         if (wrap) {
           wrap.innerHTML = s.phrases
@@ -1263,7 +1524,25 @@
             vidEl.load();
           }
         }
-        if (vidCard && s.video.visible === false) vidCard.hidden = true;
+        if (vidCard) {
+          vidCard.hidden = s.video.visible === false;
+          let caption = vidCard.querySelector(".video-custom-caption");
+          const hasCaption = s.video.caption && s.video.caption !== "Natural-Pace Overview Video (1:02)";
+          if (hasCaption) {
+            if (!caption) {
+              caption = document.createElement("p");
+              caption.className = "video-custom-caption";
+              vidCard.appendChild(caption);
+            }
+            caption.textContent = s.video.caption;
+          } else if (caption) caption.remove();
+        }
+        const overlayBtn = document.getElementById("videoPlayOverlay");
+        if (overlayBtn && s.video.title) overlayBtn.setAttribute("aria-label", s.video.title);
+        if (vidEl && s.video.url) {
+          const chapters = vidCard && vidCard.querySelector(".video-chapters-inline");
+          if (chapters) chapters.hidden = s.video.url !== "assets/video/karine-splash.mp4";
+        }
       }
       if (s.contact) {
         const ctSec = document.getElementById("contact-section");
@@ -1271,27 +1550,50 @@
           const eb = ctSec.querySelector(".hero-eyebrow");
           if (eb && s.contact.availabilityStatus) eb.textContent = s.contact.availabilityStatus;
           const introP = ctSec.querySelector(".booking-grid > div > p");
-          if (introP && s.contact.availabilityNote) {
+          if (introP && (s.contact.availabilityNote !== undefined || s.contact.email !== undefined)) {
             introP.innerHTML =
               escapeHtml(s.contact.availabilityNote) +
               (s.contact.email
                 ? ' <br /><a href="mailto:' + escapeHtml(s.contact.email) + '" style="font-weight:600;color:var(--accent);">' + escapeHtml(s.contact.email) + "</a>"
                 : "");
           }
-          if (Array.isArray(s.contact.keynoteTopics) && s.contact.keynoteTopics.length) {
+          if (Array.isArray(s.contact.keynoteTopics)) {
             const ul = ctSec.querySelector(".expand-card ul");
             if (ul) ul.innerHTML = s.contact.keynoteTopics.map((t) => "<li>" + escapeHtml(t) + "</li>").join("");
           }
-          if (Array.isArray(s.contact.links) && s.contact.links.length) {
+          if (Array.isArray(s.contact.links)) {
             const strip = ctSec.querySelector(".direct-links-strip");
             if (strip) {
               strip.innerHTML = s.contact.links
                 .map((l) => '<a class="btn btn-ghost btn-sm" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener">' + escapeHtml(l.label) + "</a>")
                 .join("");
             }
+            const profileLinks = Array.from(document.querySelectorAll("#panel-about .item-links"))[0];
+            if (profileLinks) {
+              const originalLinks = [
+                ["Google Scholar", "https://scholar.google.com/citations?user=GqR4T1oAAAAJ"],
+                ["ResearchGate", "https://www.researchgate.net/profile/Karine-Megerdoomian"],
+                ["Academia.edu", "https://independent.academia.edu/KarineMegerdoomian"],
+                ["LinkedIn", "https://www.linkedin.com/in/karine-megerdoomian-5801267/"],
+                ["Substack", "https://substack.com/@karinemegerdoomian"],
+                ["Zoorna AI", "https://www.zoorna.ai/"],
+                ["Zoorna Institute", "https://www.linkedin.com/company/zoornainstitute"],
+                ["karinemegerdoomian.org", "https://www.karinemegerdoomian.org/"]
+              ];
+              const same = s.contact.links.length === originalLinks.length && s.contact.links.every((l, i) => l.label === originalLinks[i][0] && l.url === originalLinks[i][1]);
+              if (!same || profileLinks.getAttribute("data-customized")) {
+                profileLinks.innerHTML = s.contact.links.map((l) => '<a class="btn btn-secondary btn-sm" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener">' + escapeHtml(l.label) + "</a>").join("");
+                profileLinks.setAttribute("data-customized", same ? "" : "true");
+              }
+            }
           }
         }
       }
+    }
+
+    if (!s && content.flags && content.flags.announcementBanner === false) {
+      const banner = document.getElementById("announcementBanner");
+      if (banner) banner.hidden = true;
     }
 
     // 5. All 7 Collapsible Sections
@@ -1304,7 +1606,15 @@
         const badge = secEl.querySelector(".acc-count");
         if (t && sec.title) t.textContent = sec.title;
         if (sub && sec.subtitle) sub.textContent = sec.subtitle;
-        if (badge && sec.badge && sec.id !== "research") badge.textContent = sec.badge;
+        if (badge && sec.id !== "research") {
+          if (sec.id === "events" && Array.isArray(content.events) && (sec.badge === "9 Events" || /^\d+ Events?$/.test(sec.badge || ""))) {
+            badge.textContent = DATA.events.length + (DATA.events.length === 1 ? " Event" : " Events");
+          } else if (sec.id === "essays" && Array.isArray(content.essays) && (sec.badge === "5 Essays" || /^\d+ Essays?$/.test(sec.badge || ""))) {
+            badge.textContent = DATA.essays.length + (DATA.essays.length === 1 ? " Essay" : " Essays");
+          } else if (sec.badge !== undefined) {
+            badge.textContent = sec.badge;
+          }
+        }
 
         const panel = document.getElementById("panel-" + sec.id);
         if (panel) {
@@ -1329,9 +1639,9 @@
     }
 
     // 6. Media Overrides (Hero Portrait)
-    if (content.mediaOverrides && content.mediaOverrides.heroPortrait) {
+    if (content.mediaOverrides) {
       const portraitImg = document.querySelector(".portrait-frame img");
-      if (portraitImg) portraitImg.setAttribute("src", content.mediaOverrides.heroPortrait);
+      if (portraitImg) portraitImg.setAttribute("src", content.mediaOverrides.heroPortrait || "assets/images/karine-portrait-hero.webp");
     }
 
     // 7. Feature Flags
@@ -1343,15 +1653,27 @@
       const uf = document.getElementById("unified-finder");
       if (uf && f.unifiedSearch !== undefined) uf.hidden = !f.unifiedSearch;
 
-      const calCard = document.querySelector("#events .calendar-card");
+      const calCard = document.querySelector("#events .calendar-box, #events .calendar-card");
       if (calCard && f.eventsCalendar !== undefined) calCard.hidden = !f.eventsCalendar;
 
       const pubEl = document.getElementById("publicationsList");
-      if (pubEl && f.researchArchive !== undefined) pubEl.hidden = !f.researchArchive;
+      if (pubEl && f.researchArchive !== undefined) {
+        pubEl.hidden = !f.researchArchive;
+        const research = document.getElementById("panel-research");
+        if (research) {
+          research.querySelectorAll(".filter-toolbar, #pubTopicFilter").forEach((el) => {
+            el.hidden = !f.researchArchive;
+          });
+        }
+      }
 
-      if (f.researchExpandedByDefault === true && !pubShowAll) {
-        pubShowAll = true;
-        renderPublications();
+      if (f.researchExpandedByDefault !== undefined) {
+        const expanded = f.researchExpandedByDefault === true;
+        if (expanded !== lastResearchExpandedDefault) {
+          pubShowAll = expanded;
+          lastResearchExpandedDefault = expanded;
+          renderPublications();
+        }
       }
 
       const tc = document.getElementById("tabContact");
@@ -1359,19 +1681,15 @@
       const tb = document.getElementById("tabBooking");
       const pb = document.getElementById("paneBooking");
       const ctSection = document.getElementById("contact-section");
-      if (f.contactForm === false && tc && pc) {
-        tc.hidden = true;
-        pc.hidden = true;
-        if (f.bookingForm !== false && tb && pb) switchInquiryTab("booking");
-      }
-      if (f.bookingForm === false && tb && pb) {
-        tb.hidden = true;
-        pb.hidden = true;
-        if (f.contactForm !== false && tc && pc) switchInquiryTab("contact");
-      }
-      if (f.contactForm === false && f.bookingForm === false && ctSection) {
-        ctSection.hidden = true;
-      }
+      if (ctSection) ctSection.hidden = f.contactForm === false && f.bookingForm === false;
+      if (tc) tc.hidden = f.contactForm === false;
+      if (tb) tb.hidden = f.bookingForm === false;
+      document.querySelectorAll('[data-inquiry-tab="contact"]').forEach((el) => { el.hidden = f.contactForm === false; });
+      document.querySelectorAll('[data-inquiry-tab="booking"]').forEach((el) => { el.hidden = f.bookingForm === false; });
+      if (f.contactForm === false && f.bookingForm !== false) switchInquiryTab("booking");
+      else if (f.bookingForm === false && f.contactForm !== false) switchInquiryTab("contact");
+      else if (tb && tb.classList.contains("is-active")) switchInquiryTab("booking");
+      else if (tc) switchInquiryTab("contact");
 
       if (f.sections && typeof f.sections === "object") {
         for (const [secId, visible] of Object.entries(f.sections)) {
@@ -1385,14 +1703,73 @@
     }
   }
 
-  fetch("/api/site-content", { cache: "no-cache" })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
-      if (data && data.ok && data.hasOverrides && data.content) {
-        applySiteContent(data.content);
-      }
-    })
-    .catch(() => {
-      // Static baseline stays active seamlessly on offline/static preview
-    });
+  let liveContentSignature = null;
+  let liveContentRequest = 0;
+  let liveContentLoaded = false;
+
+  function hydrateLiveData(data) {
+    if (!data || !data.ok) return Promise.resolve();
+    const content = data.content || {};
+    const signature = JSON.stringify(content);
+    if (liveContentLoaded && signature === liveContentSignature) return Promise.resolve();
+    const previous = liveContentSignature ? JSON.parse(liveContentSignature) : {};
+    const removed = liveContentLoaded && Object.keys(previous).some((key) => !(key in content));
+    liveContentLoaded = true;
+    liveContentSignature = signature;
+
+    if (removed) {
+      // A reset or restore removed overrides; apply the original values for those areas.
+      return fetch("/assets/site-baseline.json", { cache: "no-store" })
+        .then((r) => r.ok ? r.json() : null)
+        .then((base) => {
+          if (signature !== liveContentSignature) return;
+          if (base) {
+            const restored = Object.assign({}, content);
+            Object.keys(previous).forEach((key) => {
+              if (!(key in restored) && base[key] !== undefined) restored[key] = base[key];
+            });
+            applySiteContent(restored);
+          } else {
+            window.location.reload();
+          }
+        });
+    }
+    if (data.hasOverrides && data.content) applySiteContent(data.content);
+    return Promise.resolve();
+  }
+
+  function refreshLiveContent() {
+    const requestId = ++liveContentRequest;
+    return fetch("/api/site-content", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (requestId === liveContentRequest) return hydrateLiveData(data);
+      })
+      .catch(() => {
+        // Keep the currently rendered site if the network is unavailable.
+      });
+  }
+
+  refreshLiveContent();
+  let liveRefreshTimer = null;
+  function scheduleLiveRefresh() {
+    clearTimeout(liveRefreshTimer);
+    liveRefreshTimer = setTimeout(refreshLiveContent, 100);
+  }
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) scheduleLiveRefresh();
+  });
+  window.addEventListener("focus", scheduleLiveRefresh);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") scheduleLiveRefresh();
+  });
+  window.addEventListener("storage", (e) => {
+    if (e.key === "km_site_content_changed") scheduleLiveRefresh();
+  });
+  try {
+    if (typeof BroadcastChannel !== "undefined") {
+      const channel = new BroadcastChannel("km-site-content");
+      channel.addEventListener("message", scheduleLiveRefresh);
+    }
+  } catch (_) {}
 })();

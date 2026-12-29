@@ -366,6 +366,45 @@ function decodeBase64ToBytes(b64) {
 
 // ==================== PUBLIC CONTENT SANITIZATION ====================
 
+function parseEventDisplayDate(value) {
+    const text = String(value || "").trim().toLowerCase()
+      .replace(/^(sunday|monday|tuesday|wednesday|thursday|friday|saturday|sun|mon|tue|wed|thu|fri|sat),?\s+/, "");
+    let year, month, day;
+    let m = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+    const monthRe = "(january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec)";
+    if (m) {
+      year = Number(m[1]); month = Number(m[2]); day = Number(m[3]);
+    } else {
+      m = text.match(new RegExp("^(\\d{1,2})(?:st|nd|rd|th)?\\s+" + monthRe + "\\.?,?\\s+(\\d{4})$"));
+      if (m) {
+        day = Number(m[1]); month = months.indexOf(m[2].slice(0, 3)) + 1; year = Number(m[3]);
+      } else {
+        m = text.match(new RegExp("^" + monthRe + "\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s+)(\\d{4})$"));
+        if (m) {
+          month = months.indexOf(m[1].slice(0, 3)) + 1; day = Number(m[2]); year = Number(m[3]);
+        }
+      }
+    }
+    if (!year || !month || !day) return "";
+    const d = new Date(Date.UTC(year, month - 1, day));
+    if (d.getUTCFullYear() !== year || d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day) return "";
+    return String(year).padStart(4, "0") + "-" + String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+  }
+
+  function reconcileLegacyEvent(ev) {
+    if (!ev || typeof ev !== "object" || ev.dateVersion >= 2) return ev;
+    const m = /^ev-(\d{13})$/.exec(String(ev.id || ""));
+    if (!m) return ev;
+    const displayed = parseEventDisplayDate(ev.dateDisplay);
+    const defaultDate = new Date(Number(m[1])).toISOString().slice(0, 10);
+    // Older forms prefilled today's date, while allowing a different date to be typed as the display date.
+    if (displayed && displayed !== ev.date && ev.date === defaultDate) {
+      return Object.assign({}, ev, { date: displayed, status: displayed >= new Date().toISOString().slice(0, 10) ? "upcoming" : "past" });
+    }
+    return ev;
+  }
+
 function pickPublicContent(raw) {
   const out = {};
   if (!raw || typeof raw !== "object") return out;
@@ -373,6 +412,13 @@ function pickPublicContent(raw) {
     if (raw[key] !== undefined) out[key] = raw[key];
   }
   return out;
+}
+
+function normalizePublicEvents(content) {
+  if (Array.isArray(content.events)) {
+    return { ...content, events: content.events.map(reconcileLegacyEvent) };
+  }
+  return content;
 }
 
 async function getSavedContent(kv) {
@@ -559,10 +605,10 @@ async function handlePublicSiteContent(request, env) {
       ok: true,
       hasOverrides,
       updatedAt: saved.updatedAt || null,
-      content: publicContent,
+      content: normalizePublicEvents(publicContent),
     },
     200,
-    { "Cache-Control": "no-cache" }
+    { "Cache-Control": "no-store, max-age=0", "CDN-Cache-Control": "no-store", "Cloudflare-CDN-Cache-Control": "no-store" }
   );
 }
 
@@ -864,7 +910,7 @@ async function handleAdminApi(request, env, url) {
       ok: true,
       updatedAt: saved.updatedAt || null,
       updatedBy: saved.updatedBy || null,
-      content: pickPublicContent(saved),
+      content: normalizePublicEvents(pickPublicContent(saved)),
     });
   }
 

@@ -747,3 +747,36 @@ input:focus, select:focus, textarea:focus {
 [hidden] { display: none !important; }
 .auth-loading-card h1 { font-size: 1.3rem; margin-bottom: 10px; }
 .auth-loading-card .auth-actions { margin-top: 18px; }
+
+/* Shared image upload control for events, works, and essays */
+.image-editor-label { font-size: 0.83rem; font-weight: 600; color: var(--ink); }
+.image-editor-label .hint { font-weight: 400; color: var(--ink-muted); }
+.image-dropzone {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 130px;
+  padding: 18px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-tint);
+  text-align: center;
+  cursor: pointer;
+  transition: background 180ms var(--ease), border-color 180ms var(--ease);
+}
+.image-dropzone:hover, .image-dropzone.is-dragging { border-color: var(--accent); background: var(--accent-soft); }
+.image-dropzone:active { transform: scale(0.995); transition-duration: 0ms; }
+.image-upload-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.image-dropzone { position: relative; }
+.image-dropzone-copy { display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+.image-dropzone-copy strong { color: var(--accent); font-size: 0.92rem; }
+.image-dropzone-sub { color: var(--ink-body); font-size: 0.82rem; font-weight: 400; }
+.image-editor-preview { display: block; max-width: 100%; max-height: 190px; object-fit: contain; border-radius: 8px; pointer-events: none; }
+.image-editor-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; }
+.image-editor-actions .image-upload-error { color: var(--danger); font-weight: 600; }
+.image-editor-more summary { cursor: pointer; color: var(--ink-body); font-size: 0.82rem; font-weight: 500; padding: 5px 0; }
+@media (max-width: 640px) {
+  .modal-body input[type="text"], .modal-body input[type="url"], .modal-body input[type="date"], .modal-body textarea, .modal-body select { font-size: 16px; }
+}
