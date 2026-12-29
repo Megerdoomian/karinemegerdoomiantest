@@ -811,6 +811,98 @@ function parseEventDisplayDate(value) {
     if (bkDateInput && !isoDate) bkDateInput.focus();
   }
 
+  let selectedCalendarDate = "";
+
+  function closeSelectedCalendarDay() {
+    const previous = selectedCalendarDate;
+    selectedCalendarDate = "";
+    renderSelectedCalendarDay();
+    Array.from(calGrid.querySelectorAll("[data-cal-date]")).forEach((btn) => {
+      if (btn.getAttribute("data-cal-date") === previous) btn.focus({ preventScroll: true });
+    });
+  }
+
+  function calendarEventIcon(category) {
+    const c = String(category || "").toLowerCase();
+    let path = '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>';
+    if (/podcast|media|interview|radio/.test(c)) path = '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>';
+    else if (/keynote|talk|lecture|workshop/.test(c)) path = '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5"/>';
+    return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + path + '</svg>';
+  }
+
+  function renderSelectedCalendarDay() {
+    if (!calGrid) return;
+    const box = calGrid.closest(".calendar-box");
+    if (!box) return;
+    let details = document.getElementById("calSelectedDay");
+    if (!details) {
+      details = document.createElement("div");
+      details.id = "calSelectedDay";
+      details.className = "cal-selected-day";
+      details.tabIndex = -1;
+      details.setAttribute("role", "region");
+      details.setAttribute("aria-label", "Selected day events");
+      details.setAttribute("aria-live", "polite");
+      calGrid.insertAdjacentElement("afterend", details);
+      details.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeSelectedCalendarDay();
+      });
+    }
+
+    const prefix = calYear + "-" + String(calMonth + 1).padStart(2, "0");
+    if (selectedCalendarDate.slice(0, 7) !== prefix) selectedCalendarDate = "";
+    const events = selectedCalendarDate ? (DATA.events || []).filter((ev) => ev.date === selectedCalendarDate) : [];
+    if (!events.length) selectedCalendarDate = "";
+
+    calGrid.querySelectorAll("[data-cal-date]").forEach((btn) => {
+      const selected = Boolean(selectedCalendarDate) && btn.getAttribute("data-cal-date") === selectedCalendarDate;
+      btn.classList.toggle("is-selected", selected);
+      if (btn.classList.contains("has-event")) btn.setAttribute("aria-expanded", selected ? "true" : "false");
+    });
+
+    details.hidden = !events.length;
+    if (!events.length) {
+      details.innerHTML = "";
+    } else {
+      const label = monthNames[calMonth] + " " + Number(selectedCalendarDate.slice(8, 10)) + ", " + calYear;
+      details.innerHTML =
+        '<div class="cal-selected-head"><strong>' + escapeHtml(label) + '</strong>' +
+        '<button type="button" class="btn btn-ghost btn-sm" id="calSelectedClose">Close</button></div>' +
+        events.map((ev) => {
+          const image = itemImage(ev);
+          const venue = ev.venue || ev.location || "";
+          const summary = ev.description || ev.summary || "";
+          const link = ev.link || ev.url || "";
+          return '<article class="cal-selected-event">' +
+            (image ? '<img class="cal-selected-image" src="' + escapeHtml(image) + '" alt="' + escapeHtml(ev.title || "") + '" />' : "") +
+            '<span class="cal-selected-category">' + calendarEventIcon(ev.category) + escapeHtml(ev.category || "Event") + '</span>' +
+            '<h3>' + escapeHtml(ev.title || "") + '</h3>' +
+            '<p class="cal-selected-meta">' + escapeHtml(ev.dateDisplay || ev.dateLabel || label) + '</p>' +
+            (venue ? '<p class="cal-selected-meta"><strong>Location:</strong> ' + escapeHtml(venue) + '</p>' : "") +
+            (ev.role ? '<p class="cal-selected-meta"><strong>Role:</strong> ' + escapeHtml(ev.role) + '</p>' : "") +
+            (summary ? '<p class="cal-selected-summary">' + escapeHtml(summary) + '</p>' : "") +
+            (link ? '<div class="item-links"><a class="btn btn-secondary btn-sm" href="' + escapeHtml(link) + '" target="_blank" rel="noopener">' + escapeHtml(ev.linkLabel || "Event Details") + ' &rarr;</a></div>' : "") +
+            '</article>';
+        }).join("");
+      document.getElementById("calSelectedClose").addEventListener("click", closeSelectedCalendarDay);
+    }
+
+    if (!document.getElementById("calBookDifferentBtn")) {
+      const book = document.createElement("button");
+      book.type = "button";
+      book.id = "calBookDifferentBtn";
+      book.className = "cal-book-different";
+      book.textContent = "Book Karine for a different date";
+      book.hidden = Boolean(tabBooking && tabBooking.hidden);
+      book.setAttribute("data-cal-booking", "true");
+      book.addEventListener("click", () => prefillBookingDate(""));
+      const note = box.querySelector(".cal-note");
+      if (note) note.insertAdjacentElement("afterend", book);
+      else box.appendChild(book);
+
+    }
+  }
+
   function renderCalendar() {
     if (!calGrid || !calMonthLabel) return;
     eventDatesSet = new Set((DATA.events || []).map((ev) => ev.date));
@@ -832,14 +924,17 @@ function parseEventDisplayDate(value) {
         "-" +
         String(day).padStart(2, "0");
       const hasEv = eventDatesSet.has(iso);
-      const dayEvents = customEventsActive ? (DATA.events || []).filter((e) => e.date === iso) : [];
-      const dayTitle = dayEvents.length ? dayEvents.map((e) => e.title).join("; ") + " — " + iso : "Verified event on " + iso + " — click to inquire";
+      const dayEvents = (DATA.events || []).filter((e) => e.date === iso);
+      const dayTitle = dayEvents.map((e) => e.title).join("; ") + " — " + iso;
       html +=
         '<button type="button" class="cal-day' +
         (hasEv ? " has-event" : "") +
+        (hasEv && selectedCalendarDate === iso ? " is-selected" : "") +
         '" data-cal-date="' +
         iso +
-        '" title="' +
+        '" aria-label="' + escapeHtml(day + " " + monthNames[calMonth] + " " + calYear + (hasEv ? ": view " + dayEvents.map(e=>e.title).join("; ") : ": request this date for speaking")) + '"' +
+        (hasEv ? ' aria-controls="calSelectedDay" aria-expanded="' + (selectedCalendarDate === iso ? "true" : "false") + '"' : "") +
+        ' title="' +
         (hasEv ? escapeHtml(dayTitle) : "Request " + iso) +
         '">' +
         day +
@@ -881,9 +976,28 @@ function parseEventDisplayDate(value) {
       });
     }
 
+    renderSelectedCalendarDay();
+
     calGrid.querySelectorAll("[data-cal-date]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        prefillBookingDate(btn.getAttribute("data-cal-date"));
+        const iso = btn.getAttribute("data-cal-date");
+        const events = (DATA.events || []).filter((ev) => ev.date === iso);
+        if (events.length) {
+          selectedCalendarDate = iso;
+          calendarNavigated = true;
+          renderSelectedCalendarDay();
+          const details = document.getElementById("calSelectedDay");
+          if (details) {
+            details.focus({ preventScroll: true });
+            const rect = details.getBoundingClientRect();
+            if (rect.top < 80 || rect.top > window.innerHeight - 160) {
+              const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              window.scrollTo({ top: window.scrollY + rect.top - 96, behavior: reduced ? "auto" : "smooth" });
+            }
+          }
+        } else {
+          prefillBookingDate(iso);
+        }
       });
     });
   }
@@ -1486,7 +1600,7 @@ function parseEventDisplayDate(value) {
         const wrap = document.querySelector(".verbatim-phrases");
         if (wrap) {
           wrap.innerHTML = s.phrases
-            .map((p, i) => '<span class="phrase-pill' + (i === 1 ? " is-warm" : "") + '">' + escapeHtml(p) + "</span>")
+            .map((p, i) => '<span class="phrase-pill">' + escapeHtml(p) + "</span>")
             .join("");
         }
       }
@@ -1685,7 +1799,7 @@ function parseEventDisplayDate(value) {
       if (tc) tc.hidden = f.contactForm === false;
       if (tb) tb.hidden = f.bookingForm === false;
       document.querySelectorAll('[data-inquiry-tab="contact"]').forEach((el) => { el.hidden = f.contactForm === false; });
-      document.querySelectorAll('[data-inquiry-tab="booking"]').forEach((el) => { el.hidden = f.bookingForm === false; });
+      document.querySelectorAll('[data-inquiry-tab="booking"], [data-cal-booking]').forEach((el) => { el.hidden = f.bookingForm === false; });
       if (f.contactForm === false && f.bookingForm !== false) switchInquiryTab("booking");
       else if (f.bookingForm === false && f.contactForm !== false) switchInquiryTab("contact");
       else if (tb && tb.classList.contains("is-active")) switchInquiryTab("booking");
