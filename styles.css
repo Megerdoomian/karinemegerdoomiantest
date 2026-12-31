@@ -2031,3 +2031,95 @@ html body footer.km-footer .km-footer__meta p {
   .header-inner .header-actions { gap: 4px; }
   .header-inner .header-actions .icon-btn { width: 34px; height: 38px; }
 }
+
+/* === PHASE 3 EDITORIAL SHOWCASE POLISH === */
+/* Strict >=44px accessible touch targets across mobile & desktop */
+.header-inner .header-actions .icon-btn,
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+.brand {
+  min-height: 44px;
+}
+.btn,
+.btn-sm {
+  min-height: 44px;
+}
+.chap-pill {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+}
+
+/* Hero hierarchy polish — Kicker -> H1 -> Quote -> Subhead -> Primary CTAs -> Video */
+.hero {
+  padding-top: 28px;
+}
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 14px;
+}
+.hero-cta-row .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.verbatim-phrases {
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+.portrait-photo-wrap img,
+.hero-portrait img {
+  object-position: center 18%;
+}
+
+/* Eliminate orphan trailing dots on mobile kicker wrapping */
+@media (max-width: 600px) {
+  .hero-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .hero-eyebrow .dot {
+    display: none;
+  }
+  .hero-eyebrow > span:not(.dot) {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .hero-cta-row {
+    width: 100%;
+  }
+  .hero-cta-row .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+/* Ensure no tiny text (<12.5px) */
+.stat-sub,
+.stat-label,
+.phrase-pill,
+.project-meta {
+  font-size: max(0.78rem, 12.5px);
+}
+
+/* Generous footer clearance above the fixed 58px Preview Feedback Bar */
+.site-footer,
+.km-footer {
+  padding-bottom: 108px !important;
+}
