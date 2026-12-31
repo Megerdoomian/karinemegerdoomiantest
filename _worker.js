@@ -1215,6 +1215,171 @@ async function handleAdminApi(request, env, url) {
   return jsonResponse(request, { ok: false, error: "Admin endpoint not found." }, 404);
 }
 
+
+// ==================== PREVIEW FEEDBACK & APPROVAL WEBHOOK ====================
+
+function pfbClean(val, maxLen) {
+  if (typeof val !== "string") return "";
+  return val.replace(/[\u0000-\u001F\u007F]/g, " ").trim().slice(0, maxLen);
+}
+
+function pfbCleanArray(arr, maxItems, maxLen) {
+  if (!Array.isArray(arr)) return [];
+  const out = [];
+  for (const item of arr) {
+    if (out.length >= maxItems) break;
+    const s = pfbClean(item, maxLen);
+    if (s) out.push(s);
+  }
+  return out;
+}
+
+function pfbCleanPalette(pal) {
+  if (!pal || typeof pal !== "object" || Array.isArray(pal)) return null;
+  const name = pfbClean(pal.name, 120);
+  const colors = Array.isArray(pal.colors)
+    ? pal.colors
+        .map((c) => pfbClean(c, 16))
+        .filter((c) => /^#[0-9a-fA-F]{3,8}$/.test(c))
+        .slice(0, 6)
+    : [];
+  if (!name && colors.length === 0) return null;
+  return { name, colors };
+}
+
+async function signPreviewWebhook(secret, ts, rawBody) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sigBuf = await crypto.subtle.sign(
+    "HMAC",
+    key,
+    new TextEncoder().encode(`${ts}.${rawBody}`)
+  );
+  return [...new Uint8Array(sigBuf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function handlePreviewFeedback(request, env) {
+  const method = request.method.toUpperCase();
+  if (method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeaders(request, "POST, OPTIONS") });
+  }
+  if (method !== "POST") {
+    return jsonResponse(request, { ok: false, error: "Method not allowed." }, 405);
+  }
+  const origin = request.headers.get("origin");
+  if (origin && !isAllowedOrigin(request, origin)) {
+    return jsonResponse(request, { ok: false, error: "Origin not permitted." }, 403);
+  }
+
+  let body;
+  try {
+    body = await readJsonBody(request, MAX_FORM_BYTES);
+  } catch (err) {
+    const status = err instanceof BodyError ? err.status : 400;
+    return jsonResponse(request, { ok: false, error: err.message || "Invalid JSON payload." }, status);
+  }
+
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return jsonResponse(request, { ok: false, error: "Expected a JSON object." }, 400);
+  }
+
+  const eventType = pfbClean(body.eventType, 20).toLowerCase();
+  if (eventType !== "feedback" && eventType !== "approval") {
+    return jsonResponse(request, { ok: false, error: "eventType must be 'feedback' or 'approval'." }, 400);
+  }
+
+  const isDryRun = Boolean(body.dryRun || body.testPing);
+  const { now, referenceId: id } = makeRef("KM-PFB");
+  const name = pfbClean(body.name, 120);
+  const email = pfbClean(body.email, 180);
+  const pageUrl = pfbClean(body.pageUrl, 500) || "https://karinemegerdoomiantest.doomshq.com";
+
+  const webhookPayload = {
+    id,
+    eventType,
+    siteKey: "karinemegerdoomiantest",
+    siteName: "Dr. Karine Megerdoomian",
+    previewUrl: "https://karinemegerdoomiantest.doomshq.com",
+    pageUrl,
+    previewMode: "family",
+    submittedAt: now.toISOString(),
+    dryRun: isDryRun,
+    testPing: Boolean(body.testPing),
+    reviewer: { name, email },
+    feedback:
+      eventType === "feedback"
+        ? {
+            likes: pfbCleanArray(body.likes, 20, 500),
+            dislikes: pfbCleanArray(body.dislikes, 20, 500),
+            featuresToAdd: pfbClean(body.featuresToAdd, 2000),
+            featuresToRemove: pfbClean(body.featuresToRemove, 2000),
+            navToAdd: pfbClean(body.navToAdd, 600),
+            navToRemove: pfbClean(body.navToRemove, 600),
+            colorPalette: pfbCleanPalette(body.colorPalette),
+            additionalComments: pfbClean(body.additionalComments, 2500),
+          }
+        : null,
+    approval:
+      eventType === "approval"
+        ? {
+            note: pfbClean(body.note, 1500),
+          }
+        : null,
+  };
+
+  const kv = env && env.KARINE_BOOKING_REQUESTS;
+  if (!isDryRun && kv) {
+    await kv.put(`preview-feedback:${id}`, JSON.stringify(webhookPayload), {
+      expirationTtl: 60 * 60 * 24 * 365,
+    });
+  }
+
+  let webhookDelivered = false;
+  let webhookStatus = 0;
+  const webhookUrl = env && env.PREVIEW_FEEDBACK_WEBHOOK_URL;
+  const webhookSecret = env && env.PREVIEW_FEEDBACK_WEBHOOK_SECRET;
+
+  if (webhookUrl && webhookSecret) {
+    const ts = Math.floor(Date.now() / 1000);
+    const rawBody = JSON.stringify(webhookPayload);
+    const sigHex = await signPreviewWebhook(webhookSecret, ts, rawBody);
+    try {
+      const wRes = await fetch(webhookUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-Preview-Signature": `t=${ts},v1=${sigHex}`,
+        },
+        body: rawBody,
+      });
+      webhookStatus = wRes.status;
+      webhookDelivered = wRes.ok;
+    } catch (_) {
+      webhookStatus = 0;
+      webhookDelivered = false;
+    }
+  }
+
+  return jsonResponse(
+    request,
+    {
+      ok: true,
+      id,
+      eventType,
+      dryRun: isDryRun,
+      webhookDelivered,
+      webhookStatus,
+    },
+    200,
+    { "Cache-Control": "no-store" }
+  );
+}
+
 // ==================== MAIN ROUTER ====================
 
 export default {
@@ -1223,7 +1388,9 @@ export default {
     let response;
     let extraHeaders = {};
 
-    if (url.pathname === "/api/booking-request") {
+    if (url.pathname === "/api/preview-feedback") {
+      response = await handlePreviewFeedback(request, env);
+    } else if (url.pathname === "/api/booking-request") {
       response = await handleBooking(request, env);
     } else if (url.pathname === "/api/contact") {
       response = await handleContact(request, env);
